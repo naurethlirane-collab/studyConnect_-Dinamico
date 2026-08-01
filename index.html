@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Study Connection · Firebase</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+        :root{--cor-principal:#FF6A00;--cor-fundo:#FFFFFF;--cor-superficie:#F8F9FA;--cor-texto:#1A1A1A;--cor-borda:#E0E0E0;--shadow:0 4px 12px rgba(0,0,0,0.06)}
+        body{background:var(--cor-fundo);color:var(--cor-texto);overflow-x:hidden;width:100%;max-width:100vw}
+        a{text-decoration:none;color:inherit}button{cursor:pointer}
+        #header{transition:all .3s ease;width:100%;max-width:100vw;overflow-x:hidden}
+        .admin-page.active~#header,.admin-page.active+#header{display:none!important}
+        .admin-page.active{display:block!important;position:relative;z-index:10}
+        .top-guia{background:var(--cor-superficie);padding:6px 10px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;border-bottom:1px solid var(--cor-borda);width:100%}
+        .search-container{display:flex;align-items:center;width:100%;max-width:100%;background:var(--cor-fundo);border-radius:30px;border:1px solid var(--cor-borda);overflow:visible;transition:.3s;position:relative}
+        .search-container:focus-within{border-color:var(--cor-principal);box-shadow:0 0 0 3px rgba(255,106,0,0.12)}
+        .search-wrapper{display:flex;align-items:center;width:100%;position:relative}
+        .search-wrapper input{flex:1;padding:8px 14px;border:none;background:transparent;color:var(--cor-texto);font-size:.85rem;font-weight:500;outline:none;min-width:100px}
+        .search-wrapper input::placeholder{color:#999;font-weight:400;font-size:.8rem}
+        .search-wrapper button{padding:8px 16px;background:var(--cor-principal);color:#fff;border:none;font-weight:700;font-size:.8rem;transition:.3s;display:flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer;height:100%;border-radius:0 30px 30px 0}
+        .search-wrapper button:hover{background:#e05f00}
+        .search-dropdown{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--cor-fundo);border:1px solid var(--cor-borda);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:999;max-height:260px;overflow-y:auto;padding:6px 0}
+        .search-dropdown.open{display:block}
+        .dropdown-item{padding:10px 16px;cursor:pointer;transition:.2s;font-size:.9rem;color:var(--cor-texto);display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--cor-superficie)}
+        .dropdown-item:hover{background:var(--cor-superficie);color:var(--cor-principal)}
+        .dropdown-item:last-child{border-bottom:none}
+        .menu{display:flex;justify-content:space-around;background:var(--cor-fundo);padding:10px 0;border-bottom:1px solid var(--cor-borda);flex-wrap:wrap;width:100%}
+        .menu a{color:var(--cor-texto);font-weight:700;font-size:.9rem;transition:.3s;padding:4px 8px}
+        .menu a:hover{color:var(--cor-principal)}
+        .brand{padding:10px 16px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:1.8rem;font-weight:900;background:var(--cor-fundo);border-bottom:1px solid var(--cor-borda);width:100%}
+        .brand .icon{font-size:1.6rem}
+        .brand span:first-child{color:var(--cor-principal)}
+        .brand span:last-child{color:var(--cor-texto)}
+        .tabs{display:flex;background:var(--cor-fundo);border-top:1px solid var(--cor-borda);border-bottom:1px solid var(--cor-borda);flex-wrap:wrap;align-items:center;justify-content:center;padding:4px 0;width:100%}
+        .tab{padding:8px 12px;text-align:center;cursor:pointer;font-weight:700;font-size:.8rem;transition:.3s;color:#555;display:inline-flex;align-items:center;gap:4px}
+        .tab:hover{color:var(--cor-principal)}
+        .tab.active{color:var(--cor-principal);border-bottom:3px solid var(--cor-principal)}
+        .tab-servicos{padding:8px 12px;text-align:center;cursor:pointer;font-weight:700;font-size:.8rem;transition:.3s;color:#555;display:inline-flex;align-items:center;gap:4px;background:none;border:none}
+        .tab-servicos:hover{color:var(--cor-principal)}
+        .btn-comunidade{background:var(--cor-principal);color:#fff;border:none;border-radius:30px;padding:6px 16px;font-weight:700;font-size:.8rem;transition:.3s;display:inline-flex;align-items:center;gap:6px;margin-left:6px}
+        .btn-comunidade:hover{background:#e05f00;transform:scale(1.04)}
+        .hero-wrapper{display:flex;flex-direction:column;min-height:100vh;background:var(--cor-fundo);position:relative;width:100%;max-width:100vw;overflow-x:hidden}
+        .hero{flex:0 0 90%;position:relative;overflow:hidden;min-height:300px;width:100%;background-color:var(--cor-principal);background-image:url('https://i.postimg.cc/63rvMFSD/image-1784493425671.jpg');background-size:cover;background-position:center}
+        .hero .overlay{position:absolute;width:100%;height:100%;background:rgba(0,0,0,0.45);z-index:1}
+        .hero-btn-wrapper{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:20;width:90%;max-width:350px;text-align:center;pointer-events:none}
+        .btn-login-hero{pointer-events:auto;background:var(--cor-principal);color:#fff;padding:10px 24px;font-size:1rem;font-weight:700;border:2px solid var(--cor-principal);border-radius:60px;cursor:pointer;transition:.35s;letter-spacing:1px;display:inline-block;width:100%;box-shadow:none;text-align:center}
+        .btn-login-hero:hover{background:#e05f00;color:#fff;transform:scale(1.04);box-shadow:0 4px 12px rgba(255,106,0,0.3)}
+        .btn-login-hero i{margin-right:8px}
+        .feedback{flex:0 0 auto;background:var(--cor-fundo);border-top:1px solid var(--cor-borda);display:flex;align-items:center;justify-content:center;padding:6px 10px;min-height:60px;width:100%}
+        .feedback-inner{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;width:100%;max-width:900px;gap:6px}
+        .feedback-item{flex:0 1 120px;background:var(--cor-superficie);border-radius:8px;padding:6px 10px;text-align:center;cursor:pointer;transition:.25s;border:1px solid transparent;display:flex;align-items:center;gap:8px}
+        .feedback-item:hover{border-color:var(--cor-principal);background:#fff;box-shadow:0 4px 12px var(--shadow);transform:translateY(-2px)}
+        .feedback-item .icon{font-size:1.1rem;color:var(--cor-principal);flex-shrink:0}
+        .feedback-item .info{display:flex;flex-direction:column;align-items:flex-start}
+        .feedback-item .number{font-size:1.1rem;font-weight:900;color:var(--cor-texto);line-height:1.2}
+        .feedback-item .label{font-size:.6rem;color:#777;font-weight:600;letter-spacing:.3px}
+        .feedback-item .stars{color:#D4AF37;font-size:.8rem}
+        .servicos-page{display:none;padding:60px 16px 40px;background:var(--cor-fundo);min-height:70vh;width:100%;max-width:100vw;animation:fadeIn .4s ease}
+        .servicos-page.active{display:block}
+        .servicos-page .page-header{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto 20px;padding-bottom:10px;border-bottom:2px solid var(--cor-borda);flex-wrap:wrap}
+        .servicos-page .page-header h2{font-size:1.3rem;font-weight:800;color:var(--cor-texto)}
+        .servicos-page .page-header h2 span{color:var(--cor-principal)}
+        .servicos-page .page-header .btn-back{padding:6px 16px;background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:30px;font-size:.8rem;font-weight:600;cursor:pointer;transition:.3s;color:var(--cor-texto);display:flex;align-items:center;gap:6px}
+        .servicos-page .page-header .btn-back:hover{background:var(--cor-principal);color:#fff;border-color:var(--cor-principal)}
+        .servicos-page .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:900px;margin:0 auto 20px}
+        .servicos-page .card-servico{background:var(--cor-fundo);border:2px solid var(--cor-borda);border-radius:12px;padding:20px 16px;text-align:center;cursor:pointer;transition:all .3s ease;box-shadow:var(--shadow)}
+        .servicos-page .card-servico:hover{transform:translateY(-4px);border-color:var(--cor-principal);box-shadow:0 8px 24px rgba(255,106,0,0.15)}
+        .servicos-page .card-servico .icon{font-size:2.5rem;display:block;margin-bottom:8px}
+        .servicos-page .card-servico h4{font-size:1rem;color:var(--cor-texto);margin-bottom:4px}
+        .servicos-page .card-servico p{font-size:.8rem;color:#888}
+        .servicos-page .card-servico.active{background:var(--cor-principal);border-color:var(--cor-principal);color:#fff}
+        .servicos-page .card-servico.active h4{color:#fff}
+        .servicos-page .card-servico.active p{color:rgba(255,255,255,0.8)}
+        .servicos-page .resultado{max-width:900px;margin:0 auto;animation:fadeIn .3s ease}
+        .servicos-page .placeholder{text-align:center;color:#999;padding:80px 20px;font-style:italic}
+        .servicos-page .card{background:var(--cor-fundo);border-radius:10px;padding:25px;border-left:7px solid var(--cor-principal);box-shadow:var(--shadow);animation:fadeIn .3s;border:1px solid var(--cor-borda)}
+        .servicos-page .card h2{color:var(--cor-principal);font-size:1.5rem;margin-bottom:8px}
+        .servicos-page .card .descricao{line-height:1.7;color:#555;font-size:.95rem}
+        .servicos-page .card h4{margin:16px 0 8px;font-size:1rem}
+        .servicos-page .lista-servicos{list-style:none;padding:0}
+        .servicos-page .lista-servicos li{padding:10px 14px;border-bottom:1px dashed var(--cor-borda);color:var(--cor-principal);font-weight:600;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:8px}
+        .servicos-page .lista-servicos li:hover{background:#fff3e0;padding-left:24px}
+        .servicos-page .btn-solicitar{background:var(--cor-principal);color:#fff;border:none;padding:12px 28px;border-radius:8px;font-weight:700;cursor:pointer;transition:.3s;margin-top:12px;font-size:1rem;display:inline-flex;align-items:center;gap:8px}
+        .servicos-page .btn-solicitar:hover{background:#e56d00;transform:translateY(-2px)}
+        .modal-servico{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;z-index:999;backdrop-filter:blur(4px)}
+        .modal-servico.ativo{display:flex}
+        .modal-servico .modal-box{background:var(--cor-fundo);width:90%;max-width:450px;padding:30px 24px;border-radius:10px;text-align:center;animation:fadeIn .3s;border:1px solid var(--cor-borda);box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+        .modal-servico .modal-box h3{color:var(--cor-principal);font-size:1.3rem;margin-bottom:12px}
+        .modal-servico .modal-box p{color:#555;line-height:1.6;margin-bottom:20px}
+        .modal-servico .modal-box .btn-group{display:flex;flex-direction:column;gap:8px}
+        .modal-servico .modal-box .btn-group .btn-enviar{background:var(--cor-principal);color:#fff;border:none;padding:12px;border-radius:8px;font-weight:700;cursor:pointer;transition:.3s;font-size:.95rem}
+        .modal-servico .modal-box .btn-group .btn-enviar:hover{background:#e56d00}
+        .modal-servico .modal-box .btn-group .btn-cancelar{background:#e0e0e0;color:#333;border:none;padding:12px;border-radius:8px;font-weight:600;cursor:pointer;transition:.3s;font-size:.95rem}
+        .modal-servico .modal-box .btn-group .btn-cancelar:hover{background:#ccc}
+        .search-page-container{display:none;padding:60px 16px 40px;background:var(--cor-fundo);min-height:70vh;width:100%;max-width:100vw;animation:fadeIn .4s ease}
+        .search-page-container.active{display:block}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        .search-page-container .page-header{display:flex;align-items:center;gap:12px;max-width:800px;margin:0 auto 20px;padding-bottom:10px;border-bottom:2px solid var(--cor-borda);flex-wrap:wrap}
+        .search-page-container .page-header h2{font-size:1.3rem;font-weight:800;color:var(--cor-texto)}
+        .search-page-container .page-header h2 span{color:var(--cor-principal)}
+        .search-page-container .page-header .btn-back{padding:6px 16px;background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:30px;font-size:.8rem;font-weight:600;cursor:pointer;transition:.3s;color:var(--cor-texto);display:flex;align-items:center;gap:6px}
+        .search-page-container .page-header .btn-back:hover{background:var(--cor-principal);color:#fff;border-color:var(--cor-principal)}
+        .search-page-container .input-group{display:flex;max-width:800px;margin:0 auto 10px;gap:10px;flex-wrap:wrap;align-items:center}
+        .search-page-container .input-group select,.search-page-container .input-group input{flex:1;min-width:200px;padding:10px;border:1px solid var(--cor-borda);border-radius:5px;font-size:14px;background:#fff;cursor:pointer;transition:border-color .2s}
+        .search-page-container .input-group select:focus,.search-page-container .input-group input:focus{outline:none;border-color:var(--cor-principal);box-shadow:0 0 0 2px rgba(245,124,0,0.15)}
+        .search-page-container .radio-group{display:flex;gap:25px;margin:15px 0;padding:12px 15px;background:#fff8f0;border-radius:8px;border:1px solid #ffe0c0;align-items:center;flex-wrap:wrap;max-width:800px;margin-left:auto;margin-right:auto}
+        .search-page-container .radio-group label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:15px;color:#333;padding:6px 12px;border-radius:20px;transition:background .2s;user-select:none}
+        .search-page-container .radio-group label:hover{background:#ffe8cc}
+        .search-page-container .radio-group input[type="radio"]{accent-color:var(--cor-principal);width:17px;height:17px;cursor:pointer}
+        .search-page-container .municipio-freguesia-group{display:flex;gap:10px;margin:0 auto 15px;flex-wrap:wrap;max-width:800px;animation:fadeIn .3s ease}
+        .search-page-container .municipio-freguesia-group select{flex:1;min-width:180px;padding:10px;border:1px solid var(--cor-borda);border-radius:5px;font-size:14px;background:#fff;cursor:pointer;transition:border-color .2s}
+        .search-page-container .municipio-freguesia-group select:focus{outline:none;border-color:var(--cor-principal);box-shadow:0 0 0 2px rgba(245,124,0,0.15)}
+        .search-page-container .btn-pesquisar{background:var(--cor-principal);color:#fff;border:none;padding:10px 25px;border-radius:5px;cursor:pointer;font-size:16px;font-weight:bold;margin:10px auto 20px;transition:background .2s;display:block;max-width:800px;width:100%}
+        .search-page-container .btn-pesquisar:hover{background:#e56d00}
+        .search-page-container .result{max-width:800px;margin:20px auto 0;border-top:2px solid var(--cor-principal);padding-top:15px;min-height:350px;animation:fadeIn .3s ease}
+        .search-page-container .placeholder{text-align:center;color:#888;margin-top:120px;font-size:17px;font-style:italic}
+        .search-page-container .info-card{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:8px;padding:20px;margin-bottom:15px;line-height:1.6}
+        .search-page-container .info-card h3{color:var(--cor-principal);margin:0 0 10px 0;font-size:18px}
+        .search-page-container .info-card p{margin:6px 0;color:#444}
+        .search-page-container .destaque{background:#fff8f0;padding:10px 15px;border-radius:6px;border-left:3px solid var(--cor-principal);margin-top:10px;font-weight:500;color:#333}
+        @media(max-width:500px){.search-page-container .input-group,.search-page-container .municipio-freguesia-group{flex-direction:column}.search-page-container .radio-group{flex-direction:column;gap:8px;align-items:flex-start}}
+        .page-section{display:none;padding:60px 12px 40px;background:var(--cor-fundo);min-height:70vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;max-width:100vw}
+        .page-section.active{display:flex;animation:fadeIn .4s ease}
+        .page-section .section-header{width:100%;max-width:800px;display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--cor-borda);justify-content:flex-start;flex-wrap:wrap}
+        .page-section .section-header h2{font-size:1.3rem;font-weight:800;color:var(--cor-texto)}
+        .page-section .section-header h2 span{color:var(--cor-principal)}
+        .page-section .section-header .btn-back{padding:6px 16px;background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:30px;font-size:.8rem;font-weight:600;cursor:pointer;transition:.3s;color:var(--cor-texto);display:flex;align-items:center;gap:6px}
+        .page-section .section-header .btn-back:hover{background:var(--cor-principal);color:#fff;border-color:var(--cor-principal)}
+        .page-section .content-placeholder{text-align:center;padding:30px 16px;max-width:800px;margin:0 auto;width:100%}
+        .page-section .content-placeholder i{font-size:3rem;color:var(--cor-principal);opacity:.25;display:block;margin-bottom:12px}
+        .page-section .content-placeholder h3{font-size:1.2rem;color:#333;margin-bottom:8px}
+        .page-section .content-placeholder p{font-size:.95rem;color:#555;line-height:1.8;text-align:left}
+        .footer{display:none;background:var(--cor-superficie);color:#555;padding:24px 12px 12px;border-top:1px solid var(--cor-borda);width:100%}
+        .footer.active{display:block}
+        .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:20px}
+        @media(min-width:768px){.footer-inner{grid-template-columns:1.5fr 1fr 1fr 1fr}}
+        .footer h4{color:var(--cor-texto);font-size:1rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+        .footer h4 i{color:var(--cor-principal)}
+        .footer p,.footer a{font-size:.85rem;line-height:2;transition:.3s}
+        .footer a:hover{color:var(--cor-principal)}
+        .footer .social{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+        .footer .social a{width:34px;height:34px;border-radius:50%;background:var(--cor-fundo);border:1px solid var(--cor-borda);display:flex;align-items:center;justify-content:center;transition:.3s;font-size:1rem;color:#555}
+        .footer .social a:hover{background:var(--cor-principal);color:#fff;border-color:var(--cor-principal);transform:translateY(-2px)}
+        .footer form{display:flex;flex-direction:column;gap:6px}
+        .footer form input{padding:8px 12px;border-radius:8px;border:1px solid var(--cor-borda);background:var(--cor-fundo);color:var(--cor-texto);font-size:.85rem}
+        .footer form input:focus{outline:none;border-color:var(--cor-principal)}
+        .footer form .checkbox-group{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#777}
+        .footer form .checkbox-group input{width:16px;height:16px;accent-color:var(--cor-principal)}
+        .footer form .btn-enviar{padding:10px;background:var(--cor-principal);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;transition:.3s;font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:6px}
+        .footer form .btn-enviar:hover{background:#e05f00;transform:translateY(-2px)}
+        .footer-bottom{text-align:center;padding-top:12px;margin-top:16px;border-top:1px solid var(--cor-borda);font-size:.75rem;color:#aaa}
+        .modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.5);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px}
+        .modal-overlay.active{display:flex}
+        .modal{background:var(--cor-fundo);border-radius:16px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:20px 16px;animation:modalIn .25s ease;position:relative;border:1px solid var(--cor-borda);box-shadow:0 16px 40px rgba(0,0,0,0.12)}
+        @keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+        .modal .close-modal{position:absolute;top:12px;right:14px;font-size:1.3rem;cursor:pointer;color:#999;transition:.3s;background:none;border:none}
+        .modal .close-modal:hover{color:var(--cor-texto);transform:rotate(90deg)}
+        .modal h2{font-size:1.2rem;font-weight:800;color:var(--cor-texto);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+        .modal h2 .highlight{color:var(--cor-principal)}
+        .modal .sub{color:#888;font-size:.85rem;margin-bottom:14px}
+        .modal .form-group{margin-bottom:10px}
+        .modal label{display:block;font-weight:600;font-size:.8rem;color:#444;margin-bottom:4px}
+        .modal input,.modal select,.modal textarea{width:100%;padding:10px 12px;border:1px solid var(--cor-borda);border-radius:8px;font-size:.85rem;background:var(--cor-fundo);color:var(--cor-texto);transition:.3s}
+        .modal input:focus,.modal select:focus,.modal textarea:focus{outline:none;border-color:var(--cor-principal);box-shadow:0 0 0 3px rgba(255,106,0,0.10)}
+        .modal textarea{min-height:60px;resize:vertical}
+        .modal .radio-group{display:flex;gap:16px;margin:6px 0 10px;flex-wrap:wrap}
+        .modal .radio-group label{display:flex;align-items:center;gap:6px;font-weight:500;cursor:pointer;color:#444;font-size:.85rem}
+        .modal .radio-group input[type="radio"]{width:16px;height:16px;accent-color:var(--cor-principal)}
+        .modal .btn-primary{width:100%;padding:12px;background:var(--cor-principal);color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.9rem;cursor:pointer;transition:.3s;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px}
+        .modal .btn-primary:hover{background:#e05f00;transform:translateY(-2px)}
+        .modal .btn-secondary{width:100%;padding:10px;background:transparent;color:#555;border:1px solid var(--cor-borda);border-radius:8px;font-weight:600;cursor:pointer;transition:.3s;margin-top:6px;font-size:.85rem}
+        .modal .btn-secondary:hover{border-color:var(--cor-principal);color:var(--cor-texto)}
+        .modal .form-links{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px;font-size:.85rem}
+        .modal .form-links a{color:var(--cor-principal);font-weight:600;cursor:pointer;transition:.3s}
+        .modal .form-links a:hover{text-decoration:underline}
+        .modal .message-box{padding:10px 14px;border-radius:8px;margin:8px 0;font-weight:500;font-size:.85rem;display:none}
+        .modal .message-box.show{display:block}
+        .modal .message-box.success{background:#e6f5e6;color:#2e7d32;border:1px solid #a5d6a7}
+        .modal .message-box.warning{background:#fff3e0;color:#e65100;border:1px solid #ffcc80}
+        .admin-page{display:none!important;min-height:100vh;background:var(--cor-superficie);width:100%;max-width:100vw;overflow-x:hidden}
+        .admin-page.active{display:block!important}
+        .admin-header-mobile{display:flex;align-items:center;justify-content:space-between;background:var(--cor-fundo);padding:8px 12px;border-bottom:1px solid var(--cor-borda);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.04);width:100%}
+        .admin-header-mobile .left-group{display:flex;align-items:center;gap:10px}
+        .admin-header-mobile .right-group{display:flex;align-items:center;gap:10px}
+        .admin-header-mobile .icon-btn{background:none;border:none;font-size:1.2rem;color:#555;cursor:pointer;transition:.3s;padding:4px;position:relative}
+        .admin-header-mobile .icon-btn:hover{color:var(--cor-principal)}
+        .admin-header-mobile .icon-btn .badge{position:absolute;top:-4px;right:-4px;background:#d32f2f;color:#fff;font-size:.5rem;font-weight:700;border-radius:50%;padding:1px 5px;min-width:14px;text-align:center}
+        .admin-header-mobile .avatar{width:30px;height:30px;border-radius:50%;background:var(--cor-principal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
+        .admin-header-mobile .title-area{font-weight:700;font-size:.85rem;color:var(--cor-texto)}
+        .admin-header-mobile .title-area span{color:var(--cor-principal)}
+        .admin-sidebar-mobile{position:fixed;top:0;left:-280px;width:280px;height:100%;background:var(--cor-fundo);border-right:1px solid var(--cor-borda);padding:12px 10px;overflow-y:auto;transition:left .3s ease;z-index:200;box-shadow:2px 0 12px rgba(0,0,0,0.08)}
+        .admin-sidebar-mobile.open{left:0}
+        .admin-sidebar-mobile .admin-brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.85rem;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--cor-borda)}
+        .admin-sidebar-mobile .admin-brand span{color:var(--cor-principal)}
+        .admin-sidebar-mobile .admin-brand img{height:20px}
+        .admin-sidebar-mobile .menu-section{font-size:.5rem;text-transform:uppercase;letter-spacing:.6px;color:#999;font-weight:700;padding:8px 10px 2px}
+        .admin-sidebar-mobile .menu-item{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:6px;color:#555;font-weight:500;font-size:.8rem;transition:all .3s ease;cursor:pointer;margin-bottom:1px}
+        .admin-sidebar-mobile .menu-item i{font-size:1rem;width:18px;text-align:center;color:#aaa}
+        .admin-sidebar-mobile .menu-item:hover{background:var(--cor-superficie);color:var(--cor-principal)}
+        .admin-sidebar-mobile .menu-item.active{background:var(--cor-principal);color:#fff}
+        .admin-sidebar-mobile .menu-item.active i{color:#fff}
+        .admin-sidebar-mobile .menu-item .badge{margin-left:auto;background:var(--cor-principal);color:#fff;padding:0 6px;border-radius:50px;font-size:.55rem;font-weight:700;min-width:16px;text-align:center}
+        .admin-sidebar-mobile .menu-item.logout{margin-top:10px;border-top:1px solid var(--cor-borda);padding-top:10px;color:#999}
+        .admin-sidebar-mobile .menu-item.logout:hover{color:#d32f2f}
+        .admin-sidebar-mobile .menu-item.logout i{color:#999}
+        .admin-sidebar-mobile .menu-item.logout:hover i{color:#d32f2f}
+        .sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:150;display:none}
+        .sidebar-overlay.active{display:block}
+        .admin-main{flex:1;padding:12px 10px;min-height:calc(100vh - 56px);overflow-x:hidden;width:100%}
+        .admin-main .admin-header-desktop{display:none}
+        @media(min-width:768px){.admin-main .admin-header-desktop{display:flex!important;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+        .admin-main .admin-header-desktop h1{font-size:1.5rem;font-weight:800;color:var(--cor-texto)}
+        .admin-main .admin-header-desktop .admin-user{display:flex;align-items:center;gap:10px;font-size:.85rem;color:#888}
+        .admin-main .admin-header-desktop .admin-user .avatar{width:36px;height:36px;border-radius:50%;background:var(--cor-principal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}}
+        .admin-sidebar-desktop{display:none}
+        @media(min-width:768px){.admin-sidebar-desktop{display:flex!important;flex-direction:column;width:220px;background:var(--cor-fundo);border-right:1px solid var(--cor-borda);padding:16px 10px;position:fixed;top:0;bottom:0;overflow-y:auto;z-index:50;box-shadow:2px 0 8px rgba(0,0,0,0.03);gap:2px}
+        .admin-sidebar-desktop .admin-brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.85rem;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--cor-borda)}
+        .admin-sidebar-desktop .admin-brand span{color:var(--cor-principal)}
+        .admin-sidebar-desktop .admin-brand img{height:20px}
+        .admin-sidebar-desktop .menu-section{font-size:.5rem;text-transform:uppercase;letter-spacing:.6px;color:#999;font-weight:700;padding:8px 10px 2px}
+        .admin-sidebar-desktop .menu-item{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:6px;color:#555;font-weight:500;font-size:.8rem;transition:all .3s ease;cursor:pointer;margin-bottom:1px}
+        .admin-sidebar-desktop .menu-item i{font-size:1rem;width:18px;text-align:center;color:#aaa}
+        .admin-sidebar-desktop .menu-item:hover{background:var(--cor-superficie);color:var(--cor-principal)}
+        .admin-sidebar-desktop .menu-item.active{background:var(--cor-principal);color:#fff}
+        .admin-sidebar-desktop .menu-item.active i{color:#fff}
+        .admin-sidebar-desktop .menu-item .badge{margin-left:auto;background:var(--cor-principal);color:#fff;padding:0 6px;border-radius:50px;font-size:.55rem;font-weight:700;min-width:16px;text-align:center}
+        .admin-sidebar-desktop .menu-item.logout{margin-top:auto;border-top:1px solid var(--cor-borda);padding-top:10px;color:#999}
+        .admin-sidebar-desktop .menu-item.logout:hover{color:#d32f2f}
+        .admin-sidebar-desktop .menu-item.logout i{color:#999}
+        .admin-sidebar-desktop .menu-item.logout:hover i{color:#d32f2f}
+        .admin-main{margin-left:220px;padding:20px 24px}}
+        .admin-footer-mobile{background:var(--cor-fundo);border-top:1px solid var(--cor-borda);padding:8px 12px;text-align:center;font-size:.7rem;color:#888;margin-top:8px;width:100%}
+        .admin-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px;width:100%}
+        @media(min-width:768px){.admin-stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}}
+        .admin-stat-card{background:var(--cor-fundo);padding:10px 8px;border-radius:10px;border:1px solid var(--cor-borda);transition:all .3s ease;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
+        .admin-stat-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.08);border-color:var(--cor-principal)}
+        .admin-stat-card .card-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;flex-shrink:0}
+        .admin-stat-card .card-icon.orange{background:var(--cor-principal)}
+        .admin-stat-card .card-icon.gold{background:#D4AF37}
+        .admin-stat-card .card-icon.green{background:#2e7d32}
+        .admin-stat-card .card-icon.blue{background:#1976d2}
+        .admin-stat-card .card-icon.purple{background:#7b1fa2}
+        .admin-stat-card .card-icon.red{background:#c62828}
+        .admin-stat-card .card-icon.teal{background:#00897b}
+        .admin-stat-card .card-info .number{font-size:1.1rem;font-weight:900;color:var(--cor-texto);line-height:1.2}
+        .admin-stat-card .card-info .label{font-size:.6rem;color:#888;font-weight:600}
+        @media(min-width:768px){.admin-stat-card .card-icon{width:40px;height:40px;font-size:1.2rem}
+        .admin-stat-card .card-info .number{font-size:1.4rem}
+        .admin-stat-card .card-info .label{font-size:.7rem}}
+        .admin-table-wrap{background:var(--cor-fundo);border-radius:10px;border:1px solid var(--cor-borda);overflow:hidden;margin-bottom:12px;box-shadow:var(--shadow);width:100%;overflow-x:auto}
+        .admin-table-wrap .table-header{padding:8px 10px;border-bottom:1px solid var(--cor-borda);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+        .admin-table-wrap .table-header h3{font-size:.85rem;font-weight:700;color:var(--cor-texto);display:flex;align-items:center;gap:4px}
+        .admin-table-wrap .table-header h3 i{color:var(--cor-principal)}
+        .admin-table-wrap .table-header .badge-count{background:var(--cor-superficie);color:#555;padding:2px 8px;border-radius:50px;font-weight:600;font-size:.65rem}
+        .admin-table-wrap .table-header .link-ver-todos{color:var(--cor-principal);font-weight:600;font-size:.7rem;cursor:pointer}
+        .admin-table{width:100%;border-collapse:collapse;font-size:.7rem;min-width:500px}
+        .admin-table th{text-align:left;padding:5px 8px;background:var(--cor-superficie);font-weight:600;font-size:.55rem;text-transform:uppercase;letter-spacing:.4px;color:#888}
+        .admin-table td{padding:5px 8px;border-bottom:1px solid var(--cor-borda);color:#444;font-size:.7rem}
+        .admin-table tr:hover td{background:var(--cor-superficie)}
+        .admin-table .status-badge{display:inline-block;padding:1px 6px;border-radius:50px;font-size:.55rem;font-weight:600}
+        .admin-table .status-badge.pending{background:#fff3e0;color:#e65100}
+        .admin-table .status-badge.approved{background:#e8f5e9;color:#2e7d32}
+        .admin-table .status-badge.rejected{background:#ffebee;color:#c62828}
+        .admin-table .status-badge.active{background:#e8f5e9;color:#2e7d32}
+        .admin-table .status-badge.inactive{background:#ffebee;color:#c62828}
+        .admin-table .status-badge.validado{background:#e8f5e9;color:#2e7d32}
+        .admin-table .status-badge.recusado{background:#ffebee;color:#c62828}
+        .admin-table .status-badge.agendado{background:#e3f2fd;color:#0d47a1}
+        .admin-table .btn-action{padding:3px 8px;border-radius:50px;border:none;font-size:.55rem;font-weight:600;cursor:pointer;transition:all .3s ease;display:inline-flex;align-items:center;gap:2px;margin:1px;white-space:nowrap}
+        .admin-table .btn-action.approve{background:var(--cor-principal);color:#fff}
+        .admin-table .btn-action.approve:hover{transform:scale(1.05)}
+        .admin-table .btn-action.reject{background:#e0e0e0;color:#555}
+        .admin-table .btn-action.reject:hover{background:#d32f2f;color:#fff}
+        .admin-table .btn-action.edit{background:#1976d2;color:#fff}
+        .admin-table .btn-action.edit:hover{transform:scale(1.05)}
+        .admin-table .btn-action.delete{background:#c62828;color:#fff}
+        .admin-table .btn-action.delete:hover{transform:scale(1.05)}
+        @media(max-width:600px){.admin-table td:last-child{display:flex;flex-direction:column;gap:3px;padding:4px 6px}
+        .admin-table .btn-action{width:100%;justify-content:center;padding:4px 6px;font-size:.5rem}
+        .admin-table td:last-child span{display:none}}
+        @media(min-width:601px){.admin-table td:last-child{display:table-cell}
+        .admin-table .btn-action{padding:2px 8px;font-size:.55rem}}
+        @media(min-width:768px){.admin-table .btn-action{padding:3px 10px;font-size:.6rem}
+        .admin-table{font-size:.75rem;min-width:auto}
+        .admin-table th,.admin-table td{padding:6px 12px}
+        .admin-main{padding:16px 20px}
+        .admin-stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}}
+        @media(max-width:767px){.admin-sidebar-desktop{display:none!important}
+        .admin-main .admin-header-desktop{display:none!important}
+        .admin-header-mobile{display:flex!important}
+        .admin-sidebar-mobile{display:block!important}
+        .admin-footer-mobile{display:block!important}
+        .admin-main{padding:10px 8px}
+        .admin-stats{grid-template-columns:1fr 1fr;gap:6px}
+        .admin-stat-card{padding:8px 6px;gap:6px}
+        .admin-stat-card .card-icon{width:28px;height:28px;font-size:.85rem}
+        .admin-stat-card .card-info .number{font-size:1rem}
+        .admin-stat-card .card-info .label{font-size:.55rem}
+        .admin-table-wrap .table-header{padding:6px 8px;flex-wrap:wrap}
+        .admin-table{font-size:.6rem;min-width:450px}
+        .admin-table th,.admin-table td{padding:4px 6px}}
+        .hidden{display:none!important}.text-center{text-align:center}
+        #progressoModal .modal{max-width:400px}
+        #progressoModal .progress-container{background:var(--cor-superficie);border-radius:50px;overflow:hidden;height:8px;margin:16px 0 8px;box-shadow:inset 0 1px 3px rgba(0,0,0,0.1)}
+        #progressoModal .progress-bar{height:100%;background:linear-gradient(90deg,var(--cor-principal),#D4AF37);border-radius:50px;transition:width .5s cubic-bezier(.4,0,.2,1);width:0%;position:relative}
+        #progressoModal .progress-bar::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shimmer 1.5s infinite}
+        @keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+        #progressoModal .progress-percent{text-align:center;font-size:.85rem;font-weight:700;color:var(--cor-principal);margin:4px 0 0;font-family:'Courier New',monospace}
+        #progressoModal .progress-status{text-align:center;font-size:.8rem;color:#888;margin:4px 0 12px}
+        .preview-container{border:2px solid var(--cor-principal);border-radius:8px;padding:8px;margin:8px 0;background:#f8f9fa}
+        .preview-container img{max-width:100%;max-height:150px;border-radius:4px;display:block;margin:0 auto}
+        .preview-container .preview-info{text-align:center;font-size:.8rem;color:#555;margin-top:4px}
+        .preview-container .btn-remover-preview{display:block;margin:4px auto;padding:2px 12px;background:#dc3545;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:.7rem}
+        .preview-container .btn-remover-preview:hover{background:#c82333}
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="top-guia">
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input type="text" id="guiaInput" placeholder="Guia da Vida Local em Portugal" autocomplete="off" onfocus="abrirDropdownPesquisa()" oninput="filtrarDropdownPesquisa(this.value)" onblur="fecharDropdownPesquisaDelay()">
+                    <div class="search-dropdown" id="searchDropdown">
+                        <!-- Apenas Cidades e Localidades -->
+                        <div class="dropdown-item" data-tipo="cidades">🏙️ Cidades e Localidades - Portugal</div>
+                    </div>
+                    <button onclick="executarGuiaInput()"><i class="fas fa-search"></i> Ir</button>
+                </div>
+            </div>
+        </div>
+        <div class="menu">
+            <a href="#" onclick="showSection('inicio')">INÍCIO</a>
+            <a href="#" onclick="showSection('acerca')">Acerca</a>
+            <a href="#" onclick="showSection('termos')">Termos</a>
+            <a href="#" onclick="showSection('contactos')">Contactos</a>
+        </div>
+        <div class="brand">
+            <span class="icon">🎓</span>
+            <span>Study</span><span>Connection</span>
+        </div>
+        <div class="tabs">
+            <div class="tab active" onclick="showSection('noticias')">NOTÍCIAS EM FOCO</div>
+            <button class="tab-servicos" onclick="abrirPaginaServicos()"><i class="fas fa-briefcase"></i> NOSSOS SERVIÇOS</button>
+            <button class="btn-comunidade" onclick="openModal('loginModal')"><i class="fas fa-users"></i> Nossa Comunidade</button>
+        </div>
+    </header>
+
+    <!-- HOME PAGE - IMAGEM CORRIGIDA -->
+    <div id="paginaInicial" class="hero-wrapper">
+        <div class="hero" id="hero">
+            <div class="overlay"></div>
+            <div class="hero-btn-wrapper">
+                <button class="btn-login-hero" onclick="openModal('loginModal')"><i class="fas fa-sign-in-alt"></i> Registar / Entrar</button>
+            </div>
+        </div>
+        <div class="feedback" id="feedback">
+            <div class="feedback-inner">
+                <div class="feedback-item" onclick="abrirModalFeedback('visitantes')">
+                    <span class="icon"><i class="fas fa-eye"></i></span>
+                    <div class="info"><div class="number" id="visitantesCount">0</div><div class="label">Visitantes</div></div>
+                </div>
+                <div class="feedback-item" onclick="abrirModalFeedback('utilizadores')">
+                    <span class="icon"><i class="fas fa-users"></i></span>
+                    <div class="info"><div class="number" id="membrosCount">0</div><div class="label">Utilizadores</div></div>
+                </div>
+                <div class="feedback-item" onclick="abrirModalFeedback('avaliacao')">
+                    <span class="icon"><i class="fas fa-star"></i></span>
+                    <div class="info"><div class="stars" id="avaliacaoStars">⭐⭐⭐⭐⭐</div><div class="label">Avaliação: <span id="avaliacaoValor">0.0</span></div></div>
+                </div>
+                <div class="feedback-item" onclick="abrirModalFeedback('parceiros')">
+                    <span class="icon"><i class="fas fa-handshake"></i></span>
+                    <div class="info"><div class="number" id="parceirosCount">0</div><div class="label">Parceiros</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVIÇOS PAGE -->
+    <div class="servicos-page" id="servicosPage">
+        <div class="page-header">
+            <button class="btn-back" onclick="fecharPaginaServicos()"><i class="fas fa-arrow-left"></i> Voltar</button>
+            <h2><span>Nossos</span> Serviços</h2>
+        </div>
+
+        <div class="cards-grid" id="servicosCards"></div>
+
+        <div class="resultado" id="resultadoServicos">
+            <div class="placeholder">Selecione um serviço para visualizar os detalhes.</div>
+        </div>
+    </div>
+
+    <!-- MODAL SERVIÇO -->
+    <div class="modal-servico" id="modalServico">
+        <div class="modal-box">
+            <h3><i class="fas fa-paper-plane" style="color:var(--cor-principal);"></i> Solicitação de Serviço</h3>
+            <p id="mensagemModal">Deseja solicitar o serviço?</p>
+            <div class="btn-group">
+                <button class="btn-enviar" onclick="solicitarServico()">Enviar Solicitação</button>
+                <button class="btn-cancelar" onclick="fecharModalServico()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINAS DE PESQUISA - APENAS CIDADES -->
+    <div class="search-page-container" id="page-cidades">
+        <div class="page-header">
+            <button class="btn-back" onclick="fecharPaginaPesquisa()"><i class="fas fa-arrow-left"></i> Voltar</button>
+            <h2><span>Cidades</span> e Localidades</h2>
+        </div>
+        <div class="input-group">
+            <select id="distritoSelect" aria-label="Selecione o distrito ou região autónoma">
+                <option value="">-- Selecione o distrito / região autónoma --</option>
+            </select>
+        </div>
+        <div class="radio-group" id="radioGroup" style="display:none;">
+            <label><input type="radio" name="opcao" value="gerais" checked> Informações gerais</label>
+            <label><input type="radio" name="opcao" value="municipios"> Municípios</label>
+        </div>
+        <div class="municipio-freguesia-group" id="municipioFreguesiaGroup" style="display:none;">
+            <select id="municipioSelect" aria-label="Selecionar município"><option value="">-- Selecionar município --</option></select>
+            <select id="freguesiaSelect" aria-label="Selecionar freguesia"><option value="">-- Selecionar freguesia --</option></select>
+        </div>
+        <button class="btn-pesquisar" id="btnPesquisarCidades">Pesquisar</button>
+        <div class="result" id="resultadoCidades"><div id="conteudoResultadoCidades"></div></div>
+    </div>
+
+    <!-- PÁGINAS INSTITUCIONAIS (mantidas) -->
+    <div class="page-section" id="section-acerca">
+        <div class="section-header"><button class="btn-back" onclick="showSection('inicio')"><i class="fas fa-arrow-left"></i> Voltar</button><h2><span>Acerca</span> da Study Connection</h2></div>
+        <div class="content-placeholder" id="conteudoAcerca"></div>
+    </div>
+    <div class="page-section" id="section-termos">
+        <div class="section-header"><button class="btn-back" onclick="showSection('inicio')"><i class="fas fa-arrow-left"></i> Voltar</button><h2><span>Termos</span> e Condições</h2></div>
+        <div class="content-placeholder" id="conteudoTermos"></div>
+    </div>
+    <div class="page-section" id="section-contactos">
+        <div class="section-header"><button class="btn-back" onclick="showSection('inicio')"><i class="fas fa-arrow-left"></i> Voltar</button><h2><span>Contactos</span></h2></div>
+        <div class="content-placeholder" id="conteudoContactos"></div>
+    </div>
+    <div class="page-section" id="section-noticias">
+        <div class="section-header"><button class="btn-back" onclick="showSection('inicio')"><i class="fas fa-arrow-left"></i> Voltar</button><h2><span>Notícias</span> em Foco</h2></div>
+        <div class="content-placeholder" id="conteudoNoticias"></div>
+    </div>
+
+    <!-- RODAPÉ (mantido) -->
+    <div class="footer" id="footer">
+        <div class="footer-inner">
+            <div><h4><i class="fas fa-file-contract"></i> Termos e Condições</h4><p id="footerTermos">Carregando...</p></div>
+            <div>
+                <h4><i class="fas fa-comment-dots"></i> Fale Connosco</h4>
+                <form onsubmit="enviarFormulario(event)">
+                    <input type="text" placeholder="Seu nome" required>
+                    <input type="tel" placeholder="Seu contacto">
+                    <input type="email" placeholder="Seu e-mail" required>
+                    <div class="checkbox-group"><input type="checkbox" id="concordoFooter" required><label for="concordoFooter">Concordo com os Termos</label></div>
+                    <button type="submit" class="btn-enviar"><i class="fas fa-paper-plane"></i> Enviar</button>
+                </form>
+            </div>
+            <div>
+                <h4><i class="fas fa-address-book"></i> Contactos</h4>
+                <div class="social" id="redesSociais">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <p style="margin-top:6px;"><i class="fas fa-envelope" style="color:var(--cor-principal);"></i> <span id="footerEmail">Carregando...</span></p>
+                <p><i class="fas fa-phone" style="color:var(--cor-principal);"></i> <span id="footerTelefone">Carregando...</span></p>
+            </div>
+            <div>
+                <h4><i class="fas fa-sitemap"></i> Mapa do Site</h4>
+                <a href="#" onclick="showSection('inicio')"><i class="fas fa-chevron-right" style="color:var(--cor-principal);font-size:.5rem;"></i> Início</a><br>
+                <a href="#" onclick="showSection('acerca')"><i class="fas fa-chevron-right" style="color:var(--cor-principal);font-size:.5rem;"></i> Acerca</a><br>
+                <a href="#" onclick="showSection('termos')"><i class="fas fa-chevron-right" style="color:var(--cor-principal);font-size:.5rem;"></i> Termos</a><br>
+                <a href="#" onclick="showSection('contactos')"><i class="fas fa-chevron-right" style="color:var(--cor-principal);font-size:.5rem;"></i> Contactos</a><br>
+                <a href="#" onclick="openModal('loginModal')"><i class="fas fa-chevron-right" style="color:var(--cor-principal);font-size:.5rem;"></i> Comunidade</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Study Connection. Todos os direitos reservados.</p></div>
+    </div>
+
+    <!-- MODAIS (mantidos) -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModal('loginModal')">✕</button>
+            <h2><i class="fas fa-lock" style="color:var(--cor-principal);"></i> <span class="highlight">Login</span></h2>
+            <p class="sub">Aceda à sua conta para fazer parte da comunidade</p>
+            <div id="loginMessage" class="message-box"></div>
+            <div class="form-group"><label>Nome de Utilizador</label><input type="text" id="loginEmail" placeholder="exemplo@estudante.com"></div>
+            <div class="form-group"><label>Palavra-passe</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+            <button class="btn-primary" onclick="processarLogin()"><i class="fas fa-arrow-right"></i> Entrar</button>
+            <div style="text-align:center;margin:12px 0 6px;font-size:.85rem;color:#555;line-height:1.5;">Efetuar registo para fazer parte da Comunidade Study Connection ou dos nossos Grupos de Parceiros.</div>
+            <div class="form-links">
+                <a onclick="closeModal('loginModal');openModal('registoModal')"><i class="fas fa-edit"></i> Regista-se</a>
+                <a onclick="closeModal('loginModal');openModal('criarContaModal')"><i class="fas fa-user-plus"></i> Criar Conta de Utilizador</a>
+            </div>
+            <p style="font-size:.65rem;color:#aaa;text-align:center;margin-top:6px;"><strong>Admin:</strong> admin@sc.com / 123456</p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="registoModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModal('registoModal')">✕</button>
+            <h2><i class="fas fa-edit" style="color:var(--cor-principal);"></i> <span class="highlight">Regista-se</span></h2>
+            <p class="sub">Preencha o formulário para solicitar a sua adesão.</p>
+            <div id="registoMessage" class="message-box"></div>
+            <div class="form-group">
+                <label>Como deseja registar-se?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="tipoRegisto" value="parceiro" onchange="toggleTipoRegisto()" checked> 🤝 Parceiro</label>
+                    <label><input type="radio" name="tipoRegisto" value="membro" onchange="toggleTipoRegisto()"> 👤 Membro da Comunidade</label>
+                </div>
+            </div>
+            <div class="form-group" id="parceiroClassificacao">
+                <label>Classificação do Parceiro</label>
+                <select id="tipoParceiro" onchange="atualizarCamposDinamicos()">
+                    <option value="individual">Parceiro Individual</option>
+                    <option value="institucional">Parceiro Institucional</option>
+                </select>
+            </div>
+            <div id="dynamicRegistoFields"></div>
+            <div class="form-group"><label>E-mail *</label><input type="email" id="regEmail" placeholder="exemplo@estudante.com"></div>
+            <div class="form-group"><label>Telefone / WhatsApp *</label><input type="tel" id="regTelefone" placeholder="+351 912 345 678"></div>
+            <div class="form-group">
+                <label>País de origem *</label>
+                <select id="regPais">
+                    <option value="">Selecione...</option>
+                    <option value="Angola">Angola</option>
+                    <option value="Brasil">Brasil</option>
+                    <option value="Cabo Verde">Cabo Verde</option>
+                    <option value="Moçambique">Moçambique</option>
+                    <option value="Portugal">Portugal</option>
+                    <option value="Outro">Outro</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Cidade em Portugal *</label><input type="text" id="regCidade" placeholder="Ex: Lisboa, Porto..."></div>
+            <div class="form-group"><label>Mensagem / Observações</label><textarea id="regMensagem" placeholder="Conte-nos mais sobre si..."></textarea></div>
+            <button class="btn-primary" onclick="enviarRegisto()"><i class="fas fa-paper-plane"></i> Enviar Pedido</button>
+            <p style="font-size:.65rem;color:#888;text-align:center;margin-top:6px;">* Campos obrigatórios. Aguarde validação do administrador.</p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="criarContaModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModal('criarContaModal')">✕</button>
+            <h2><i class="fas fa-user-plus" style="color:var(--cor-principal);"></i> <span class="highlight">Criar Conta de Utilizador</span></h2>
+            <p class="sub">Insira o código de validação recebido do administrador.</p>
+            <div id="criarContaMessage" class="message-box"></div>
+            <div class="form-group"><label>Código de Validação *</label><input type="text" id="codigoValidacao" placeholder="Ex: SC0001"></div>
+            <div class="form-group"><label>Nome de Utilizador (e-mail) *</label><input type="email" id="novoUsername" placeholder="exemplo@estudante.com"></div>
+            <div class="form-group"><label>Palavra-passe *</label><input type="password" id="novaSenha" placeholder="••••••••"></div>
+            <div class="form-group"><label>Confirmar Palavra-passe *</label><input type="password" id="confirmarSenha" placeholder="••••••••"></div>
+            <button class="btn-primary" onclick="criarContaFinal()"><i class="fas fa-check"></i> Criar Conta</button>
+            <div class="form-links"><a onclick="closeModal('criarContaModal');openModal('loginModal')"><i class="fas fa-arrow-left"></i> Voltar ao Login</a></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="feedbackModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModal('feedbackModal')">✕</button>
+            <h2><i class="fas fa-chart-line" style="color:var(--cor-principal);"></i> <span class="highlight" id="feedbackTitulo">Indicador</span></h2>
+            <div class="content-placeholder" style="text-align:center;padding:20px 0;">
+                <i class="fas fa-database" style="font-size:2.5rem;color:var(--cor-principal);opacity:.25;display:block;margin-bottom:10px;"></i>
+                <p style="font-size:1rem;color:#555;">Conteúdo em preparação.</p>
+                <p style="font-size:.85rem;color:#999;">Aguarda atualização pelos administradores.</p>
+            </div>
+            <button class="btn-secondary" onclick="closeModal('feedbackModal')" style="margin-top:10px;">Fechar</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="notificacoesModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModal('notificacoesModal')">✕</button>
+            <h2><i class="fas fa-bell" style="color:var(--cor-principal);"></i> <span class="highlight">Notificações</span></h2>
+            <p class="sub" id="notifCount">0 notificações</p>
+            <div id="notificacoesLista" style="max-height:250px;overflow-y:auto;"><p style="color:#999;text-align:center;padding:16px;">Nenhuma notificação no momento.</p></div>
+            <button class="btn-secondary" onclick="closeModal('notificacoesModal')" style="margin-top:10px;">Fechar</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="sairModal">
+        <div class="modal" style="max-width:380px;">
+            <button class="close-modal" onclick="closeModal('sairModal')">✕</button>
+            <h2><i class="fas fa-sign-out-alt" style="color:var(--cor-principal);"></i> <span class="highlight">Desejas Sair?</span></h2>
+            <p class="sub">Escolha uma das opções abaixo.</p>
+            <div style="display:flex;gap:10px;margin:14px 0;">
+                <button class="btn-primary" onclick="fecharSairComSim()" style="flex:1;padding:10px;font-size:.85rem;">Sim</button>
+                <button class="btn-secondary" onclick="closeModal('sairModal')" style="flex:1;padding:10px;font-size:.85rem;">Não</button>
+            </div>
+            <div id="sairOpcoes" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--cor-borda);">
+                <button class="btn-primary" onclick="terminarSessao()" style="width:100%;margin-bottom:6px;padding:10px;font-size:.85rem;"><i class="fas fa-sign-out-alt"></i> Terminar sessão</button>
+                <button class="btn-secondary" onclick="irParaHome()" style="width:100%;padding:10px;font-size:.85rem;"><i class="fas fa-home"></i> Home</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="progressoModal">
+        <div class="modal" style="max-width:400px;">
+            <h2 id="progressoTitulo" style="font-size:1.1rem;text-align:center;"><i class="fas fa-spinner fa-spin" style="color:var(--cor-principal);"></i> <span class="highlight">A processar...</span></h2>
+            <p id="progressoStatus" class="sub" style="text-align:center;margin-bottom:12px;font-size:.9rem;">Aguarde...</p>
+            <div class="progress-container"><div class="progress-bar" id="progressoBarra"></div></div>
+            <p class="progress-percent" id="progressoPercentual">0%</p>
+            <button class="btn-secondary" onclick="fecharProgresso()" style="margin-top:12px;padding:8px;font-size:.8rem;width:100%;"><i class="fas fa-times"></i> Fechar</button>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div class="admin-page" id="adminPage">
+        <div class="admin-header-mobile" id="adminHeaderMobile">
+            <div class="left-group">
+                <button class="icon-btn" id="menuHamburger" onclick="toggleSidebarMobile()"><i class="fas fa-bars"></i></button>
+                <span class="title-area">Study<span>Connection</span></span>
+            </div>
+            <div class="right-group">
+                <button class="icon-btn" onclick="abrirNotificacoes()"><i class="fas fa-bell"></i><span class="badge" id="notifBadgeMobile">0</span></button>
+                <div class="avatar" id="adminAvatarMobile">A</div>
+                <button class="icon-btn" onclick="abrirModalSair()" style="color:#999;font-size:1.1rem;"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebarMobile()"></div>
+
+        <nav class="admin-sidebar-mobile" id="adminSidebarMobile">
+            <div class="admin-brand"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23ff6b00'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-size='20' font-weight='900' fill='white' font-family='Inter'%3ESC%3C/text%3E%3C/svg%3E" alt="SC"/>Study<span>Connection</span></div>
+            <div class="menu-item active" onclick="adminView('dashboard');toggleSidebarMobile()" id="menuDashboardM"><i class="fas fa-chart-pie"></i> Dashboard</div>
+            <div class="menu-section">👥 Utilizadores</div>
+            <div class="menu-item" onclick="adminView('solicitacoes');toggleSidebarMobile()" id="menuSolicitacoesM"><i class="fas fa-clipboard-list"></i> Novas solicitações<span class="badge" id="badgeSolicitacoesM">0</span></div>
+            <div class="menu-item" onclick="adminView('utilizadores');toggleSidebarMobile()" id="menuUtilizadoresM"><i class="fas fa-users"></i> Utilizadores em activo</div>
+            <div class="menu-section">📝 Gestor de informações</div>
+            <div class="menu-item" onclick="adminView('paginas');toggleSidebarMobile()" id="menuPaginasM"><i class="fas fa-file-alt"></i> Informação Institucional</div>
+            <div class="menu-item" onclick="adminView('distritos');toggleSidebarMobile()" id="menuDistritosM"><i class="fas fa-map-marked-alt"></i> Distrito / Região autónoma</div>
+            <div class="menu-item" onclick="adminView('noticias');toggleSidebarMobile()" id="menuNoticiasM"><i class="fas fa-newspaper"></i> Notícia em foco</div>
+            <div class="menu-section">📋 Solicitações</div>
+            <div class="menu-item" onclick="adminView('servicos_solicitados');toggleSidebarMobile()" id="menuServicosSolicitadosM"><i class="fas fa-briefcase"></i> Solicitação de Serviços<span class="badge" id="badgeServicosSolicitadosM">0</span></div>
+            <div class="menu-section">📈 Relatórios</div>
+            <div class="menu-item" onclick="adminView('relatorios');toggleSidebarMobile()" id="menuRelatoriosM"><i class="fas fa-chart-bar"></i> Relatório financeiros</div>
+            <div class="menu-section">💬 Comunicação</div>
+            <div class="menu-item" onclick="adminView('chat');toggleSidebarMobile()" id="menuChatM"><i class="fas fa-comment-dots"></i> Bate papo</div>
+            <div class="menu-item" onclick="adminView('feedback');toggleSidebarMobile()" id="menuFeedbackM"><i class="fas fa-star"></i> Feedback</div>
+            <div class="menu-section">⚙️ Sistema</div>
+            <div class="menu-item" onclick="adminView('configuracoes');toggleSidebarMobile()" id="menuConfiguracoesM"><i class="fas fa-cog"></i> Definições do sistema</div>
+            <div class="menu-item" onclick="adminView('logs');toggleSidebarMobile()" id="menuLogsM"><i class="fas fa-history"></i> Logs</div>
+            <div class="menu-item logout" onclick="abrirModalSair();toggleSidebarMobile()"><i class="fas fa-sign-out-alt"></i> Sair</div>
+        </nav>
+
+        <div class="admin-layout">
+            <aside class="admin-sidebar-desktop" id="adminSidebarDesktop">
+                <div class="admin-brand"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23ff6b00'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-size='20' font-weight='900' fill='white' font-family='Inter'%3ESC%3C/text%3E%3C/svg%3E" alt="SC"/>Study<span>Connection</span></div>
+                <div class="menu-item active" onclick="adminView('dashboard')" id="menuDashboardD"><i class="fas fa-chart-pie"></i> Dashboard</div>
+                <div class="menu-section">👥 Utilizadores</div>
+                <div class="menu-item" onclick="adminView('solicitacoes')" id="menuSolicitacoesD"><i class="fas fa-clipboard-list"></i> Novas solicitações<span class="badge" id="badgeSolicitacoesD">0</span></div>
+                <div class="menu-item" onclick="adminView('utilizadores')" id="menuUtilizadoresD"><i class="fas fa-users"></i> Utilizadores em activo</div>
+                <div class="menu-section">📝 Gestor de informações</div>
+                <div class="menu-item" onclick="adminView('paginas')" id="menuPaginasD"><i class="fas fa-file-alt"></i> Informação Institucional</div>
+                <div class="menu-item" onclick="adminView('distritos')" id="menuDistritosD"><i class="fas fa-map-marked-alt"></i> Distrito / Região autónoma</div>
+                <div class="menu-item" onclick="adminView('noticias')" id="menuNoticiasD"><i class="fas fa-newspaper"></i> Notícia em foco</div>
+                <div class="menu-section">📋 Solicitações</div>
+                <div class="menu-item" onclick="adminView('servicos_solicitados')" id="menuServicosSolicitadosD"><i class="fas fa-briefcase"></i> Solicitação de Serviços<span class="badge" id="badgeServicosSolicitadosD">0</span></div>
+                <div class="menu-section">📈 Relatórios</div>
+                <div class="menu-item" onclick="adminView('relatorios')" id="menuRelatoriosD"><i class="fas fa-chart-bar"></i> Relatório financeiros</div>
+                <div class="menu-section">💬 Comunicação</div>
+                <div class="menu-item" onclick="adminView('chat')" id="menuChatD"><i class="fas fa-comment-dots"></i> Bate papo</div>
+                <div class="menu-item" onclick="adminView('feedback')" id="menuFeedbackD"><i class="fas fa-star"></i> Feedback</div>
+                <div class="menu-section">⚙️ Sistema</div>
+                <div class="menu-item" onclick="adminView('configuracoes')" id="menuConfiguracoesD"><i class="fas fa-cog"></i> Definições do sistema</div>
+                <div class="menu-item" onclick="adminView('logs')" id="menuLogsD"><i class="fas fa-history"></i> Logs</div>
+                <div class="menu-item logout" onclick="abrirModalSair()"><i class="fas fa-sign-out-alt"></i> Sair</div>
+            </aside>
+
+            <main class="admin-main" id="adminMain">
+                <div class="admin-header-desktop" id="adminHeaderDesktop">
+                    <h1 id="adminPageTitle">Dashboard</h1>
+                    <div class="admin-user"><span id="adminUserName">admin@sc.com</span><div class="avatar" id="adminAvatarDesktop">A</div></div>
+                </div>
+                <div id="adminContent"></div>
+                <div class="admin-footer-mobile" id="adminFooterMobile"><span>Study Connection © 2026 · </span><a href="#" onclick="showSection('contactos');logoutAdmin();">Contactos</a></div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 🔥 FIREBASE
+        // ============================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyDlpqwUR6XnW-N2FV7u4K9DpwsMIIL6xyQ",
+            authDomain: "sconnect-34f43.firebaseapp.com",
+            projectId: "sconnect-34f43",
+            storageBucket: "sconnect-34f43.firebasestorage.app",
+            messagingSenderId: "266906723445",
+            appId: "1:266906723445:web:ad2e9299b236cfc47d443c"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const storage = firebase.storage();
+        console.log('🔥 Firebase inicializado!');
+
+        // ============================================================
+        // DADOS ADMINISTRATIVOS (mantidos)
+        // ============================================================
+        const dadosAdministrativos = {
+            "Aveiro": { info: "Distrito de Aveiro, na região Centro. Conhecido pela Ria de Aveiro e pelas praias da Costa Nova.", municipios: { "Águeda": ["Aguada de Cima", "Fermentelos", "Macinhata do Vouga", "Valongo do Vouga"], "Albergaria-a-Velha": ["Albergaria-a-Velha e Valmaior", "Alquerubim", "Angeja", "Branca"], "Aveiro": ["Glória e Vera Cruz", "Santa Joana", "São Bernardo", "Esgueira", "Cacia"], "Ílhavo": ["Gafanha da Nazaré", "Gafanha da Encarnação", "Gafanha do Carmo", "Ílhavo (São Salvador)"] } },
+            "Beja": { info: "Distrito de Beja, no Baixo Alentejo. Terra de planícies, montado e forte herança romana.", municipios: { "Beja": ["União das Freguesias de Beja", "Albernoa", "Baleizão", "Beringel", "Cabeça Gorda"], "Mértola": ["Mértola", "Alcaria Ruiva", "Corte do Pinto", "Santana de Cambas"], "Serpa": ["Serpa (Salvador e Santa Maria)", "Brinches", "Pias", "Vila Verde de Ficalho"] } },
+            "Braga": { info: "Distrito de Braga, no Minho. Cidade dos arcebispos, com riquíssimo património religioso.", municipios: { "Braga": ["Maximinos, Sé e Cividade", "São Victor", "São Vicente", "Real, Dume e Semelhe"], "Guimarães": ["Oliveira, São Paio e São Sebastião", "Azurém", "Urgezes", "Creixomil"], "Vila Nova de Famalicão": ["Vila Nova de Famalicão e Calendário", "Ribeirão", "Joane"] } },
+            "Bragança": { info: "Distrito de Bragança, em Trás-os-Montes. Forte tradição rural e castelo medieval.", municipios: { "Bragança": ["Sé, Santa Maria e Meixedo", "Santa Comba de Rossas", "São Pedro de Sarracenos"], "Mirandela": ["Mirandela", "Alvites", "Carvalhais", "Frechas"] } },
+            "Castelo Branco": { info: "Distrito de Castelo Branco, na Beira Baixa. Jardins do Paço e bordados típicos.", municipios: { "Castelo Branco": ["Castelo Branco", "Alcains", "Benquerenças", "Santo André das Tojeiras"], "Covilhã": ["Covilhã e Canhoso", "Teixoso e Sarzedo", "Paul", "Tortosendo"] } },
+            "Coimbra": { info: "Distrito de Coimbra, berço da mais antiga universidade portuguesa.", municipios: { "Coimbra": ["União das Freguesias de Coimbra", "Santo António dos Olivais", "Santa Clara e Castelo Viegas"], "Figueira da Foz": ["Buarcos e São Julião", "Tavarede", "Alhadas", "Marinha das Ondas"] } },
+            "Évora": { info: "Distrito de Évora, no Alentejo Central. Património Mundial da UNESCO.", municipios: { "Évora": ["União das Freguesias de Évora", "Bacelo e Senhora da Saúde", "Malagueira e Horta das Figueiras"], "Montemor-o-Novo": ["Nossa Senhora da Vila, Nossa Senhora do Bispo e Silveiras", "Foros de Vale de Figueira"] } },
+            "Faro": { info: "Distrito de Faro, capital do Algarve. Porta de entrada para as praias do sul.", municipios: { "Faro": ["União das Freguesias de Faro", "Conceição e Estoi", "Montenegro", "Santa Bárbara de Nexe"], "Albufeira": ["Albufeira e Olhos de Água", "Ferreiras", "Guia", "Paderne"], "Loulé": ["Loulé (São Clemente)", "Quarteira", "Almancil", "Boliqueime"] } },
+            "Guarda": { info: "Distrito da Guarda, o mais alto de Portugal. Porta para a Serra da Estrela.", municipios: { "Guarda": ["União das Freguesias da Guarda", "Alvendre", "Cavadoude", "Faia"], "Seia": ["Seia, São Romão e Lapa dos Dinheiros", "São Martinho", "Valezim"] } },
+            "Leiria": { info: "Distrito de Leiria, entre o mar e a serra. Castelo medieval e praias.", municipios: { "Leiria": ["União das Freguesias de Leiria", "Marrazes e Barosa", "Parceiros e Azoia"], "Pombal": ["Pombal", "Carriço", "Guia", "Louriçal"] } },
+            "Lisboa": { info: "Distrito de Lisboa, o mais populoso. Capital do país, rica em história e diversidade.", municipios: { "Lisboa": ["Santa Maria Maior", "Misericórdia", "São Vicente", "Alvalade", "Belém", "Parque das Nações"], "Sintra": ["Sintra (Santa Maria e São Miguel, São Martinho e São Pedro de Penaferrim)", "Agualva e Mira-Sintra", "Algueirão-Mem Martins"], "Cascais": ["Cascais e Estoril", "Alcabideche", "São Domingos de Rana"], "Loures": ["Loures", "Sacavém e Prior Velho", "Camarate, Unhos e Apelação"], "Odivelas": ["Odivelas", "Pontinha", "Ramada", "Póvoa de Santo Adrião", "Olival Basto"] } },
+            "Portalegre": { info: "Distrito de Portalegre, no Alto Alentejo. Tapeçaria e Serra de São Mamede.", municipios: { "Portalegre": ["União das Freguesias de Portalegre", "Urra", "Fortios"], "Elvas": ["Caia, São Pedro e Alcáçova", "Assunção, Ajuda, Salvador e Santo Ildefonso"] } },
+            "Porto": { info: "Distrito do Porto, segunda maior cidade. Vinho do Porto e arquitetura notável.", municipios: { "Porto": ["Centro Histórico (Sé, São Nicolau, Vitória, Miragaia)", "Boavista (Cedofeita, Santo Ildefonso, Massarelos)", "Foz do Douro"], "Matosinhos": ["Matosinhos e Leça da Palmeira", "São Mamede de Infesta e Senhora da Hora"], "Vila Nova de Gaia": ["Santa Marinha e São Pedro da Afurada", "Mafamude e Vilar do Paraíso", "Canidelo"] } },
+            "Santarém": { info: "Distrito de Santarém, no Ribatejo. Planalto com vista para o Tejo e tradição tauromáquica.", municipios: { "Santarém": ["União das Freguesias de Santarém", "Alcanhões", "Almoster", "Moçarria"], "Tomar": ["Tomar (São João Baptista e Santa Maria dos Olivais)", "Além da Ribeira e Pedreira"], "Torres Novas": ["União das Freguesias de Torres Novas", "Brogueira", "Riachos", "Pedrógão", "Zibreira"], "Entroncamento": ["Nossa Senhora de Fátima", "São João Baptista"] } },
+            "Setúbal": { info: "Distrito de Setúbal, na margem sul do Sado. Arrábida e gastronomia marítima.", municipios: { "Setúbal": ["União das Freguesias de Setúbal", "São Sebastião", "Gâmbia-Pontes-Alto da Guerra"], "Palmela": ["Palmela", "Pinhal Novo", "Quinta do Anjo"], "Almada": ["Almada, Cova da Piedade, Pragal e Cacilhas", "Laranjeiro e Feijó", "Charneca de Caparica e Sobreda"], "Seixal": ["Seixal, Arrentela e Aldeia de Paio Pires", "Corroios", "Amora"], "Barreiro": ["Barreiro e Lavradio", "Santo António da Charneca", "Alto do Seixalinho, Santo André e Verderena"], "Moita": ["Moita", "Alhos Vedros", "Baixa da Banheira e Vale da Amoreira"], "Montijo": ["Montijo e Afonsoeiro", "Sarilhos Grandes", "Canha"], "Alcochete": ["Alcochete", "Samouco", "São Francisco"] } },
+            "Viana do Castelo": { info: "Distrito de Viana do Castelo, no Minho. Romarias e filigrana.", municipios: { "Viana do Castelo": ["União das Freguesias de Viana do Castelo", "Areosa", "Darque", "Cardielos e Serreleis"], "Ponte de Lima": ["Ponte de Lima", "Arca e Ponte de Lima", "Anais"] } },
+            "Vila Real": { info: "Distrito de Vila Real, em Trás-os-Montes. Próximo do Parque Natural do Alvão.", municipios: { "Vila Real": ["União das Freguesias de Vila Real", "Folhadela", "Lordelo", "Mouçós e Lamares"], "Chaves": ["Chaves", "Ervededo", "Mairos"] } },
+            "Viseu": { info: "Distrito de Viseu, na região do Dão. Centro histórico bem preservado e vinhos.", municipios: { "Viseu": ["União das Freguesias de Viseu", "Abraveses", "Bodiosa", "Campo", "Orgens"], "Lamego": ["Lamego (Almacave e Sé)", "Cambres", "Lalim"] } },
+            "Açores": { info: "Região Autónoma dos Açores. Arquipélago de nove ilhas de beleza vulcânica.", municipios: { "Ponta Delgada (São Miguel)": ["São Sebastião", "São José", "São Pedro", "Fajã de Baixo"], "Angra do Heroísmo (Terceira)": ["Sé", "Nossa Senhora da Conceição", "Santa Luzia", "São Pedro"], "Horta (Faial)": ["Matriz", "Conceição", "Praia do Almoxarife", "Flamengos"] } },
+            "Madeira": { info: "Região Autónoma da Madeira. Ilha florida, famosa pelo vinho, bordados e paisagens.", municipios: { "Funchal": ["Sé", "São Pedro", "Santa Maria Maior", "Imaculado Coração de Maria", "Monte"], "Santa Cruz": ["Santa Cruz", "Camacha", "Gaula"], "Câmara de Lobos": ["Câmara de Lobos", "Estreito de Câmara de Lobos"] } }
+        };
+
+        // ============================================================
+        // BASE DE SERVIÇOS
+        // ============================================================
+        const servicosData = {
+            consultoria: { titulo: "Consultoria Personalizada", icone: "💼", descricao: "Consultoria personalizada para estudantes e profissionais em diferentes áreas.", itens: ["Consultoria Académica", "Consultoria Profissional", "Consultoria Jurídica", "Consultoria Migratória", "Acesso personalizado 24h"] },
+            mentoria: { titulo: "Mentoria e Acompanhamento", icone: "🎓", descricao: "Acompanhamento individual para melhorar o desempenho académico e profissional.", itens: ["Orientação personalizada", "Planeamento de estudos", "Acompanhamento académico", "Preparação para exames", "Sessões individuais e em grupo"] },
+            suporte: { titulo: "Suporte e Apoio Académico", icone: "📖", descricao: "Apoio académico durante todas as fases da formação.", itens: ["Apoio em disciplinas", "Orientação de trabalhos académicos", "Orientação de TCC", "Monitoria online", "Grupos de estudo"] },
+            equivalencia: { titulo: "Reconhecimento e Equivalência de Documentos Académicos", icone: "📄", descricao: "Apoio no reconhecimento e validação de diplomas e certificados.", itens: ["Avaliação documental", "Validação de qualificações", "Equivalência de estudos", "Legalização de documentos", "Análise de diplomas"] },
+            biblioteca: { titulo: "Biblioteca Digital e Pesquisa Científica", icone: "🔎", descricao: "Acesso a conteúdos digitais, artigos e ferramentas de pesquisa académica.", itens: ["Livros digitais", "Artigos científicos", "Bases de dados académicas", "Referências bibliográficas", "Apoio a investigadores"] }
+        };
+
+        // ============================================================
+        // ESTADO GLOBAL
+        // ============================================================
+        const STATE = {
+            adminLogado: false,
+            slides: [],
+            currentSlide: 0,
+            slideInterval: null,
+            paginas: {
+                acerca: { titulo: 'Acerca da Study Connection', conteudo: '<p>A Study Connection é uma plataforma inovadora que visa conectar estudantes, profissionais e instituições dos países da CPLP.</p><p>A nossa missão é facilitar o acesso à educação, à informação e às oportunidades profissionais.</p>' },
+                termos: { titulo: 'Termos e Condições', conteudo: '<p>Os presentes Termos e Condições regem a utilização da plataforma Study Connection.</p><p>Ao utilizar a plataforma, o utilizador declara ter lido e aceite os presentes termos.</p>' },
+                contactos: { titulo: 'Contactos', conteudo: '<p><strong>E-mail:</strong> geral@studyconnection.pt</p><p><strong>Telefone:</strong> +351 210 123 456</p><p><strong>WhatsApp:</strong> +351 912 345 678</p>' }
+            },
+            noticias: [],
+            servicos: {
+                consultoria: { titulo: 'Consultoria Personalizada', conteudo: '<p>Consultoria personalizada para atender às necessidades específicas de cada estudante e profissional.</p><h3>Áreas</h3><ul><li>Académica</li><li>Profissional</li><li>Jurídica</li><li>Migratória</li></ul>', icon: 'fa-user-tie' },
+                mentoria: { titulo: 'Mentoria', conteudo: '<p>Programa de mentoria que conecta estudantes e profissionais com mentores experientes.</p><h3>Modalidades</h3><ul><li>Individual</li><li>Em Grupo</li><li>De Carreira</li></ul>', icon: 'fa-chalkboard-user' },
+                suporte: { titulo: 'Suporte Académico', conteudo: '<p>Apoio em todas as fases da vida académica.</p><h3>Serviços</h3><ul><li>Preparação para Exames</li><li>Orientação de TCC</li><li>Suporte em Línguas</li></ul>', icon: 'fa-file-alt' },
+                equivalencia: { titulo: 'Equivalência Escolar', conteudo: '<p>Processo de reconhecimento de qualificações para prosseguir estudos ou ingressar no mercado de trabalho.</p><h3>Como Funciona</h3><ul><li>Análise de Documentos</li><li>Acompanhamento do Processo</li><li>Reconhecimento Profissional</li></ul>', icon: 'fa-graduation-cap' }
+            },
+            cidades: [{ id: 1, nome: 'Lisboa' }, { id: 2, nome: 'Aveiro' }],
+            instituicoes: [
+                { id: 1, nome: 'Universidade de Lisboa', tipo: 'ensino', cidadeId: 1, morada: 'Alameda da Universidade', contacto: 'geral@ulisboa.pt', website: 'https://www.ulisboa.pt', servicos: 'Cursos superiores' },
+                { id: 2, nome: 'Câmara Municipal de Lisboa', tipo: 'publica', cidadeId: 1, morada: 'Paços do Concelho', contacto: 'cml@cm-lisboa.pt', website: 'https://www.lisboa.pt', servicos: 'Atestados, licenciamentos' },
+                { id: 3, nome: 'SEF', tipo: 'publica', cidadeId: 1, morada: 'Rua Conselheiro José Silvestre', contacto: 'sef@sef.pt', website: 'https://www.sef.pt', servicos: 'Vistos, residência' },
+                { id: 4, nome: 'AIMA', tipo: 'apoio', cidadeId: 1, morada: 'Avenida da Liberdade', contacto: 'aima@aima.pt', website: 'https://www.aima.pt', servicos: 'Apoio a imigrantes' },
+                { id: 5, nome: 'Universidade de Aveiro', tipo: 'ensino', cidadeId: 2, morada: 'Campus Universitário', contacto: 'ua@ua.pt', website: 'https://www.ua.pt', servicos: 'Cursos superiores' }
+            ],
+            utilizadores: [],
+            pedidos: [],
+            codigos: [],
+            logs: [],
+            notificacoes: [],
+            estatisticas: { visitantes: 0, membros: 0, parceirosIndividuais: 0, parceirosInstitucionais: 0, avaliacao: 0, totalAvaliacoes: 0 },
+            configuracoes: { modulosAtivos: { slideshow: false, noticias: true, guiaLocal: true, servicos: true, comunidades: true, chat: true } },
+            servicosSolicitados: [],
+            freguesiasInfo: {}
+        };
+        const ADMIN_CREDS = { email: 'admin@sc.com', senha: '123456' };
+
+        // ============================================================
+        // INICIALIZAÇÃO
+        // ============================================================
+        async function init() {
+            try { await carregarDadosIniciais(); } catch (error) { console.warn('⚠️ Firebase não disponível, a usar dados locais.', error);
+                carregarDadosLocaisFallback(); }
+            inicializarCidades();
+            carregarServicosCards();
+            toggleTipoRegisto();
+            atualizarBadges();
+            atualizarIndicadores();
+            carregarConteudosHome();
+            console.log('🚀 Study Connection pronto! (sem slideshow, sem outras pesquisas)');
+        }
+
+        async function carregarDadosIniciais() {
+            try { const noticiasSnap = await db.collection('noticias').orderBy('data', 'desc').get();
+                STATE.noticias = noticiasSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch (e) { console.warn('Erro notícias:', e); }
+            try { const pedidosSnap = await db.collection('pedidos').get();
+                STATE.pedidos = pedidosSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch (e) { console.warn('Erro pedidos:', e); }
+            try { const usersSnap = await db.collection('utilizadores').get();
+                STATE.utilizadores = usersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch (e) { console.warn('Erro utilizadores:', e); }
+            try { const codigosSnap = await db.collection('codigos').get();
+                STATE.codigos = codigosSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch (e) { console.warn('Erro códigos:', e); }
+            try { const fregSnap = await db.collection('freguesias').get();
+                STATE.freguesiasInfo = {};
+                fregSnap.forEach(doc => { STATE.freguesiasInfo[doc.id] = doc.data(); }); } catch (e) { console.warn('Erro freguesias:', e); }
+            try { const servSnap = await db.collection('servicosSolicitados').get();
+                STATE.servicosSolicitados = servSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch (e) { console.warn('Erro serviços:', e); }
+            try { const pagesDoc = await db.collection('configuracoes').doc('paginas').get();
+                if (pagesDoc.exists) STATE.paginas = pagesDoc.data(); } catch (e) { console.warn('Erro páginas:', e); }
+            try { const notifSnap = await db.collection('notificacoes').orderBy('data', 'desc').limit(20).get();
+                STATE.notificacoes = notifSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch (e) { console.warn('Erro notificações:', e); }
+            try { const logsSnap = await db.collection('logs').orderBy('data', 'desc').limit(50).get();
+                STATE.logs = logsSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch (e) { console.warn('Erro logs:', e); }
+            carregarNoticias();
+            atualizarIndicadores();
+            atualizarBadgeRegistos();
+            atualizarBadgeNotificacoes();
+            atualizarBadges();
+        }
+
+        function carregarDadosLocaisFallback() {
+            STATE.noticias = [
+                { id: 1, titulo: 'Abertura de Inscrições para Bolsas 2026', resumo: 'As inscrições para o programa de bolsas de estudo estão abertas até 30 de junho de 2026.', data: '2026-01-15', imagem: '', video: '' },
+                { id: 2, titulo: 'Nova Lei AIMA Publicada', resumo: 'A nova lei de integração de imigrantes em Portugal foi publicada hoje.', data: '2026-02-01', imagem: '', video: '' }
+            ];
+            STATE.pedidos = [
+                { id: 1, tipo: 'parceiro', subtipo: 'individual', nome: 'Dr. António Santos', email: 'antonio@advogado.pt', telefone: '+351 912 345 678', pais: 'Portugal', cidade: 'Lisboa', mensagem: 'Advogado especializado em imigração.', dados: { cedula: '12345678', especialidade: 'Advogado' }, status: 'pendente', data: new Date().toLocaleString() },
+                { id: 2, tipo: 'membro', nome: 'João Silva', email: 'joao@estudante.com', telefone: '+351 912 345 678', pais: 'Angola', cidade: 'Lisboa', mensagem: 'Quero ajuda para ingressar na Universidade de Lisboa.', dados: { dataNasc: '1995-01-01', nacionalidade: 'Angola' }, status: 'pendente', data: new Date().toLocaleString() },
+                { id: 3, tipo: 'parceiro', subtipo: 'institucional', nome: 'Universidade de Coimbra', email: 'geral@uc.pt', telefone: '+351 239 123 456', pais: 'Portugal', cidade: 'Coimbra', mensagem: 'Instituição de ensino superior.', dados: { nif: '123456789', tipoInstituicao: 'Universidade' }, status: 'aprovado', data: new Date().toLocaleString() }
+            ];
+            STATE.utilizadores = [
+                { id: 1, username: 'ana@estudante.com', nome: 'Ana Oliveira', tipo: 'membro', ativo: true, dataCriacao: new Date().toLocaleString() },
+                { id: 2, username: 'ps_1@sc.com', nome: 'Dr. António Santos', tipo: 'parceiro', subtipo: 'individual', ativo: true, dataCriacao: new Date().toLocaleString(), cidade: 'Lisboa' },
+                { id: 3, username: 'pi_1@sc.com', nome: 'Universidade de Coimbra', tipo: 'parceiro', subtipo: 'institucional', ativo: true, dataCriacao: new Date().toLocaleString(), cidade: 'Coimbra' }
+            ];
+            STATE.notificacoes = [{ id: 1, tipo: 'pedido', mensagem: 'Novo pedido de registo de Dr. António Santos', data: new Date().toLocaleString(), lida: false }];
+            STATE.servicosSolicitados = [
+                { id: 1, tipoServico: 'Consultoria', modo: 'online', dataMarcacao: '2026-08-10', dataPrevista: '2026-08-15', status: 'pendente', parceiro: null },
+                { id: 2, tipoServico: 'Mentoria', modo: 'presencial', dataMarcacao: '2026-08-12', dataPrevista: '2026-08-20', status: 'pendente', parceiro: null }
+            ];
+            STATE.codigos = [];
+            STATE.freguesiasInfo = {};
+            STATE.logs = [];
+            carregarNoticias();
+            atualizarIndicadores();
+            atualizarBadgeRegistos();
+            atualizarBadgeNotificacoes();
+            atualizarBadges();
+        }
+
+        // ============================================================
+        // AUTENTICAÇÃO, CRUD, UI (mantidos, simplificados)
+        // ============================================================
+        async function processarLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const senha = document.getElementById('loginPassword').value;
+            const msg = document.getElementById('loginMessage');
+            if (!email || !senha) { msg.className = 'message-box warning show';
+                msg.textContent = '⚠️ Preencha todos os campos.'; return; }
+            mostrarProgresso('A iniciar sessão...', 'A validar credenciais...', 1500);
+            try {
+                const cred = await auth.signInWithEmailAndPassword(email, senha);
+                const user = cred.user;
+                const doc = await db.collection('utilizadores').doc(user.uid).get();
+                if (!doc.exists) { fecharProgresso();
+                    msg.className = 'message-box warning show';
+                    msg.textContent = '❌ Utilizador não registado.'; return; }
+                const userData = doc.data();
+                if (!userData.ativo) { fecharProgresso();
+                    msg.className = 'message-box warning show';
+                    msg.textContent = '❌ Conta desativada.'; return; }
+                if (userData.admin) {
+                    STATE.adminLogado = true;
+                    fecharProgresso();
+                    closeModal('loginModal');
+                    document.getElementById('header').style.display = 'none';
+                    document.getElementById('paginaInicial').style.display = 'none';
+                    document.getElementById('adminPage').classList.add('active');
+                    document.getElementById('adminUserName').textContent = email;
+                    adminView('dashboard');
+                    registrarLog('Login admin', 'Sistema');
+                } else {
+                    STATE.adminLogado = false;
+                    fecharProgresso();
+                    msg.className = 'message-box success show';
+                    msg.textContent = `✅ Bem-vindo(a) ${userData.nome}!`;
+                    setTimeout(() => { closeModal('loginModal');
+                        alert(`👋 Olá ${userData.nome}!`); }, 1500);
+                }
+            } catch (error) {
+                fecharProgresso();
+                if (email === ADMIN_CREDS.email && senha === ADMIN_CREDS.senha) {
+                    STATE.adminLogado = true;
+                    closeModal('loginModal');
+                    document.getElementById('header').style.display = 'none';
+                    document.getElementById('paginaInicial').style.display = 'none';
+                    document.getElementById('adminPage').classList.add('active');
+                    document.getElementById('adminUserName').textContent = email;
+                    adminView('dashboard');
+                    registrarLog('Login admin (local)', 'Sistema');
+                    return;
+                }
+                const user = STATE.utilizadores.find(u => u.username === email);
+                if (user) {
+                    if (!user.ativo) { msg.className = 'message-box warning show';
+                        msg.textContent = '❌ Conta desativada.'; return; }
+                    msg.className = 'message-box success show';
+                    msg.textContent = `✅ Bem-vindo(a) ${user.nome}!`;
+                    setTimeout(() => { closeModal('loginModal');
+                        alert(`👋 Bem-vindo ao Study Connection, ${user.nome}!`); }, 1500);
+                    return;
+                }
+                msg.className = 'message-box warning show';
+                msg.textContent = '❌ ' + (error.message || 'E-mail ou senha incorretos.');
+            }
+        }
+
+        async function adicionarNoticiaFirebase(noticia) {
+            try {
+                const docRef = await db.collection('noticias').add(noticia);
+                const nova = { id: docRef.id, ...noticia };
+                STATE.noticias.push(nova);
+                carregarNoticias();
+                registrarLog('Adicionou notícia', 'Notícias');
+                return nova;
+            } catch (error) { console.error('Erro ao adicionar notícia:', error);
+                throw error; }
+        }
+
+        async function removerNoticiaFirebase(id) {
+            if (!confirm('Remover esta notícia?')) return;
+            try {
+                await db.collection('noticias').doc(id).delete();
+                STATE.noticias = STATE.noticias.filter(n => n.id !== id);
+                carregarNoticias();
+                registrarLog('Removeu notícia', 'Notícias');
+            } catch (error) { console.error('Erro ao remover notícia:', error);
+                throw error; }
+        }
+
+        async function adicionarPedidoFirebase(pedido) {
+            try {
+                const docRef = await db.collection('pedidos').add(pedido);
+                const novo = { id: docRef.id, ...pedido };
+                STATE.pedidos.push(novo);
+                atualizarBadgeRegistos();
+                atualizarBadges();
+                await db.collection('notificacoes').add({ tipo: 'pedido', mensagem: `Novo pedido de registo de ${pedido.nome}`, data: new Date().toISOString(), lida: false });
+                return novo;
+            } catch (error) { console.error('Erro ao adicionar pedido:', error);
+                throw error; }
+        }
+
+        async function aprovarPedidoAdminFirebase(id) {
+            const pedido = STATE.pedidos.find(p => p.id === id);
+            if (!pedido || pedido.status !== 'pendente') return;
+            executarComProgresso('A aprovar pedido...', `A processar aprovação de ${pedido.nome}`, async () => {
+                try {
+                    const codigo = gerarCodigoUnico();
+                    let prefixo = 'mc_';
+                    if (pedido.tipo === 'parceiro') {
+                        if (pedido.subtipo === 'individual') prefixo = 'ps_';
+                        else if (pedido.subtipo === 'institucional') prefixo = 'pi_';
+                    }
+                    const numerosExistentes = STATE.utilizadores.filter(u => u.username && u.username.startsWith(prefixo)).map(u => { const match = u.username.match(/\d+/); return match ? parseInt(match[0]) : 0; });
+                    const proximoNumero = numerosExistentes.length > 0 ? Math.max(...numerosExistentes) + 1 : 1;
+                    const emailGerado = `${prefixo}${proximoNumero}@sc.com`;
+                    await db.collection('codigos').add({ codigo, pedidoId: pedido.id, email: pedido.email, usado: false, emailGerado: emailGerado });
+                    pedido.status = 'aprovado';
+                    pedido.emailGerado = emailGerado;
+                    await db.collection('pedidos').doc(id).update({ status: 'aprovado', emailGerado });
+                    await db.collection('notificacoes').add({ tipo: 'pedido', mensagem: `✅ Pedido de ${pedido.nome} aprovado. Código: ${codigo}`, data: new Date().toISOString(), lida: false });
+                    registrarLog(`Aprovou pedido ${pedido.nome}`, 'Pedidos');
+                    mostrarCodigoAprovacao(codigo, pedido.nome, emailGerado);
+                    adminView('solicitacoes');
+                    atualizarBadges();
+                } catch (error) {
+                    console.error('Erro ao aprovar pedido:', error);
+                    alert('Erro ao aprovar pedido: ' + error.message);
+                }
+            }, 2000);
+        }
+
+        function mostrarCodigoAprovacao(codigo, nome, email) {
+            const modalHTML = `
+                <div class="modal-overlay active" id="modalCodigoAprovacao" style="z-index:3000;">
+                    <div class="modal" style="max-width:500px;">
+                        <button class="close-modal" onclick="document.getElementById('modalCodigoAprovacao').remove()">✕</button>
+                        <h2 style="text-align:center;"><i class="fas fa-check-circle" style="color:#28a745;font-size:2rem;display:block;margin-bottom:8px;"></i><span class="highlight">Pedido Aprovado!</span></h2>
+                        <div style="background:#f8f9fa;padding:20px;border-radius:8px;margin:16px 0;border:2px solid var(--cor-principal);">
+                            <p style="font-size:.9rem;color:#555;margin-bottom:8px;"><strong>👤 Nome:</strong> ${nome}</p>
+                            <p style="font-size:.9rem;color:#555;margin-bottom:8px;"><strong>📧 Email gerado:</strong> ${email}</p>
+                            <div style="background:#fff;padding:16px;border-radius:6px;border:2px dashed var(--cor-principal);text-align:center;margin:12px 0;">
+                                <p style="font-size:.7rem;color:#888;margin-bottom:4px;">🔑 CÓDIGO DE VALIDAÇÃO</p>
+                                <p style="font-size:2rem;font-weight:900;color:var(--cor-principal);letter-spacing:4px;font-family:monospace;">${codigo}</p>
+                            </div>
+                            <p style="font-size:.8rem;color:#666;text-align:center;"><i class="fas fa-info-circle"></i> Instrua o utilizador a usar este código para criar a conta</p>
+                        </div>
+                        <div style="display:flex;gap:10px;">
+                            <button class="btn-primary" onclick="copiarCodigo('${codigo}')" style="flex:1;"><i class="fas fa-copy"></i> Copiar Código</button>
+                            <button class="btn-secondary" onclick="document.getElementById('modalCodigoAprovacao').remove()" style="flex:1;">Fechar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function copiarCodigo(codigo) {
+            navigator.clipboard.writeText(codigo).then(() => { alert('✅ Código copiado!'); }).catch(() => {
+                const textarea = document.createElement('textarea');
+                textarea.value = codigo;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                alert('✅ Código copiado!');
+            });
+        }
+
+        async function rejeitarPedidoAdminFirebase(id) {
+            const pedido = STATE.pedidos.find(p => p.id === id);
+            if (!pedido || pedido.status !== 'pendente') return;
+            executarComProgresso('A rejeitar pedido...', `A processar rejeição de ${pedido.nome}`, async () => {
+                try {
+                    pedido.status = 'rejeitado';
+                    await db.collection('pedidos').doc(id).update({ status: 'rejeitado' });
+                    await db.collection('notificacoes').add({ tipo: 'pedido', mensagem: `❌ Pedido de ${pedido.nome} foi rejeitado.`, data: new Date().toISOString(), lida: false });
+                    registrarLog(`Rejeitou pedido ${pedido.nome}`, 'Pedidos');
+                    alert('❌ Pedido rejeitado!');
+                    adminView('solicitacoes');
+                    atualizarBadges();
+                } catch (error) {
+                    console.error('Erro ao rejeitar pedido:', error);
+                    alert('Erro ao rejeitar pedido: ' + error.message);
+                }
+            }, 1500);
+        }
+
+        async function salvarFreguesiaFirebase(chave, dados) {
+            try {
+                await db.collection('freguesias').doc(chave).set(dados, { merge: true });
+                STATE.freguesiasInfo[chave] = dados;
+                registrarLog(`Salvou freguesia ${chave}`, 'Distritos');
+                return true;
+            } catch (error) { console.error('Erro ao salvar freguesia:', error);
+                throw error; }
+        }
+
+        async function adicionarServicoSolicitadoFirebase(servico) {
+            try {
+                const docRef = await db.collection('servicosSolicitados').add(servico);
+                const novo = { id: docRef.id, ...servico };
+                STATE.servicosSolicitados.push(novo);
+                atualizarBadges();
+                return novo;
+            } catch (error) { console.error('Erro ao adicionar serviço:', error);
+                throw error; }
+        }
+
+        async function atualizarServicoSolicitadoFirebase(id, dados) {
+            try {
+                await db.collection('servicosSolicitados').doc(id).update(dados);
+                const servico = STATE.servicosSolicitados.find(s => s.id === id);
+                if (servico) Object.assign(servico, dados);
+                atualizarBadges();
+                registrarLog(`Actualizou serviço ${id}`, 'Serviços');
+            } catch (error) { console.error('Erro ao actualizar serviço:', error);
+                throw error; }
+        }
+
+        async function enviarRegisto() {
+            const tipo = document.querySelector('input[name="tipoRegisto"]:checked');
+            const msg = document.getElementById('registoMessage');
+            if (!tipo) return mostrarErroRegisto('Selecione o tipo de registo.');
+            let dados = {},
+                nome = '';
+            if (tipo.value === 'parceiro') {
+                const subTipo = document.getElementById('tipoParceiro').value;
+                dados.subtipo = subTipo;
+                if (subTipo === 'individual') {
+                    nome = document.getElementById('regNome')?.value.trim();
+                    dados.cedula = document.getElementById('regCedula')?.value.trim();
+                    dados.especialidade = document.getElementById('regEspecialidade')?.value;
+                    if (!nome || !dados.cedula || !dados.especialidade) return mostrarErroRegisto('Preencha todos os campos do parceiro individual.');
+                } else {
+                    nome = document.getElementById('regRazaoSocial')?.value.trim();
+                    dados.nif = document.getElementById('regNif')?.value.trim();
+                    dados.tipoInstituicao = document.getElementById('regTipoInstituicao')?.value;
+                    if (!nome || !dados.nif || !dados.tipoInstituicao) return mostrarErroRegisto('Preencha todos os campos da instituição.');
+                }
+            } else {
+                nome = document.getElementById('regNome')?.value.trim();
+                dados.dataNasc = document.getElementById('regDataNasc')?.value;
+                dados.nacionalidade = document.getElementById('regNacionalidade')?.value;
+                if (!nome || !dados.dataNasc || !dados.nacionalidade) return mostrarErroRegisto('Preencha todos os campos do membro.');
+            }
+            const email = document.getElementById('regEmail').value.trim();
+            const telefone = document.getElementById('regTelefone').value.trim();
+            const pais = document.getElementById('regPais').value;
+            const cidade = document.getElementById('regCidade').value.trim();
+            const mensagem = document.getElementById('regMensagem').value.trim();
+            if (!email || !telefone || !pais || !cidade) return mostrarErroRegisto('Preencha todos os campos obrigatórios (*).');
+            if (STATE.pedidos.some(p => p.email === email && p.status === 'pendente')) return mostrarErroRegisto('Já existe um pedido pendente com este e-mail.');
+            const pedido = { tipo: tipo.value, subtipo: tipo.value === 'parceiro' ? dados.subtipo : null, nome, email, telefone, pais, cidade, mensagem, dados, status: 'pendente', data: new Date().toISOString() };
+            mostrarProgresso('A enviar pedido...', 'A submeter o seu registo...', 1500);
+            try {
+                await adicionarPedidoFirebase(pedido);
+                fecharProgresso();
+                msg.className = 'message-box success show';
+                msg.textContent = '✅ Pedido enviado com sucesso. Aguarde validação do Administrador.';
+                setTimeout(() => { closeModal('registoModal');
+                    msg.className = 'message-box';
+                    msg.textContent = ''; }, 4000);
+            } catch (error) {
+                fecharProgresso();
+                console.error('Erro ao enviar pedido:', error);
+                mostrarErroRegisto('Erro ao enviar pedido. Tente novamente.');
+            }
+        }
+
+        async function criarContaFinal() {
+            const codigo = document.getElementById('codigoValidacao').value.trim().toUpperCase();
+            const username = document.getElementById('novoUsername').value.trim();
+            const senha = document.getElementById('novaSenha').value;
+            const confirmar = document.getElementById('confirmarSenha').value;
+            const msg = document.getElementById('criarContaMessage');
+            if (!codigo || !username || !senha || !confirmar) { msg.className = 'message-box warning show';
+                msg.textContent = '⚠️ Preencha todos os campos.'; return; }
+            if (senha !== confirmar) { msg.className = 'message-box warning show';
+                msg.textContent = '⚠️ As palavras-passe não coincidem.'; return; }
+            if (senha.length < 4) { msg.className = 'message-box warning show';
+                msg.textContent = '⚠️ A palavra-passe deve ter pelo menos 4 caracteres.'; return; }
+            mostrarProgresso('A criar conta...', 'A validar código e criar utilizador...', 2000);
+            try {
+                const codigosSnap = await db.collection('codigos').where('codigo', '==', codigo).where('usado', '==', false).get();
+                if (codigosSnap.empty) { fecharProgresso();
+                    msg.className = 'message-box warning show';
+                    msg.textContent = '❌ Código inválido ou já utilizado.'; return; }
+                const codigoDoc = codigosSnap.docs[0];
+                const codigoData = codigoDoc.data();
+                try { await auth.signInWithEmailAndPassword(username, senha);
+                    fecharProgresso();
+                    msg.className = 'message-box warning show';
+                    msg.textContent = '❌ Este utilizador já existe.'; return; } catch (e) {}
+                const cred = await auth.createUserWithEmailAndPassword(username, senha);
+                const user = cred.user;
+                const pedidoId = codigoData.pedidoId;
+                const pedido = STATE.pedidos.find(p => p.id === pedidoId);
+                if (!pedido) { fecharProgresso();
+                    msg.className = 'message-box warning show';
+                    msg.textContent = '❌ Erro: pedido não encontrado.'; return; }
+                await db.collection('utilizadores').doc(user.uid).set({ username, nome: pedido.nome, tipo: pedido.tipo, subtipo: pedido.subtipo || null, ativo: true, dataCriacao: new Date().toISOString(), cidade: pedido.cidade, admin: false });
+                await codigoDoc.ref.update({ usado: true });
+                STATE.utilizadores.push({ id: user.uid, username, nome: pedido.nome, tipo: pedido.tipo, subtipo: pedido.subtipo || null, ativo: true, dataCriacao: new Date().toISOString(), cidade: pedido.cidade });
+                document.getElementById('codigoValidacao').value = '';
+                document.getElementById('novoUsername').value = '';
+                document.getElementById('novaSenha').value = '';
+                document.getElementById('confirmarSenha').value = '';
+                fecharProgresso();
+                msg.className = 'message-box success show';
+                msg.textContent = '✅ Conta criada com sucesso. Já pode iniciar sessão.';
+                setTimeout(() => { closeModal('criarContaModal');
+                    openModal('loginModal'); }, 2500);
+            } catch (error) {
+                fecharProgresso();
+                console.error('Erro ao criar conta:', error);
+                msg.className = 'message-box warning show';
+                msg.textContent = '❌ ' + (error.message || 'Erro ao criar conta.');
+            }
+        }
+
+        function gerarCodigoUnico() {
+            let codigo = '',
+                existe = true,
+                tentativas = 0;
+            while (existe && tentativas < 100) {
+                const numero = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+                codigo = 'SC' + numero;
+                existe = STATE.codigos.some(c => c.codigo === codigo);
+                tentativas++;
+            }
+            if (tentativas >= 100) { const timestamp = Date.now().toString().slice(-4);
+                codigo = 'SC' + timestamp; }
+            return codigo;
+        }
+
+        function mostrarErroRegisto(texto) {
+            const msg = document.getElementById('registoMessage');
+            msg.className = 'message-box warning show';
+            msg.textContent = '⚠️ ' + texto;
+        }
+
+        function atualizarBadgeRegistos() {
+            const pendentes = STATE.pedidos.filter(p => p.status === 'pendente').length;
+            document.querySelectorAll('#badgeRegistos, #badgeRegistosM, #badgeRegistosD').forEach(el => { if (el) el.textContent = pendentes; });
+        }
+
+        function atualizarBadgeNotificacoes() {
+            const total = STATE.notificacoes.filter(n => !n.lida).length;
+            document.querySelectorAll('#notifBadgeMobile').forEach(el => { if (el) el.textContent = total; });
+        }
+
+        function atualizarBadges() {
+            const pendentes = STATE.pedidos.filter(p => p.status === 'pendente').length;
+            document.querySelectorAll('#badgeSolicitacoesM, #badgeSolicitacoesD').forEach(el => { if (el) el.textContent = pendentes; });
+            const servPendentes = STATE.servicosSolicitados.filter(s => s.status === 'pendente').length;
+            document.querySelectorAll('#badgeServicosSolicitadosM, #badgeServicosSolicitadosD').forEach(el => { if (el) el.textContent = servPendentes; });
+        }
+
+        function registrarLog(acao, modulo) {
+            const log = { data: new Date().toISOString(), usuario: STATE.adminLogado ? (auth.currentUser?.email || 'admin@sc.com') : 'Sistema', acao, modulo };
+            STATE.logs.push(log);
+            db.collection('logs').add(log).catch(() => {});
+        }
+
+        function showSection(section) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.search-page-container').forEach(el => el.classList.remove('active'));
+            document.getElementById('servicosPage').classList.remove('active');
+            document.getElementById('footer').classList.remove('active');
+            if (section === 'inicio') {
+                document.getElementById('paginaInicial').style.display = 'flex';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            document.getElementById('paginaInicial').style.display = 'none';
+            if (section === 'contactos') {
+                document.getElementById('footer').classList.add('active');
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                return;
+            }
+            const target = document.getElementById('section-' + section);
+            if (target) {
+                target.classList.add('active');
+                if (section === 'acerca') carregarPagina('acerca');
+                else if (section === 'termos') carregarPagina('termos');
+                else if (section === 'contactos') carregarPagina('contactos');
+                else if (section === 'noticias') carregarNoticias();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function carregarPagina(pagina) {
+            const container = document.getElementById('conteudo' + pagina.charAt(0).toUpperCase() + pagina.slice(1));
+            if (container && STATE.paginas[pagina]) { container.innerHTML = STATE.paginas[pagina].conteudo; }
+        }
+
+        function carregarNoticias() {
+            const container = document.getElementById('conteudoNoticias');
+            if (!container) return;
+            if (STATE.noticias.length === 0) {
+                container.innerHTML = '<i class="fas fa-bullhorn" style="font-size:3rem;color:var(--cor-principal);opacity:.25;display:block;margin-bottom:12px;"></i><h3>Nenhuma notícia publicada</h3>';
+                return;
+            }
+            let html = '<i class="fas fa-bullhorn" style="font-size:3rem;color:var(--cor-principal);opacity:.25;display:block;margin-bottom:12px;"></i>';
+            STATE.noticias.forEach(n => {
+                html += `<div style="background:var(--cor-superficie);padding:14px;border-radius:8px;margin-bottom:10px;text-align:left;border-left:4px solid var(--cor-principal);">
+                            <h4 style="color:var(--cor-principal);font-size:1rem;">${n.titulo}</h4>
+                            <p style="color:#555;font-size:.9rem;">${n.resumo}</p>
+                            <small style="color:#999;font-size:.75rem;">${n.data}</small>
+                            ${n.imagem ? `<div style="margin-top:6px;"><img src="${n.imagem}" style="max-width:100%;border-radius:4px;"></div>` : ''}
+                            ${n.video ? `<div style="margin-top:6px;">🎥 ${n.video}</div>` : ''}
+                        </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function carregarConteudosHome() {
+            carregarPagina('acerca');
+            carregarPagina('termos');
+            carregarPagina('contactos');
+            carregarNoticias();
+            document.getElementById('footerTermos').textContent = STATE.paginas.termos.conteudo.replace(/<[^>]*>/g, '').slice(0, 200) + '...';
+            const emailMatch = STATE.paginas.contactos.conteudo.match(/geral@[a-z]+\.pt/);
+            if (emailMatch) document.getElementById('footerEmail').textContent = emailMatch[0];
+            const telefoneMatch = STATE.paginas.contactos.conteudo.match(/\+351 \d{9}/);
+            if (telefoneMatch) document.getElementById('footerTelefone').textContent = telefoneMatch[0];
+        }
+
+        function atualizarIndicadores() {
+            STATE.estatisticas.visitantes = Math.floor(Math.random() * 1000) + 100;
+            const ativos = STATE.utilizadores.filter(u => u.ativo);
+            STATE.estatisticas.membros = ativos.filter(u => u.tipo === 'membro').length;
+            STATE.estatisticas.parceirosIndividuais = ativos.filter(u => u.tipo === 'parceiro' && u.subtipo === 'individual').length;
+            STATE.estatisticas.parceirosInstitucionais = ativos.filter(u => u.tipo === 'parceiro' && u.subtipo === 'institucional').length;
+            STATE.estatisticas.totalAvaliacoes = Math.floor(Math.random() * 50) + 10;
+            STATE.estatisticas.avaliacao = (Math.random() * 1.5 + 3.5);
+            document.getElementById('visitantesCount').textContent = STATE.estatisticas.visitantes;
+            document.getElementById('membrosCount').textContent = STATE.estatisticas.membros;
+            document.getElementById('parceirosCount').textContent = STATE.estatisticas.parceirosIndividuais + STATE.estatisticas.parceirosInstitucionais;
+            document.getElementById('avaliacaoValor').textContent = STATE.estatisticas.avaliacao.toFixed(1);
+            const estrelas = Math.round(STATE.estatisticas.avaliacao);
+            document.getElementById('avaliacaoStars').textContent = '⭐'.repeat(estrelas) + '☆'.repeat(5 - estrelas);
+        }
+
+        // ============================================================
+        // FUNÇÕES DE MODAIS (mantidas)
+        // ============================================================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) { el.classList.add('active');
+                document.body.style.overflow = 'hidden'; }
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.remove('active');
+                document.body.style.overflow = '';
+                const msg = el.querySelector('.message-box');
+                if (msg) { msg.className = 'message-box';
+                    msg.textContent = ''; }
+            }
+        }
+
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = '';
+                    const msg = this.querySelector('.message-box');
+                    if (msg) { msg.className = 'message-box';
+                        msg.textContent = ''; }
+                }
+            });
+        });
+
+        function abrirModalFeedback(tipo) {
+            const titulos = { 'visitantes': 'Visitantes', 'utilizadores': 'Utilizadores', 'avaliacao': 'Avaliação', 'parceiros': 'Parceiros' };
+            document.getElementById('feedbackTitulo').textContent = titulos[tipo] || 'Indicador';
+            openModal('feedbackModal');
+        }
+
+        function toggleTipoRegisto() {
+            const tipo = document.querySelector('input[name="tipoRegisto"]:checked');
+            const parceiroDiv = document.getElementById('parceiroClassificacao');
+            if (tipo && tipo.value === 'parceiro') {
+                parceiroDiv.style.display = 'block';
+                atualizarCamposDinamicos();
+            } else {
+                parceiroDiv.style.display = 'none';
+                document.getElementById('dynamicRegistoFields').innerHTML = `
+                            <div class="form-group"><label>Nome completo *</label><input type="text" id="regNome" placeholder="Ex: João Silva"></div>
+                            <div class="form-group"><label>Data de Nascimento *</label><input type="date" id="regDataNasc"></div>
+                            <div class="form-group"><label>Nacionalidade *</label>
+                                <select id="regNacionalidade">
+                                    <option value="">Selecione...</option>
+                                    <option value="Angola">Angola</option>
+                                    <option value="Brasil">Brasil</option>
+                                    <option value="Cabo Verde">Cabo Verde</option>
+                                    <option value="Moçambique">Moçambique</option>
+                                    <option value="Portugal">Portugal</option>
+                                    <option value="Outro">Outro</option>
+                                </select>
+                            </div>
+                        `;
+            }
+        }
+
+        function atualizarCamposDinamicos() {
+            const tipo = document.querySelector('input[name="tipoRegisto"]:checked');
+            if (!tipo || tipo.value !== 'parceiro') return;
+            const subTipo = document.getElementById('tipoParceiro').value;
+            const container = document.getElementById('dynamicRegistoFields');
+            if (subTipo === 'individual') {
+                container.innerHTML = `
+                            <div class="form-group"><label>Nome completo *</label><input type="text" id="regNome" placeholder="Ex: Dr. António Santos"></div>
+                            <div class="form-group"><label>Nº de Cédula *</label><input type="text" id="regCedula" placeholder="Ex: 12345678"></div>
+                            <div class="form-group"><label>Especialidade *</label>
+                                <select id="regEspecialidade">
+                                    <option value="">Selecione...</option>
+                                    <option value="Advogado">Advogado</option>
+                                    <option value="Professor">Professor</option>
+                                    <option value="Explicador Académico">Explicador Académico</option>
+                                    <option value="Mentor">Mentor</option>
+                                    <option value="Corretor">Corretor</option>
+                                    <option value="Guia">Guia</option>
+                                    <option value="Consultor">Consultor</option>
+                                    <option value="Outro">Outro</option>
+                                </select>
+                            </div>
+                        `;
+            } else {
+                container.innerHTML = `
+                            <div class="form-group"><label>Razão Social *</label><input type="text" id="regRazaoSocial" placeholder="Ex: Universidade de Lisboa"></div>
+                            <div class="form-group"><label>NIF *</label><input type="text" id="regNif" placeholder="Ex: 123456789"></div>
+                            <div class="form-group"><label>Website</label><input type="url" id="regWebsite" placeholder="https://..."></div>
+                            <div class="form-group"><label>Tipo de Instituição *</label>
+                                <select id="regTipoInstituicao">
+                                    <option value="">Selecione...</option>
+                                    <option value="Universidade">Universidade</option>
+                                    <option value="Instituto Politécnico">Instituto Politécnico</option>
+                                    <option value="Escola">Escola</option>
+                                    <option value="Centro de Formação">Centro de Formação</option>
+                                    <option value="Escritório de Advogados">Escritório de Advogados</option>
+                                    <option value="Empresa de Telecomunicações">Empresa de Telecomunicações</option>
+                                    <option value="Escritório de Apoio aos Imigrantes">Escritório de Apoio aos Imigrantes</option>
+                                    <option value="Academia">Academia</option>
+                                    <option value="Empresa de Tradução">Empresa de Tradução</option>
+                                    <option value="Empresa de Apoio Documental">Empresa de Apoio Documental</option>
+                                    <option value="Outro">Outro</option>
+                                </select>
+                            </div>
+                        `;
+            }
+        }
+
+        // ============================================================
+        // FUNÇÕES DE PESQUISA (apenas Cidades)
+        // ============================================================
+        function abrirDropdownPesquisa() { clearTimeout(dropdownTimeout);
+            document.getElementById('searchDropdown').classList.add('open'); }
+
+        function fecharDropdownPesquisa() { document.getElementById('searchDropdown').classList.remove('open'); }
+
+        let dropdownTimeout = null;
+
+        function fecharDropdownPesquisaDelay() { dropdownTimeout = setTimeout(() => { fecharDropdownPesquisa(); }, 200); }
+
+        function filtrarDropdownPesquisa(valor) {
+            const items = document.querySelectorAll('.dropdown-item');
+            const termo = valor.toLowerCase().trim();
+            items.forEach(item => {
+                const texto = item.textContent.toLowerCase();
+                if (termo === '' || texto.includes(termo)) { item.style.display = 'flex'; } else { item.style.display = 'none'; }
+            });
+        }
+
+        function abrirPaginaPesquisa(tipo) {
+            document.getElementById('paginaInicial').style.display = 'none';
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.servico-page').forEach(el => el.classList.remove('active'));
+            document.getElementById('servicosPage').classList.remove('active');
+            document.querySelectorAll('.search-page-container').forEach(el => el.classList.remove('active'));
+            if (tipo === 'cidades') {
+                const target = document.getElementById('page-cidades');
+                if (target) {
+                    target.classList.add('active');
+                    inicializarCidades();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+        }
+
+        function fecharPaginaPesquisa() {
+            document.querySelectorAll('.search-page-container').forEach(el => el.classList.remove('active'));
+            document.getElementById('paginaInicial').style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function executarGuiaInput() {
+            const input = document.getElementById('guiaInput');
+            const valor = input.value.trim().toLowerCase();
+            if (!valor) { alert('Por favor, selecione uma opção da lista ou digite o termo desejado.'); return; }
+            if (valor.includes('cidades') || valor.includes('localidades') || valor.includes('portugal')) {
+                abrirPaginaPesquisa('cidades');
+                return;
+            }
+            const distritoEncontrado = Object.keys(dadosAdministrativos).find(d => d.toLowerCase().includes(valor) || valor.includes(d.toLowerCase()));
+            if (distritoEncontrado) {
+                abrirPaginaPesquisa('cidades');
+                const distritoSelect = document.getElementById('distritoSelect');
+                if (distritoSelect) {
+                    distritoSelect.value = distritoEncontrado;
+                    const event = new Event('change');
+                    distritoSelect.dispatchEvent(event);
+                    const radioGerais = document.querySelector('#page-cidades input[value="gerais"]');
+                    if (radioGerais) radioGerais.checked = true;
+                    document.getElementById('btnPesquisarCidades').click();
+                }
+                return;
+            }
+            alert('🔍 Pesquisando: "' + input.value + '"\n\nNenhum resultado encontrado.');
+        }
+
+        // ============================================================
+        // SERVIÇOS - CARDS FIXOS
+        // ============================================================
+        function carregarServicosCards() {
+            const container = document.getElementById('servicosCards');
+            if (!container) return;
+            container.innerHTML = '';
+            for (let chave in servicosData) {
+                const servico = servicosData[chave];
+                const card = document.createElement('div');
+                card.className = 'card-servico';
+                card.dataset.chave = chave;
+                card.innerHTML = `
+                    <span class="icon">${servico.icone}</span>
+                    <h4>${servico.titulo}</h4>
+                    <p>${servico.descricao.substring(0, 60)}${servico.descricao.length > 60 ? '...' : ''}</p>
+                `;
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.card-servico').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    mostrarServicoPorChave(chave);
+                });
+                container.appendChild(card);
+            }
+            const firstCard = container.querySelector('.card-servico');
+            if (firstCard) {
+                firstCard.classList.add('active');
+                mostrarServicoPorChave(firstCard.dataset.chave);
+            }
+        }
+
+        function mostrarServicoPorChave(chave) {
+            const servico = servicosData[chave];
+            const resultado = document.getElementById('resultadoServicos');
+            if (!servico) {
+                resultado.innerHTML = `<div class="placeholder">Serviço não encontrado.</div>`;
+                return;
+            }
+            let lista = "";
+            servico.itens.forEach(item => {
+                lista += `<li onclick="abrirModalServico('${item}')"><i class="fas fa-chevron-right" style="color:var(--cor-principal);"></i> ${item}</li>`;
+            });
+            resultado.innerHTML = `
+                <div class="card">
+                    <h2>${servico.icone} ${servico.titulo}</h2>
+                    <p class="descricao">${servico.descricao}</p>
+                    <h4><i class="fas fa-list" style="color:var(--cor-principal);"></i> Serviços disponíveis:</h4>
+                    <ul class="lista-servicos">${lista}</ul>
+                    <button class="btn-solicitar" onclick="abrirModalServico('${servico.titulo}')"><i class="fas fa-paper-plane"></i> Solicitar Serviço</button>
+                </div>
+            `;
+        }
+
+        function abrirPaginaServicos() {
+            document.getElementById('paginaInicial').style.display = 'none';
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.search-page-container').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.servico-page').forEach(el => el.classList.remove('active'));
+            document.getElementById('servicosPage').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            carregarServicosCards();
+        }
+
+        function fecharPaginaServicos() {
+            document.getElementById('servicosPage').classList.remove('active');
+            document.getElementById('paginaInicial').style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let servicoAtual = "";
+
+        function abrirModalServico(nome) {
+            servicoAtual = nome;
+            document.getElementById('mensagemModal').innerHTML = `Deseja solicitar o serviço:<br><br><strong style="color:var(--cor-principal);">${nome}</strong>?`;
+            document.getElementById('modalServico').classList.add('ativo');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function fecharModalServico() {
+            document.getElementById('modalServico').classList.remove('ativo');
+            document.body.style.overflow = '';
+        }
+
+        function solicitarServico() {
+            const servico = { tipoServico: servicoAtual, modo: 'online', dataMarcacao: new Date().toISOString().slice(0, 10), dataPrevista: '', status: 'pendente', parceiro: null };
+            mostrarProgresso('A enviar solicitação...', 'A submeter o seu pedido...', 1500);
+            adicionarServicoSolicitadoFirebase(servico).then(() => {
+                fecharProgresso();
+                alert("✅ Solicitação enviada com sucesso!\n\nServiço: " + servicoAtual);
+                fecharModalServico();
+            }).catch((error) => {
+                fecharProgresso();
+                alert("❌ Erro ao enviar solicitação: " + error.message);
+            });
+        }
+
+        // ============================================================
+        // FUNÇÕES DE ADMIN UI
+        // ============================================================
+        function toggleSidebarMobile() {
+            const sidebar = document.getElementById('adminSidebarMobile');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        function abrirNotificacoes() {
+            const lista = document.getElementById('notificacoesLista');
+            const count = document.getElementById('notifCount');
+            const naoLidas = STATE.notificacoes.filter(n => !n.lida).length;
+            count.textContent = `${naoLidas} notificação${naoLidas !== 1 ? 'ões' : ''}`;
+            if (STATE.notificacoes.length === 0) {
+                lista.innerHTML = '<p style="color:#999;text-align:center;padding:16px;">Nenhuma notificação no momento.</p>';
+            } else {
+                let html = '';
+                STATE.notificacoes.forEach(n => {
+                    html += `<div style="padding:6px 10px;border-bottom:1px solid var(--cor-borda);">
+                                <div style="font-weight:600;font-size:.85rem;">${n.mensagem}</div>
+                                <div style="font-size:.65rem;color:#999;">${n.data} ${n.lida ? '✅' : '🔴'}</div>
+                            </div>`;
+                });
+                lista.innerHTML = html;
+                STATE.notificacoes.forEach(n => n.lida = true);
+                atualizarBadgeNotificacoes();
+            }
+            openModal('notificacoesModal');
+        }
+
+        function abrirModalSair() {
+            document.getElementById('sairOpcoes').style.display = 'none';
+            openModal('sairModal');
+        }
+
+        function fecharSairComSim() {
+            document.getElementById('sairOpcoes').style.display = 'block';
+        }
+
+        function enviarFormulario(e) {
+            e.preventDefault();
+            alert('✅ Mensagem enviada com sucesso! Entraremos em contacto em breve.');
+            e.target.reset();
+        }
+
+        // ============================================================
+        // PROGRESSO
+        // ============================================================
+        let progressoInterval = null;
+
+        function mostrarProgresso(titulo, mensagem, duracao = 2000) {
+            const modal = document.getElementById('progressoModal');
+            const barra = document.getElementById('progressoBarra');
+            const percentual = document.getElementById('progressoPercentual');
+            const status = document.getElementById('progressoStatus');
+            const tituloEl = document.getElementById('progressoTitulo');
+            if (titulo) {
+                tituloEl.innerHTML = `<i class="fas fa-spinner fa-spin" style="color:var(--cor-principal);"></i> <span class="highlight">${titulo}</span>`;
+            }
+            if (mensagem && status) { status.textContent = mensagem; }
+            barra.style.width = '0%';
+            percentual.textContent = '0%';
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            const steps = 60;
+            const incremento = 100 / steps;
+            const intervalo = duracao / steps;
+            let step = 0;
+            if (progressoInterval) { clearInterval(progressoInterval);
+                progressoInterval = null; }
+            progressoInterval = setInterval(() => {
+                step++;
+                const progresso = Math.min(step * incremento, 99);
+                barra.style.width = progresso + '%';
+                percentual.textContent = Math.round(progresso) + '%';
+                if (status && step % 5 === 0) {
+                    const dots = '.'.repeat((step % 3) + 1);
+                    status.textContent = mensagem + dots;
+                }
+                if (step >= steps) {
+                    clearInterval(progressoInterval);
+                    progressoInterval = null;
+                    barra.style.width = '100%';
+                    percentual.textContent = '100%';
+                    if (status) status.textContent = '✅ Concluído!';
+                }
+            }, intervalo);
+        }
+
+        function fecharProgresso() {
+            if (progressoInterval) { clearInterval(progressoInterval);
+                progressoInterval = null; }
+            const modal = document.getElementById('progressoModal');
+            const barra = document.getElementById('progressoBarra');
+            const percentual = document.getElementById('progressoPercentual');
+            const status = document.getElementById('progressoStatus');
+            if (barra) {
+                barra.style.width = '100%';
+                percentual.textContent = '100%';
+                if (status) status.textContent = '✅ Operação concluída!';
+            }
+            setTimeout(() => {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+                if (barra) barra.style.width = '0%';
+                if (percentual) percentual.textContent = '0%';
+                if (status) status.textContent = '';
+            }, 300);
+        }
+
+        function executarComProgresso(titulo, mensagem, acao, duracao = 2000) {
+            mostrarProgresso(titulo, mensagem, duracao);
+            setTimeout(() => {
+                try { acao();
+                    fecharProgresso(); } catch (error) { fecharProgresso();
+                    console.error('Erro na operação:', error);
+                    alert('❌ Erro: ' + error.message); }
+            }, duracao);
+        }
+
+        // ============================================================
+        // ADMIN VIEW
+        // ============================================================
+        function adminView(view) {
+            document.querySelectorAll('.admin-sidebar-mobile .menu-item, .admin-sidebar-desktop .menu-item').forEach(el => el.classList.remove('active'));
+            const map = {
+                'dashboard': ['menuDashboardM', 'menuDashboardD'],
+                'solicitacoes': ['menuSolicitacoesM', 'menuSolicitacoesD'],
+                'utilizadores': ['menuUtilizadoresM', 'menuUtilizadoresD'],
+                'paginas': ['menuPaginasM', 'menuPaginasD'],
+                'distritos': ['menuDistritosM', 'menuDistritosD'],
+                'noticias': ['menuNoticiasM', 'menuNoticiasD'],
+                'servicos_solicitados': ['menuServicosSolicitadosM', 'menuServicosSolicitadosD'],
+                'relatorios': ['menuRelatoriosM', 'menuRelatoriosD'],
+                'chat': ['menuChatM', 'menuChatD'],
+                'feedback': ['menuFeedbackM', 'menuFeedbackD'],
+                'configuracoes': ['menuConfiguracoesM', 'menuConfiguracoesD'],
+                'logs': ['menuLogsM', 'menuLogsD']
+            };
+            const ids = map[view];
+            if (ids) { ids.forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('active'); }); }
+            const titles = {
+                'dashboard': 'Dashboard',
+                'solicitacoes': 'Novas solicitações',
+                'utilizadores': 'Utilizadores em activo',
+                'paginas': 'Informação Institucional',
+                'distritos': 'Distrito / Região autónoma',
+                'noticias': 'Notícia em foco',
+                'servicos_solicitados': 'Solicitação de Serviços',
+                'relatorios': 'Relatório financeiros',
+                'chat': 'Bate papo',
+                'feedback': 'Feedback',
+                'configuracoes': 'Definições do sistema',
+                'logs': 'Logs'
+            };
+            document.getElementById('adminPageTitle').textContent = titles[view] || 'Admin';
+            const content = document.getElementById('adminContent');
+            const renderFunctions = {
+                dashboard: renderDashboard,
+                solicitacoes: renderSolicitacoes,
+                utilizadores: renderUtilizadores,
+                paginas: renderPaginas,
+                distritos: renderDistritos,
+                noticias: renderNoticiasAdmin,
+                servicos_solicitados: renderServicosSolicitados,
+                relatorios: renderRelatorios,
+                chat: renderChat,
+                feedback: renderFeedback,
+                configuracoes: renderConfiguracoes,
+                logs: renderLogs
+            };
+            if (renderFunctions[view]) { renderFunctions[view](content); } else {
+                content.innerHTML = `<div class="admin-table-wrap"><div class="table-header"><h3>${titles[view]}</h3></div><div style="padding:20px;text-align:center;color:#888;">Módulo em desenvolvimento.</div></div>`;
+            }
+            if (window.innerWidth < 768) {
+                document.getElementById('adminSidebarMobile').classList.remove('open');
+                document.getElementById('sidebarOverlay').classList.remove('active');
+            }
+        }
+
+        // ============================================================
+        // RENDERS (mantidos, mas distritos simplificado)
+        // ============================================================
+        function renderDashboard(container) {
+            const totalPedidos = STATE.pedidos.length;
+            const pendentes = STATE.pedidos.filter(p => p.status === 'pendente').length;
+            const aprovados = STATE.pedidos.filter(p => p.status === 'aprovado').length;
+            const totalUtilizadores = STATE.utilizadores.length;
+            const totalCidades = STATE.cidades.length;
+            const totalInstituicoes = STATE.instituicoes.length;
+            const noticiasCount = STATE.noticias.length;
+            const servicosPendentes = STATE.servicosSolicitados.filter(s => s.status === 'pendente').length;
+            const totalFreguesias = Object.keys(STATE.freguesiasInfo).length;
+            container.innerHTML = `
+                        <div class="admin-stats">
+                            <div class="admin-stat-card"><div class="card-icon orange"><i class="fas fa-clipboard-list"></i></div><div class="card-info"><div class="number">${totalPedidos}</div><div class="label">Total Pedidos</div></div></div>
+                            <div class="admin-stat-card"><div class="card-icon gold"><i class="fas fa-clock"></i></div><div class="card-info"><div class="number">${pendentes}</div><div class="label">Pendentes</div></div></div>
+                            <div class="admin-stat-card"><div class="card-icon green"><i class="fas fa-check-circle"></i></div><div class="card-info"><div class="number">${aprovados}</div><div class="label">Aprovados</div></div></div>
+                            <div class="admin-stat-card"><div class="card-icon blue"><i class="fas fa-users"></i></div><div class="card-info"><div class="number">${totalUtilizadores}</div><div class="label">Utilizadores</div></div></div>
+                            <div class="admin-stat-card"><div class="card-icon purple"><i class="fas fa-city"></i></div><div class="card-info"><div class="number">${totalCidades}</div><div class="label">Cidades</div></div></div>
+                            <div class="admin-stat-card"><div class="card-icon teal"><i class="fas fa-university"></i></div><div class="card-info"><div class="number">${totalInstituicoes}</div><div class="label">Instituições</div></div></div>
+                            <div class="admin-stat-card"><div class="card-icon teal"><i class="fas fa-newspaper"></i></div><div class="card-info"><div class="number">${noticiasCount}</div><div class="label">Notícias</div></div></div>
+                            <div class="admin-stat-card"><div class="card-icon teal"><i class="fas fa-briefcase"></i></div><div class="card-info"><div class="number">${servicosPendentes}</div><div class="label">Serviços Pendentes</div></div></div>
+                            <div class="admin-stat-card"><div class="card-icon teal"><i class="fas fa-map-marked-alt"></i></div><div class="card-info"><div class="number">${totalFreguesias}</div><div class="label">Freguesias</div></div></div>
+                        </div>
+                        <div class="admin-table-wrap">
+                            <div class="table-header"><h3><i class="fas fa-list"></i> Últimos Registos</h3><span class="link-ver-todos" onclick="adminView('solicitacoes')">Ver todos →</span></div>
+                            <table class="admin-table">
+                                <thead><tr><th>Nome</th><th>Email</th><th>Tipo</th><th>Status</th><th>Data</th><th>Ações</th></tr></thead>
+                                <tbody>
+                                    ${STATE.pedidos.slice(0,10).map(p => `
+                                        <tr><td>${p.nome}</td><td>${p.email}</td><td>${p.tipo === 'parceiro' ? '🤝 Parceiro' : '👤 Membro'}</td>
+                                        <td><span class="status-badge ${p.status}">${p.status === 'pendente' ? '⏳ Pendente' : p.status === 'aprovado' ? '✅ Aprovado' : '❌ Rejeitado'}</span></td>
+                                        <td>${p.data}</td>
+                                        <td>${p.status === 'pendente' ? `
+                                            <button class="btn-action approve" onclick="aprovarPedidoAdmin('${p.id}')"><i class="fas fa-check"></i> Validar</button>
+                                            <button class="btn-action reject" onclick="rejeitarPedidoAdmin('${p.id}')"><i class="fas fa-times"></i> Rejeitar</button>
+                                        ` : `<span style="color:#999;font-size:.6rem;">Processado</span>`}</td></tr>
+                                    `).join('') || '<tr><td colspan="6">Nenhum pedido registado</td></tr>'}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+        }
+
+        function renderSolicitacoes(container) {
+            const pendentes = STATE.pedidos.filter(p => p.status === 'pendente');
+            let html = `<div class="admin-table-wrap"><div class="table-header"><h3><i class="fas fa-clipboard-list"></i> Novas solicitações (${pendentes.length})</h3></div><table class="admin-table"><thead><tr><th>Nome</th><th>Email</th><th>Tipo</th><th>Data</th><th>Ações</th></tr></thead><tbody>`;
+            if (pendentes.length === 0) { html += `<tr><td colspan="5">Nenhuma solicitação pendente.</td></tr>`; } else {
+                pendentes.forEach(p => {
+                    html += `<tr><td>${p.nome}</td><td>${p.email}</td><td>${p.tipo === 'parceiro' ? '🤝 Parceiro' : '👤 Membro'}</td><td>${p.data}</td>
+                                <td><button class="btn-action approve" onclick="aprovarPedidoAdmin('${p.id}')"><i class="fas fa-check"></i> Validar</button>
+                                <button class="btn-action reject" onclick="rejeitarPedidoAdmin('${p.id}')"><i class="fas fa-times"></i> Rejeitar</button></td></tr>`;
+                });
+            }
+            html += `</tbody></table></div>`;
+            container.innerHTML = html;
+        }
+
+        function renderUtilizadores(container) {
+            const ativos = STATE.utilizadores.filter(u => u.ativo);
+            const grupos = { 'parceiro_institucional': [], 'parceiro_singular': [], 'membro': [] };
+            ativos.forEach(u => {
+                if (u.tipo === 'parceiro' && u.subtipo === 'institucional') grupos['parceiro_institucional'].push(u);
+                else if (u.tipo === 'parceiro' && u.subtipo === 'individual') grupos['parceiro_singular'].push(u);
+                else if (u.tipo === 'membro') grupos['membro'].push(u);
+            });
+            let html = `<h3 style="margin-bottom:10px;">Utilizadores em activo (${ativos.length})</h3>`;
+            for (let [tipo, lista] of Object.entries(grupos)) {
+                if (lista.length === 0) continue;
+                const label = tipo === 'parceiro_institucional' ? '🏛️ Parceiros Institucionais' : tipo === 'parceiro_singular' ? '👤 Parceiros Singulares' : '👥 Membros da Comunidade';
+                html += `<div class="admin-table-wrap"><div class="table-header"><h3>${label} (${lista.length})</h3></div><table class="admin-table"><thead><tr><th>Nome</th><th>Email</th><th>Cidade</th></tr></thead><tbody>`;
+                lista.forEach(u => {
+                    html += `<tr><td>${u.nome}</td><td>${u.username}</td><td>${u.cidade || 'N/A'}</td></tr>`;
+                });
+                html += `</tbody></table></div>`;
+            }
+            container.innerHTML = html || '<p>Nenhum utilizador activo.</p>';
+        }
+
+        function renderPaginas(container) {
+            const paginas = ['acerca', 'termos', 'contactos'];
+            let html = `<h3>Editar Conteúdo Institucional</h3>`;
+            paginas.forEach(p => {
+                const conteudo = STATE.paginas[p]?.conteudo || '';
+                html += `<div style="margin-bottom:20px;background:var(--cor-superficie);padding:12px;border-radius:8px;">
+                            <label style="font-weight:bold;text-transform:capitalize;">${p}</label>
+                            <textarea id="edit_${p}" style="width:100%;min-height:120px;padding:8px;border-radius:4px;border:1px solid var(--cor-borda);">${conteudo}</textarea>
+                        </div>`;
+            });
+            html += `<button class="btn-primary" onclick="atualizarPaginas()"><i class="fas fa-sync"></i> Actualizar</button>`;
+            container.innerHTML = html;
+        }
+
+        async function atualizarPaginas() {
+            ['acerca', 'termos', 'contactos'].forEach(p => {
+                const campo = document.getElementById(`edit_${p}`);
+                if (campo) STATE.paginas[p].conteudo = campo.value;
+            });
+            mostrarProgresso('A actualizar conteúdo...', 'A guardar as páginas institucionais...', 1500);
+            try {
+                await db.collection('configuracoes').doc('paginas').set(STATE.paginas);
+                fecharProgresso();
+                alert('✅ Conteúdo actualizado com sucesso!');
+                registrarLog('Actualizou páginas institucionais', 'Páginas');
+                carregarConteudosHome();
+            } catch (error) {
+                fecharProgresso();
+                console.error('Erro ao guardar páginas:', error);
+                alert('Erro ao guardar páginas: ' + error.message);
+            }
+        }
+
+        // ============================================================
+        // DISTRITOS - APENAS RESUMO
+        // ============================================================
+        function renderDistritos(container) {
+            let html = `
+                <h3>Gestão de Distritos / Regiões Autónomas</h3>
+                <button class="btn-primary" onclick="actualizarTudoFreguesia()" style="margin-bottom:15px;"><i class="fas fa-sync"></i> Actualizar Todas</button>
+                <div style="background:var(--cor-superficie);padding:15px;border-radius:8px;margin-bottom:15px;">
+                    <label>Selecionar Distrito / Região Autónoma</label>
+                    <select id="adminDistritoSelect" style="width:100%;padding:8px;border-radius:4px;border:1px solid var(--cor-borda);margin:8px 0;" onchange="adminCarregarMunicipios()">
+                        <option value="">-- Selecione --</option>
+                        ${Object.keys(dadosAdministrativos).sort().map(d => `<option value="${d}">${d}</option>`).join('')}
+                    </select>
+                    <label>Município</label>
+                    <select id="adminMunicipioSelect" style="width:100%;padding:8px;border-radius:4px;border:1px solid var(--cor-borda);margin:8px 0;" onchange="adminCarregarFreguesias()" disabled>
+                        <option value="">-- Selecione --</option>
+                    </select>
+                    <label>Freguesia</label>
+                    <select id="adminFreguesiaSelect" style="width:100%;padding:8px;border-radius:4px;border:1px solid var(--cor-borda);margin:8px 0;" onchange="adminCarregarInfoFreguesia()" disabled>
+                        <option value="">-- Selecione --</option>
+                    </select>
+                </div>
+                <div id="adminFreguesiaInfo" style="background:var(--cor-fundo);padding:15px;border-radius:8px;border:1px solid var(--cor-borda);">
+                    <p>Selecione uma freguesia para editar a descrição.</p>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function adminCarregarMunicipios() {
+            const distrito = document.getElementById('adminDistritoSelect').value;
+            const munSelect = document.getElementById('adminMunicipioSelect');
+            const fregSelect = document.getElementById('adminFreguesiaSelect');
+            munSelect.innerHTML = '<option value="">-- Selecione --</option>';
+            fregSelect.innerHTML = '<option value="">-- Selecione --</option>';
+            fregSelect.disabled = true;
+            if (!distrito || !dadosAdministrativos[distrito]) { munSelect.disabled = true; return; }
+            munSelect.disabled = false;
+            const municipios = Object.keys(dadosAdministrativos[distrito].municipios).sort();
+            municipios.forEach(m => { const opt = document.createElement('option');
+                opt.value = m;
+                opt.textContent = m;
+                munSelect.appendChild(opt); });
+        }
+
+        function adminCarregarFreguesias() {
+            const distrito = document.getElementById('adminDistritoSelect').value;
+            const municipio = document.getElementById('adminMunicipioSelect').value;
+            const fregSelect = document.getElementById('adminFreguesiaSelect');
+            fregSelect.innerHTML = '<option value="">-- Selecione --</option>';
+            fregSelect.disabled = true;
+            if (!distrito || !municipio || !dadosAdministrativos[distrito]?.municipios[municipio]) return;
+            fregSelect.disabled = false;
+            const freguesias = dadosAdministrativos[distrito].municipios[municipio];
+            freguesias.forEach(f => { const opt = document.createElement('option');
+                opt.value = f;
+                opt.textContent = f;
+                fregSelect.appendChild(opt); });
+        }
+
+        function adminCarregarInfoFreguesia() {
+            const distrito = document.getElementById('adminDistritoSelect').value;
+            const municipio = document.getElementById('adminMunicipioSelect').value;
+            const freguesia = document.getElementById('adminFreguesiaSelect').value;
+            const div = document.getElementById('adminFreguesiaInfo');
+            if (!distrito || !municipio || !freguesia) { div.innerHTML = '<p>Selecione uma freguesia.</p>'; return; }
+            const chave = `${distrito}|${municipio}|${freguesia}`;
+            const dados = STATE.freguesiasInfo[chave] || {};
+            const idResumo = 'resumo_' + chave.replace(/[^a-zA-Z0-9]/g, '_');
+
+            div.dataset.chave = chave;
+            div.innerHTML = `
+                <h4>${freguesia} (${municipio}, ${distrito})</h4>
+                <div style="font-size:.75rem;color:#999;margin-bottom:15px;">🔑 Chave: <code style="background:#f0f0f0;padding:2px 8px;border-radius:4px;">${chave}</code></div>
+                <div style="border:1px solid var(--cor-borda);border-radius:8px;padding:12px;margin-bottom:15px;background:var(--cor-superficie);">
+                    <div style="font-weight:700;font-size:.95rem;color:var(--cor-texto);margin-bottom:8px;display:flex;align-items:center;gap:8px;">
+                        <i class="fas fa-info-circle" style="color:var(--cor-principal);"></i> Informações Gerais da Freguesia
+                    </div>
+                    <textarea id="${idResumo}" placeholder="Insira aqui as informações gerais da freguesia (extensão territorial, densidade populacional, cultura, gastronomia, música, clima, etc.)" style="width:100%;min-height:150px;padding:10px;border:2px solid var(--cor-borda);border-radius:8px;font-size:.9rem;font-family:inherit;resize:vertical;background:var(--cor-fundo);">${dados.resumo || ''}</textarea>
+                </div>
+                <button class="btn-primary" onclick="salvarResumoFreguesia()" style="width:100%;padding:14px;font-size:1rem;"><i class="fas fa-save"></i> Salvar Descrição</button>
+            `;
+        }
+
+        function salvarResumoFreguesia() {
+            const div = document.getElementById('adminFreguesiaInfo');
+            const chave = div.dataset.chave;
+            if (!chave) { alert('Selecione uma freguesia primeiro.'); return; }
+            const idResumo = 'resumo_' + chave.replace(/[^a-zA-Z0-9]/g, '_');
+            const resumo = document.getElementById(idResumo)?.value || '';
+            const dados = STATE.freguesiasInfo[chave] || {};
+            dados.resumo = resumo;
+            dados.ultimaAtualizacao = new Date().toISOString();
+            mostrarProgresso('A salvar descrição...', 'A guardar...', 1000);
+            salvarFreguesiaFirebase(chave, dados).then(() => {
+                fecharProgresso();
+                registrarLog(`Salvou descrição de ${chave}`, 'Distritos');
+                adminCarregarInfoFreguesia();
+                alert('✅ Descrição guardada com sucesso!');
+            }).catch((error) => {
+                fecharProgresso();
+                alert('Erro ao salvar: ' + error.message);
+            });
+        }
+
+        function actualizarTudoFreguesia() {
+            const total = Object.keys(STATE.freguesiasInfo).length;
+            if (total === 0) { alert('⚠️ Não há dados para actualizar.'); return; }
+            if (!confirm(`🔄 Actualizar todas as ${total} freguesias?`)) { return; }
+            executarComProgresso('A actualizar todas...', `A guardar ${total} freguesias...`, async () => {
+                try {
+                    let count = 0;
+                    for (let chave in STATE.freguesiasInfo) {
+                        const dados = STATE.freguesiasInfo[chave];
+                        dados.ultimaAtualizacao = new Date().toISOString();
+                        await db.collection('freguesias').doc(chave).set(dados, { merge: true });
+                        count++;
+                        const percent = Math.round((count / total) * 100);
+                        document.getElementById('progressoPercentual').textContent = percent + '%';
+                        document.getElementById('progressoBarra').style.width = percent + '%';
+                        document.getElementById('progressoStatus').textContent = `A salvar ${count} de ${total} freguesias...`;
+                    }
+                    fecharProgresso();
+                    alert(`✅ ${count} freguesias actualizadas com sucesso!`);
+                    registrarLog('Actualizou todas as freguesias', 'Distritos');
+                } catch (error) {
+                    fecharProgresso();
+                    console.error('Erro ao actualizar:', error);
+                    alert('❌ Erro ao actualizar: ' + error.message);
+                }
+            }, Math.max(3000, total * 500));
+        }
+
+        // ============================================================
+        // NOTÍCIAS ADMIN - SEM UPLOAD DE IMAGEM (mantido)
+        // ============================================================
+        function renderNoticiasAdmin(container) {
+            let html = `
+                <h3>Notícias em Foco</h3>
+                <div style="background:var(--cor-superficie);padding:15px;border-radius:8px;margin-bottom:15px;">
+                    <h4>Adicionar notícia</h4>
+                    <input type="text" id="novaNoticiaTitulo" placeholder="Título" style="width:100%;padding:8px;margin:4px 0;border-radius:4px;border:1px solid var(--cor-borda);">
+                    <textarea id="novaNoticiaResumo" placeholder="Resumo" style="width:100%;min-height:60px;padding:8px;margin:4px 0;border-radius:4px;border:1px solid var(--cor-borda);"></textarea>
+                    <input type="date" id="novaNoticiaData" style="padding:8px;margin:4px 0;border-radius:4px;border:1px solid var(--cor-borda);">
+                    <input type="text" id="novaNoticiaVideo" placeholder="Link do vídeo (YouTube, etc.)" style="width:100%;padding:8px;margin:4px 0;border-radius:4px;border:1px solid var(--cor-borda);">
+                    <button class="btn-primary" onclick="adicionarNoticiaAdmin()"><i class="fas fa-upload"></i> Publicar</button>
+                </div>
+                <div id="listaNoticiasAdmin">
+            `;
+            STATE.noticias.forEach(n => {
+                html += `<div style="border:1px solid var(--cor-borda);border-radius:8px;padding:10px;margin-bottom:10px;background:var(--cor-fundo);">
+                            <strong>${n.titulo}</strong> - ${n.data}
+                            <p>${n.resumo}</p>
+                            ${n.imagem && n.imagem.startsWith('http') ? `<img src="${n.imagem}" style="max-height:100px;">` : ''}
+                            ${n.video ? `<div>🎥 ${n.video}</div>` : ''}
+                            <button class="btn-action delete" onclick="removerNoticiaAdmin('${n.id}')">Remover</button>
+                        </div>`;
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        async function adicionarNoticiaAdmin() {
+            const titulo = document.getElementById('novaNoticiaTitulo').value.trim();
+            const resumo = document.getElementById('novaNoticiaResumo').value.trim();
+            const data = document.getElementById('novaNoticiaData').value || new Date().toISOString().slice(0, 10);
+            const video = document.getElementById('novaNoticiaVideo').value.trim();
+            if (!titulo || !resumo) { alert('⚠️ Título e resumo são obrigatórios.'); return; }
+            const noticia = { titulo, resumo, data, video: video || '', imagem: '', dataCriacao: new Date().toISOString() };
+            mostrarProgresso('A publicar notícia...', 'A guardar no servidor...', 1000);
+            try {
+                await adicionarNoticiaFirebase(noticia);
+                fecharProgresso();
+                document.getElementById('novaNoticiaTitulo').value = '';
+                document.getElementById('novaNoticiaResumo').value = '';
+                document.getElementById('novaNoticiaData').value = '';
+                document.getElementById('novaNoticiaVideo').value = '';
+                alert('✅ Notícia publicada com sucesso!');
+                adminView('noticias');
+            } catch (error) {
+                fecharProgresso();
+                console.error('Erro ao publicar notícia:', error);
+                alert('❌ Erro ao publicar notícia: ' + error.message);
+            }
+        }
+
+        function removerNoticiaAdmin(id) { removerNoticiaFirebase(id); }
+
+        // ============================================================
+        // SERVIÇOS SOLICITADOS (mantido)
+        // ============================================================
+        function renderServicosSolicitados(container) {
+            const lista = STATE.servicosSolicitados;
+            let html = `<div class="admin-table-wrap"><div class="table-header"><h3><i class="fas fa-briefcase"></i> Solicitações de Serviços (${lista.length})</h3></div><table class="admin-table"><thead><tr><th>Tipo</th><th>Modo</th><th>Data Marcação</th><th>Data Prevista</th><th>Status</th><th>Parceiro</th><th>Ações</th></tr></thead><tbody>`;
+            if (lista.length === 0) { html += `<tr><td colspan="7">Nenhuma solicitação de serviço.</td></tr>`; } else {
+                lista.forEach(s => {
+                    html += `<tr><td>${s.tipoServico}</td><td>${s.modo}</td><td>${s.dataMarcacao}</td><td>${s.dataPrevista || '-'}</td>
+                                <td><span class="status-badge ${s.status}">${s.status}</span></td><td>${s.parceiro || '-'}</td>
+                                <td>${s.status === 'pendente' ? `
+                                    <button class="btn-action approve" onclick="validarServico('${s.id}')"><i class="fas fa-check"></i> Validar</button>
+                                    <button class="btn-action reject" onclick="recusarServico('${s.id}')"><i class="fas fa-times"></i> Recusar</button>
+                                    <button class="btn-action edit" onclick="abrirModalAgendamento('${s.id}')"><i class="fas fa-calendar-plus"></i> Agendar</button>
+                                ` : 'Processado'}</td></tr>`;
+                });
+            }
+            html += `</tbody></table></div>`;
+            container.innerHTML = html;
+        }
+
+        function validarServico(id) {
+            mostrarProgresso('A validar serviço...', 'A processar...', 1000);
+            atualizarServicoSolicitadoFirebase(id, { status: 'validado' }).then(() => {
+                fecharProgresso();
+                adminView('servicos_solicitados');
+            }).catch((error) => {
+                fecharProgresso();
+                alert('Erro ao validar: ' + error.message);
+            });
+        }
+
+        function recusarServico(id) {
+            mostrarProgresso('A recusar serviço...', 'A processar...', 1000);
+            atualizarServicoSolicitadoFirebase(id, { status: 'recusado' }).then(() => {
+                fecharProgresso();
+                adminView('servicos_solicitados');
+            }).catch((error) => {
+                fecharProgresso();
+                alert('Erro ao recusar: ' + error.message);
+            });
+        }
+
+        function abrirModalAgendamento(id) {
+            const servico = STATE.servicosSolicitados.find(s => s.id === id);
+            if (!servico) { alert('Serviço não encontrado.'); return; }
+            const parceiros = STATE.utilizadores.filter(u => u.ativo && u.tipo === 'parceiro');
+            if (parceiros.length === 0) { alert('Nenhum parceiro disponível para agendamento.'); return; }
+            let options = '<option value="">Selecione um parceiro</option>';
+            parceiros.forEach(p => { options += `<option value="${p.id}">${p.nome} (${p.cidade || 'N/A'})</option>`; });
+            const modalHTML = `
+                <div class="modal-overlay active" id="modalAgendamento">
+                    <div class="modal">
+                        <button class="close-modal" onclick="document.getElementById('modalAgendamento').remove()">✕</button>
+                        <h2><i class="fas fa-calendar-plus" style="color:var(--cor-principal);"></i> <span class="highlight">Agendar</span> Serviço</h2>
+                        <p class="sub">${servico.tipoServico}</p>
+                        <div class="form-group"><label>Parceiro *</label><select id="selectParceiroAgendamento" class="form-control">${options}</select></div>
+                        <div class="form-group"><label>Data de Agendamento *</label><input type="date" id="dataAgendamentoInput" class="form-control" min="${new Date().toISOString().slice(0,10)}"></div>
+                        <div style="display:flex;gap:10px;margin-top:16px;">
+                            <button class="btn-primary" style="flex:1;" onclick="agendarServicoFinal('${id}')"><i class="fas fa-check"></i> Agendar</button>
+                            <button class="btn-secondary" style="flex:1;" onclick="document.getElementById('modalAgendamento').remove()">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            const existing = document.getElementById('modalAgendamento');
+            if (existing) existing.remove();
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function agendarServicoFinal(id) {
+            const parceiroId = document.getElementById('selectParceiroAgendamento').value;
+            const data = document.getElementById('dataAgendamentoInput').value;
+            if (!parceiroId) { alert('Selecione um parceiro.'); return; }
+            if (!data) { alert('Selecione uma data.'); return; }
+            const parceiro = STATE.utilizadores.find(u => u.id == parceiroId);
+            if (!parceiro) { alert('Parceiro não encontrado.'); return; }
+            mostrarProgresso('A agendar serviço...', 'A processar...', 1500);
+            atualizarServicoSolicitadoFirebase(id, { status: 'agendado', parceiro: parceiro.nome, dataPrevista: data }).then(() => {
+                fecharProgresso();
+                const modal = document.getElementById('modalAgendamento');
+                if (modal) modal.remove();
+                adminView('servicos_solicitados');
+                registrarLog(`Agendou serviço ${id} com ${parceiro.nome} para ${data}`, 'Serviços');
+                alert(`✅ Serviço agendado com sucesso!\n\nParceiro: ${parceiro.nome}\nData: ${data}`);
+            }).catch((error) => {
+                fecharProgresso();
+                alert('Erro ao agendar: ' + error.message);
+            });
+        }
+
+        // ============================================================
+        // OUTROS RENDERS (mantidos)
+        // ============================================================
+        function renderRelatorios(container) {
+            container.innerHTML = `<div class="admin-table-wrap"><div class="table-header"><h3>Relatório financeiros</h3></div><div style="padding:20px;text-align:center;color:#888;">Módulo em desenvolvimento. Dados financeiros serão apresentados aqui.</div></div>`;
+        }
+
+        function renderChat(container) {
+            container.innerHTML = `<div class="admin-table-wrap"><div class="table-header"><h3>Bate papo</h3></div><div style="padding:20px;text-align:center;color:#888;">Chat em tempo real (futuro).</div></div>`;
+        }
+
+        function renderFeedback(container) {
+            container.innerHTML = `<div class="admin-table-wrap"><div class="table-header"><h3>Feedback</h3></div><div style="padding:20px;text-align:center;color:#888;">Avaliações e comentários dos utilizadores.</div></div>`;
+        }
+
+        function renderConfiguracoes(container) {
+            const modulos = STATE.configuracoes.modulosAtivos;
+            container.innerHTML = `<div class="admin-table-wrap"><div class="table-header"><h3>Definições do sistema</h3></div>
+                <div style="padding:20px;">
+                    <label><input type="checkbox" ${modulos.slideshow ? 'checked' : ''} onchange="STATE.configuracoes.modulosAtivos.slideshow=this.checked"> Módulo Slideshow</label><br>
+                    <label><input type="checkbox" ${modulos.noticias ? 'checked' : ''} onchange="STATE.configuracoes.modulosAtivos.noticias=this.checked"> Módulo Notícias</label><br>
+                    <label><input type="checkbox" ${modulos.guiaLocal ? 'checked' : ''} onchange="STATE.configuracoes.modulosAtivos.guiaLocal=this.checked"> Guia da Vida Local</label><br>
+                    <label><input type="checkbox" ${modulos.servicos ? 'checked' : ''} onchange="STATE.configuracoes.modulosAtivos.servicos=this.checked"> Serviços</label><br>
+                    <label><input type="checkbox" ${modulos.comunidades ? 'checked' : ''} onchange="STATE.configuracoes.modulosAtivos.comunidades=this.checked"> Comunidades</label><br>
+                    <label><input type="checkbox" ${modulos.chat ? 'checked' : ''} onchange="STATE.configuracoes.modulosAtivos.chat=this.checked"> Chat</label><br>
+                    <button class="btn-primary" onclick="alert('Configurações salvas!');registrarLog('Salvou configurações','Sistema')"><i class="fas fa-save"></i> Salvar</button>
+                </div></div>`;
+        }
+
+        function renderLogs(container) {
+            let html = `<div class="admin-table-wrap"><div class="table-header"><h3>Logs do sistema</h3></div><table class="admin-table"><thead><tr><th>Data</th><th>Utilizador</th><th>Ação</th><th>Módulo</th></tr></thead><tbody>`;
+            STATE.logs.slice().reverse().forEach(log => {
+                html += `<tr><td>${log.data}</td><td>${log.usuario}</td><td>${log.acao}</td><td>${log.modulo}</td></tr>`;
+            });
+            html += `</tbody></table></div>`;
+            container.innerHTML = html;
+        }
+
+        // ============================================================
+        // INICIALIZAÇÃO DE CIDADES (mantida)
+        // ============================================================
+        function inicializarCidades() {
+            const distritoSelect = document.getElementById('distritoSelect');
+            const radioGroup = document.getElementById('radioGroup');
+            const municipioFreguesiaGroup = document.getElementById('municipioFreguesiaGroup');
+            const municipioSelect = document.getElementById('municipioSelect');
+            const freguesiaSelect = document.getElementById('freguesiaSelect');
+            const btnPesquisar = document.getElementById('btnPesquisarCidades');
+            const conteudoResultado = document.getElementById('conteudoResultadoCidades');
+            const radioGerais = document.querySelector('#page-cidades input[value="gerais"]');
+            const radioMunicipios = document.querySelector('#page-cidades input[value="municipios"]');
+
+            distritoSelect.innerHTML = '<option value="">-- Selecione o distrito / região autónoma --</option>';
+            const opcoes = Object.keys(dadosAdministrativos).sort((a, b) => {
+                if (a === 'Açores' || a === 'Madeira') return 1;
+                if (b === 'Açores' || b === 'Madeira') return -1;
+                return a.localeCompare(b);
+            });
+            opcoes.forEach(nome => { const option = document.createElement('option');
+                option.value = nome;
+                option.textContent = nome;
+                distritoSelect.appendChild(option); });
+
+            function limparMunicipioFreguesia() {
+                municipioSelect.innerHTML = '<option value="">-- Selecionar município --</option>';
+                freguesiaSelect.innerHTML = '<option value="">-- Selecionar freguesia --</option>';
+                municipioSelect.disabled = true;
+                freguesiaSelect.disabled = true;
+            }
+
+            function preencherMunicipios(distritoRegiao) {
+                limparMunicipioFreguesia();
+                if (!distritoRegiao || !dadosAdministrativos[distritoRegiao]) return;
+                const municipios = Object.keys(dadosAdministrativos[distritoRegiao].municipios).sort();
+                municipios.forEach(mun => { const option = document.createElement('option');
+                    option.value = mun;
+                    option.textContent = mun;
+                    municipioSelect.appendChild(option); });
+                municipioSelect.disabled = false;
+            }
+
+            function preencherFreguesias(distritoRegiao, municipio) {
+                freguesiaSelect.innerHTML = '<option value="">-- Selecionar freguesia --</option>';
+                if (!distritoRegiao || !municipio || !dadosAdministrativos[distritoRegiao] || !dadosAdministrativos[distritoRegiao].municipios[municipio]) {
+                    freguesiaSelect.disabled = true;
+                    return;
+                }
+                const freguesias = dadosAdministrativos[distritoRegiao].municipios[municipio];
+                freguesias.forEach(freg => { const option = document.createElement('option');
+                    option.value = freg;
+                    option.textContent = freg;
+                    freguesiaSelect.appendChild(option); });
+                freguesiaSelect.disabled = false;
+            }
+
+            function exibirResultadoDetalhado(distritoVal, municipioVal, freguesiaVal) {
+                const chave = `${distritoVal}|${municipioVal}|${freguesiaVal}`;
+                const dados = STATE.freguesiasInfo[chave] || {};
+                let html = `<div class="info-card"><h3>🏘️ ${freguesiaVal}</h3>
+                            <p><strong>Distrito/Região:</strong> ${distritoVal}</p>
+                            <p><strong>Município:</strong> ${municipioVal}</p>
+                            <p><strong>Freguesia:</strong> ${freguesiaVal}</p>
+                            <div class="destaque">✅ Freguesia integrada no município de <strong>${municipioVal}</strong>, distrito/região de <strong>${distritoVal}</strong>.</div>`;
+                if (dados.resumo) {
+                    html += `<div style="margin-top:15px;padding:15px;background:#f8f9fa;border-radius:8px;border-left:4px solid var(--cor-principal);">
+                                <h4 style="color:var(--cor-principal);margin-bottom:8px;">📝 Informações Gerais</h4>
+                                <p style="white-space:pre-wrap;line-height:1.8;color:#444;">${dados.resumo}</p>
+                            </div>`;
+                }
+                if (dados.ultimaAtualizacao) {
+                    const data = new Date(dados.ultimaAtualizacao);
+                    html += `<div style="margin-top:15px;font-size:.75rem;color:#999;text-align:right;"><i class="fas fa-clock"></i> Última atualização: ${data.toLocaleDateString('pt-PT')} ${data.toLocaleTimeString('pt-PT')}</div>`;
+                }
+                html += `</div>`;
+                return html;
+            }
+
+            function exibirResultado() {
+                const distritoVal = distritoSelect.value;
+                if (!distritoVal) { conteudoResultado.innerHTML = ''; return; }
+                if (radioGerais.checked) {
+                    const info = dadosAdministrativos[distritoVal].info;
+                    const totalMunicipios = Object.keys(dadosAdministrativos[distritoVal].municipios).length;
+                    let totalFreguesias = 0;
+                    Object.values(dadosAdministrativos[distritoVal].municipios).forEach(arr => totalFreguesias += arr.length);
+                    let dadosDistrito = '';
+                    for (let chave in STATE.freguesiasInfo) {
+                        if (chave.startsWith(distritoVal + '|')) {
+                            const dados = STATE.freguesiasInfo[chave];
+                            if (dados.resumo) { dadosDistrito = dados.resumo; break; }
+                        }
+                    }
+                    conteudoResultado.innerHTML = `<div class="info-card"><h3>📍 ${distritoVal}</h3><p>${info}</p>
+                                ${dadosDistrito ? `<p style="margin-top:10px;padding:10px;background:#f8f9fa;border-radius:6px;border-left:3px solid var(--cor-principal);">${dadosDistrito}</p>` : ''}
+                                <div class="destaque">📊 Este distrito/região contém <strong>${totalMunicipios}</strong> municípios e um total de <strong>${totalFreguesias}</strong> freguesias.</div>
+                                <p style="margin-top:12px;color:#888;font-size:.85rem;"><i class="fas fa-info-circle"></i> Para informações detalhadas por freguesia, selecione "Municípios" e escolha uma freguesia.</p>
+                            </div>`;
+                } else if (radioMunicipios.checked) {
+                    const municipioVal = municipioSelect.value;
+                    const freguesiaVal = freguesiaSelect.value;
+                    if (!municipioVal || !freguesiaVal) {
+                        conteudoResultado.innerHTML = `<div class="placeholder" style="margin-top:80px;">Selecione um município e uma freguesia, depois clique em "Pesquisar".</div>`;
+                        return;
+                    }
+                    if (!dadosAdministrativos[distritoVal] || !dadosAdministrativos[distritoVal].municipios[municipioVal] || !dadosAdministrativos[distritoVal].municipios[municipioVal].includes(freguesiaVal)) {
+                        conteudoResultado.innerHTML = '<p style="color:red;">❌ Combinação inválida.</p>';
+                        return;
+                    }
+                    conteudoResultado.innerHTML = exibirResultadoDetalhado(distritoVal, municipioVal, freguesiaVal);
+                }
+            }
+
+            radioGerais.addEventListener('change', () => {
+                if (radioGerais.checked) {
+                    municipioFreguesiaGroup.style.display = 'none';
+                    if (distritoSelect.value) exibirResultado();
+                }
+            });
+            radioMunicipios.addEventListener('change', () => {
+                if (radioMunicipios.checked) {
+                    municipioFreguesiaGroup.style.display = 'flex';
+                    if (distritoSelect.value) {
+                        preencherMunicipios(distritoSelect.value);
+                        municipioSelect.value = '';
+                        freguesiaSelect.value = '';
+                        freguesiaSelect.disabled = true;
+                        conteudoResultado.innerHTML = `<div class="placeholder" style="margin-top:80px;">Selecione um município e uma freguesia, depois clique em "Pesquisar".</div>`;
+                    }
+                }
+            });
+            distritoSelect.addEventListener('change', () => {
+                const val = distritoSelect.value;
+                if (!val) {
+                    radioGroup.style.display = 'none';
+                    municipioFreguesiaGroup.style.display = 'none';
+                    radioGerais.checked = true;
+                    conteudoResultado.innerHTML = '';
+                    return;
+                }
+                radioGroup.style.display = 'flex';
+                if (radioMunicipios.checked) {
+                    preencherMunicipios(val);
+                    municipioFreguesiaGroup.style.display = 'flex';
+                    municipioSelect.value = '';
+                    freguesiaSelect.value = '';
+                    freguesiaSelect.disabled = true;
+                    conteudoResultado.innerHTML = `<div class="placeholder" style="margin-top:80px;">Selecione um município e uma freguesia, depois clique em "Pesquisar".</div>`;
+                } else { exibirResultado(); }
+            });
+            municipioSelect.addEventListener('change', function() {
+                if (this.value) {
+                    preencherFreguesias(distritoSelect.value, this.value);
+                    freguesiaSelect.value = '';
+                    conteudoResultado.innerHTML = `<div class="placeholder" style="margin-top:80px;">Selecione uma freguesia e clique em "Pesquisar".</div>`;
+                } else {
+                    freguesiaSelect.innerHTML = '<option value="">-- Selecionar freguesia --</option>';
+                    freguesiaSelect.disabled = true;
+                }
+            });
+            freguesiaSelect.addEventListener('change', function() { if (this.value) { exibirResultado(); } });
+            btnPesquisar.addEventListener('click', exibirResultado);
+            radioGroup.style.display = 'none';
+            municipioFreguesiaGroup.style.display = 'none';
+            municipioSelect.disabled = true;
+            freguesiaSelect.disabled = true;
+            conteudoResultado.innerHTML = `<div class="placeholder" style="margin-top:80px;"><i class="fas fa-search" style="font-size:2rem;display:block;margin-bottom:12px;color:var(--cor-principal);opacity:.3;"></i>Selecione um distrito para começar a pesquisa.</div>`;
+        }
+
+        // ============================================================
+        // PESQUISAS REMOVIDAS (ensino, creches, administracao, comercial, apoio)
+        // ============================================================
+
+        // ============================================================
+        // LOGOUT (mantido)
+        // ============================================================
+        function terminarSessao() {
+            closeModal('sairModal');
+            STATE.adminLogado = false;
+            auth.signOut().catch(() => {});
+            document.getElementById('adminPage').classList.remove('active');
+            document.getElementById('adminContent').innerHTML = '';
+            document.getElementById('adminSidebarMobile').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+            const header = document.getElementById('header');
+            const paginaInicial = document.getElementById('paginaInicial');
+            header.style.display = '';
+            paginaInicial.style.display = 'flex';
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.search-page-container').forEach(el => el.classList.remove('active'));
+            document.getElementById('servicosPage').classList.remove('active');
+            document.getElementById('footer').classList.remove('active');
+            atualizarIndicadores();
+            carregarConteudosHome();
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelector('.tab[onclick*="noticias"]')?.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => { openModal('loginModal'); }, 300);
+            registrarLog('Terminou sessão', 'Sistema');
+        }
+
+        function irParaHome() {
+            closeModal('sairModal');
+            STATE.adminLogado = false;
+            auth.signOut().catch(() => {});
+            document.getElementById('adminPage').classList.remove('active');
+            document.getElementById('adminContent').innerHTML = '';
+            document.getElementById('adminSidebarMobile').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+            const header = document.getElementById('header');
+            const paginaInicial = document.getElementById('paginaInicial');
+            header.style.display = '';
+            paginaInicial.style.display = 'flex';
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.search-page-container').forEach(el => el.classList.remove('active'));
+            document.getElementById('servicosPage').classList.remove('active');
+            document.getElementById('footer').classList.remove('active');
+            atualizarIndicadores();
+            carregarConteudosHome();
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelector('.tab[onclick*="noticias"]')?.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showSection('inicio');
+            registrarLog('Voltou para Home', 'Sistema');
+        }
+
+        function logoutAdmin() {
+            STATE.adminLogado = false;
+            auth.signOut().catch(() => {});
+            document.getElementById('adminPage').classList.remove('active');
+            document.getElementById('adminContent').innerHTML = '';
+            document.getElementById('adminSidebarMobile').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+            const header = document.getElementById('header');
+            const paginaInicial = document.getElementById('paginaInicial');
+            header.style.display = '';
+            paginaInicial.style.display = 'flex';
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.search-page-container').forEach(el => el.classList.remove('active'));
+            document.getElementById('servicosPage').classList.remove('active');
+            document.getElementById('footer').classList.remove('active');
+            atualizarIndicadores();
+            carregarConteudosHome();
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelector('.tab[onclick*="noticias"]')?.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showSection('inicio');
+            registrarLog('Logout admin', 'Sistema');
+        }
+
+        function aprovarPedidoAdmin(id) { aprovarPedidoAdminFirebase(id); }
+        function rejeitarPedidoAdmin(id) { rejeitarPedidoAdminFirebase(id); }
+
+        // ============================================================
+        // INICIAR
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            auth.onAuthStateChanged(user => {
+                if (user) { console.log('Utilizador logado:', user.email); } else { console.log('Nenhum utilizador logado.'); }
+            });
+            init();
+            document.querySelectorAll('.dropdown-item').forEach(item => {
+                item.addEventListener('mousedown', function(e) {
+                    e.preventDefault();
+                    const tipo = this.dataset.tipo;
+                    const texto = this.textContent.trim();
+                    document.getElementById('guiaInput').value = texto;
+                    fecharDropdownPesquisa();
+                    abrirPaginaPesquisa(tipo);
+                });
+            });
+            document.addEventListener('click', function(e) {
+                const container = document.querySelector('.search-wrapper');
+                if (container && !container.contains(e.target)) { fecharDropdownPesquisa(); }
+            });
+            document.getElementById('modalServico').addEventListener('click', function(e) {
+                if (e.target === this) { fecharModalServico(); }
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") { fecharModalServico(); }
+            });
+        });
+    </script>
+</body>
+</html>
+```
