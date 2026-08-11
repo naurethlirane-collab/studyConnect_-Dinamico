@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -10,6 +11,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
     <style>
+        /* ====== ESTILOS BASE ====== */
         *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
         :root{--cor-principal:#FF6A00;--cor-fundo:#FFFFFF;--cor-superficie:#F8F9FA;--cor-texto:#1A1A1A;--cor-borda:#E0E0E0;--shadow:0 4px 12px rgba(0,0,0,0.06)}
         body{background:var(--cor-fundo);color:var(--cor-texto);overflow-x:hidden;width:100%;max-width:100vw}
@@ -45,13 +47,147 @@
         .tab-servicos:hover{color:var(--cor-principal)}
         .btn-comunidade{background:var(--cor-principal);color:#fff;border:none;border-radius:30px;padding:6px 16px;font-weight:700;font-size:.8rem;transition:.3s;display:inline-flex;align-items:center;gap:6px;margin-left:6px}
         .btn-comunidade:hover{background:#e05f00;transform:scale(1.04)}
+
+        /* ====== HERO SLIDESHOW ====== */
         .hero-wrapper{display:flex;flex-direction:column;min-height:100vh;background:var(--cor-fundo);position:relative;width:100%;max-width:100vw;overflow-x:hidden}
-        .hero{flex:0 0 90%;position:relative;overflow:hidden;min-height:300px;width:100%;background-color:var(--cor-principal);background-image:url('https://i.postimg.cc/63rvMFSD/image-1784493425671.jpg');background-size:cover;background-position:center}
-        .hero .overlay{position:absolute;width:100%;height:100%;background:rgba(0,0,0,0.45);z-index:1}
-        .hero-btn-wrapper{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:20;width:90%;max-width:350px;text-align:center;pointer-events:none}
-        .btn-login-hero{pointer-events:auto;background:var(--cor-principal);color:#fff;padding:10px 24px;font-size:1rem;font-weight:700;border:2px solid var(--cor-principal);border-radius:60px;cursor:pointer;transition:.35s;letter-spacing:1px;display:inline-block;width:100%;box-shadow:none;text-align:center}
+        .hero-slideshow{flex:0 0 90%;position:relative;overflow:hidden;min-height:300px;width:100%;background-color:var(--cor-principal);}
+        .hero-slideshow .slide{
+            position:absolute;
+            inset:0;
+            background-size:cover;
+            background-position:center;
+            opacity:0;
+            transition:opacity 1.5s ease;
+            z-index:1;
+            width:100%;
+            height:100%;
+        }
+        .hero-slideshow .slide.active{opacity:1;z-index:2}
+
+        .slide-nav-btn{
+            position:absolute;
+            top:50%;
+            transform:translateY(-50%);
+            z-index:20;
+            background:rgba(0,0,0,0.4);
+            color:#fff;
+            border:none;
+            border-radius:50%;
+            width:40px;
+            height:40px;
+            font-size:1.2rem;
+            cursor:pointer;
+            transition:background 0.3s;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            backdrop-filter:blur(2px);
+        }
+        .slide-nav-btn:hover{background:rgba(0,0,0,0.7)}
+        .slide-nav-btn.prev{left:10px}
+        .slide-nav-btn.next{right:10px}
+
+        .slide-dots{
+            position:absolute;
+            bottom:80px;
+            left:50%;
+            transform:translateX(-50%);
+            z-index:20;
+            display:flex;
+            gap:8px;
+        }
+        .slide-dot{
+            width:12px;
+            height:12px;
+            border-radius:50%;
+            background:rgba(255,255,255,0.4);
+            border:1px solid rgba(255,255,255,0.6);
+            cursor:pointer;
+            transition:all 0.3s;
+        }
+        .slide-dot.active{
+            background:var(--cor-principal);
+            border-color:var(--cor-principal);
+            transform:scale(1.2);
+        }
+
+        .slide-progress{
+            position:absolute;
+            bottom:0;
+            left:0;
+            height:4px;
+            background:var(--cor-principal);
+            z-index:15;
+            width:0%;
+            transition:width 0.1s linear;
+            background:linear-gradient(90deg, var(--cor-principal), #ffaa33);
+        }
+
+        .hero-btn-wrapper{
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            z-index:10;
+            width:90%;
+            max-width:350px;
+            text-align:center;
+            pointer-events:none;
+        }
+        .btn-login-hero{
+            pointer-events:auto;
+            background:var(--cor-principal);
+            color:#fff;
+            padding:10px 24px;
+            font-size:1rem;
+            font-weight:700;
+            border:2px solid var(--cor-principal);
+            border-radius:60px;
+            cursor:pointer;
+            transition:.35s;
+            letter-spacing:1px;
+            display:inline-block;
+            width:100%;
+            box-shadow:none;
+            text-align:center;
+        }
         .btn-login-hero:hover{background:#e05f00;color:#fff;transform:scale(1.04);box-shadow:0 4px 12px rgba(255,106,0,0.3)}
         .btn-login-hero i{margin-right:8px}
+
+        .slide-card-wrapper{
+            position:absolute;
+            bottom:15%;
+            left:50%;
+            transform:translateX(-50%);
+            z-index:10;
+            pointer-events:none;
+            width:90%;
+            max-width:300px;
+        }
+        .slide-card{
+            pointer-events:auto;
+            display:inline-block;
+            padding:6px 20px;
+            border:none;
+            border-radius:40px;
+            color:#fff;
+            font-weight:700;
+            font-size:.9rem;
+            background:rgba(0,0,0,0.5);
+            backdrop-filter:blur(4px);
+            transition:all .3s ease;
+            cursor:pointer;
+            text-align:center;
+            letter-spacing:.5px;
+            width:100%;
+            box-shadow:0 2px 12px rgba(0,0,0,0.2);
+        }
+        .slide-card:hover{
+            background:var(--cor-principal);
+            transform:scale(1.05);
+        }
+
+        /* ====== FEEDBACK ====== */
         .feedback{flex:0 0 auto;background:var(--cor-fundo);border-top:1px solid var(--cor-borda);display:flex;align-items:center;justify-content:center;padding:6px 10px;min-height:60px;width:100%}
         .feedback-inner{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;width:100%;max-width:900px;gap:6px}
         .feedback-item{flex:0 1 120px;background:var(--cor-superficie);border-radius:8px;padding:6px 10px;text-align:center;cursor:pointer;transition:.25s;border:1px solid transparent;display:flex;align-items:center;gap:8px}
@@ -61,6 +197,8 @@
         .feedback-item .number{font-size:1.1rem;font-weight:900;color:var(--cor-texto);line-height:1.2}
         .feedback-item .label{font-size:.6rem;color:#777;font-weight:600;letter-spacing:.3px}
         .feedback-item .stars{color:#D4AF37;font-size:.8rem}
+
+        /* ====== SERVIÇOS ====== */
         .servicos-page{display:none;padding:60px 16px 40px;background:var(--cor-fundo);min-height:70vh;width:100%;max-width:100vw;animation:fadeIn .4s ease}
         .servicos-page.active{display:block}
         .servicos-page .page-header{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto 20px;padding-bottom:10px;border-bottom:2px solid var(--cor-borda);flex-wrap:wrap}
@@ -88,6 +226,8 @@
         .servicos-page .lista-servicos li:hover{background:#fff3e0;padding-left:24px}
         .servicos-page .btn-solicitar{background:var(--cor-principal);color:#fff;border:none;padding:12px 28px;border-radius:8px;font-weight:700;cursor:pointer;transition:.3s;margin-top:12px;font-size:1rem;display:inline-flex;align-items:center;gap:8px}
         .servicos-page .btn-solicitar:hover{background:#e56d00;transform:translateY(-2px)}
+
+        /* ====== MODAL SERVIÇO ====== */
         .modal-servico{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;z-index:999;backdrop-filter:blur(4px)}
         .modal-servico.ativo{display:flex}
         .modal-servico .modal-box{background:var(--cor-fundo);width:90%;max-width:450px;padding:30px 24px;border-radius:10px;text-align:center;animation:fadeIn .3s;border:1px solid var(--cor-borda);box-shadow:0 20px 60px rgba(0,0,0,0.2)}
@@ -98,33 +238,11 @@
         .modal-servico .modal-box .btn-group .btn-enviar:hover{background:#e56d00}
         .modal-servico .modal-box .btn-group .btn-cancelar{background:#e0e0e0;color:#333;border:none;padding:12px;border-radius:8px;font-weight:600;cursor:pointer;transition:.3s;font-size:.95rem}
         .modal-servico .modal-box .btn-group .btn-cancelar:hover{background:#ccc}
-        .search-page-container{display:none;padding:60px 16px 40px;background:var(--cor-fundo);min-height:70vh;width:100%;max-width:100vw;animation:fadeIn .4s ease}
-        .search-page-container.active{display:block}
-        @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-        .search-page-container .page-header{display:flex;align-items:center;gap:12px;max-width:800px;margin:0 auto 20px;padding-bottom:10px;border-bottom:2px solid var(--cor-borda);flex-wrap:wrap}
-        .search-page-container .page-header h2{font-size:1.3rem;font-weight:800;color:var(--cor-texto)}
-        .search-page-container .page-header h2 span{color:var(--cor-principal)}
-        .search-page-container .page-header .btn-back{padding:6px 16px;background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:30px;font-size:.8rem;font-weight:600;cursor:pointer;transition:.3s;color:var(--cor-texto);display:flex;align-items:center;gap:6px}
-        .search-page-container .page-header .btn-back:hover{background:var(--cor-principal);color:#fff;border-color:var(--cor-principal)}
-        .search-page-container .input-group{display:flex;max-width:800px;margin:0 auto 10px;gap:10px;flex-wrap:wrap;align-items:center}
-        .search-page-container .input-group select,.search-page-container .input-group input{flex:1;min-width:200px;padding:10px;border:1px solid var(--cor-borda);border-radius:5px;font-size:14px;background:#fff;cursor:pointer;transition:border-color .2s}
-        .search-page-container .input-group select:focus,.search-page-container .input-group input:focus{outline:none;border-color:var(--cor-principal);box-shadow:0 0 0 2px rgba(245,124,0,0.15)}
-        .search-page-container .radio-group{display:flex;gap:25px;margin:15px 0;padding:12px 15px;background:#fff8f0;border-radius:8px;border:1px solid #ffe0c0;align-items:center;flex-wrap:wrap;max-width:800px;margin-left:auto;margin-right:auto}
-        .search-page-container .radio-group label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:15px;color:#333;padding:6px 12px;border-radius:20px;transition:background .2s;user-select:none}
-        .search-page-container .radio-group label:hover{background:#ffe8cc}
-        .search-page-container .radio-group input[type="radio"]{accent-color:var(--cor-principal);width:17px;height:17px;cursor:pointer}
-        .search-page-container .municipio-freguesia-group{display:flex;gap:10px;margin:0 auto 15px;flex-wrap:wrap;max-width:800px;animation:fadeIn .3s ease}
-        .search-page-container .municipio-freguesia-group select{flex:1;min-width:180px;padding:10px;border:1px solid var(--cor-borda);border-radius:5px;font-size:14px;background:#fff;cursor:pointer;transition:border-color .2s}
-        .search-page-container .municipio-freguesia-group select:focus{outline:none;border-color:var(--cor-principal);box-shadow:0 0 0 2px rgba(245,124,0,0.15)}
-        .search-page-container .btn-pesquisar{background:var(--cor-principal);color:#fff;border:none;padding:10px 25px;border-radius:5px;cursor:pointer;font-size:16px;font-weight:bold;margin:10px auto 20px;transition:background .2s;display:block;max-width:800px;width:100%}
-        .search-page-container .btn-pesquisar:hover{background:#e56d00}
-        .search-page-container .result{max-width:800px;margin:20px auto 0;border-top:2px solid var(--cor-principal);padding-top:15px;min-height:350px;animation:fadeIn .3s ease}
-        .search-page-container .placeholder{text-align:center;color:#888;margin-top:120px;font-size:17px;font-style:italic}
-        .search-page-container .info-card{background:var(--cor-superficie);border:1px solid var(--cor-borda);border-radius:8px;padding:20px;margin-bottom:15px;line-height:1.6}
-        .search-page-container .info-card h3{color:var(--cor-principal);margin:0 0 10px 0;font-size:18px}
-        .search-page-container .info-card p{margin:6px 0;color:#444}
-        .search-page-container .destaque{background:#fff8f0;padding:10px 15px;border-radius:6px;border-left:3px solid var(--cor-principal);margin-top:10px;font-weight:500;color:#333}
-        @media(max-width:500px){.search-page-container .input-group,.search-page-container .municipio-freguesia-group{flex-direction:column}.search-page-container .radio-group{flex-direction:column;gap:8px;align-items:flex-start}}
+
+        /* ====== PÁGINA DE PESQUISA (CIDADES) - REMOVIDA ====== */
+        /* O conteúdo desta secção foi removido pois agora usamos modal */
+
+        /* ====== PÁGINAS INSTITUCIONAIS ====== */
         .page-section{display:none;padding:60px 12px 40px;background:var(--cor-fundo);min-height:70vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;max-width:100vw}
         .page-section.active{display:flex;animation:fadeIn .4s ease}
         .page-section .section-header{width:100%;max-width:800px;display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--cor-borda);justify-content:flex-start;flex-wrap:wrap}
@@ -136,6 +254,8 @@
         .page-section .content-placeholder i{font-size:3rem;color:var(--cor-principal);opacity:.25;display:block;margin-bottom:12px}
         .page-section .content-placeholder h3{font-size:1.2rem;color:#333;margin-bottom:8px}
         .page-section .content-placeholder p{font-size:.95rem;color:#555;line-height:1.8;text-align:left}
+
+        /* ====== RODAPÉ ====== */
         .footer{display:none;background:var(--cor-superficie);color:#555;padding:24px 12px 12px;border-top:1px solid var(--cor-borda);width:100%}
         .footer.active{display:block}
         .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:20px}
@@ -155,6 +275,8 @@
         .footer form .btn-enviar{padding:10px;background:var(--cor-principal);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;transition:.3s;font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:6px}
         .footer form .btn-enviar:hover{background:#e05f00;transform:translateY(-2px)}
         .footer-bottom{text-align:center;padding-top:12px;margin-top:16px;border-top:1px solid var(--cor-borda);font-size:.75rem;color:#aaa}
+
+        /* ====== MODAIS GERAIS ====== */
         .modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.5);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px}
         .modal-overlay.active{display:flex}
         .modal{background:var(--cor-fundo);border-radius:16px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:20px 16px;animation:modalIn .25s ease;position:relative;border:1px solid var(--cor-borda);box-shadow:0 16px 40px rgba(0,0,0,0.12)}
@@ -183,6 +305,15 @@
         .modal .message-box.show{display:block}
         .modal .message-box.success{background:#e6f5e6;color:#2e7d32;border:1px solid #a5d6a7}
         .modal .message-box.warning{background:#fff3e0;color:#e65100;border:1px solid #ffcc80}
+
+        /* ====== MODAL DISTRITO ====== */
+        #modalDistrito .modal{max-width:550px}
+        #modalDistrito .modal .distrito-nome{font-size:1.8rem;font-weight:800;color:var(--cor-principal);margin:8px 0 4px;text-align:center}
+        #modalDistrito .modal .distrito-info{background:var(--cor-superficie);padding:16px;border-radius:8px;margin:12px 0;line-height:1.8;color:#444;text-align:left;border-left:4px solid var(--cor-principal)}
+        #modalDistrito .modal .distrito-info p{margin:6px 0}
+        #modalDistrito .modal .distrito-icone{font-size:3rem;text-align:center;display:block;margin-bottom:4px}
+
+        /* ====== ADMIN ====== */
         .admin-page{display:none!important;min-height:100vh;background:var(--cor-superficie);width:100%;max-width:100vw;overflow-x:hidden}
         .admin-page.active{display:block!important}
         .admin-header-mobile{display:flex;align-items:center;justify-content:space-between;background:var(--cor-fundo);padding:8px 12px;border-bottom:1px solid var(--cor-borda);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.04);width:100%}
@@ -306,6 +437,8 @@
         .admin-table{font-size:.6rem;min-width:450px}
         .admin-table th,.admin-table td{padding:4px 6px}}
         .hidden{display:none!important}.text-center{text-align:center}
+
+        /* ====== PROGRESSO ====== */
         #progressoModal .modal{max-width:400px}
         #progressoModal .progress-container{background:var(--cor-superficie);border-radius:50px;overflow:hidden;height:8px;margin:16px 0 8px;box-shadow:inset 0 1px 3px rgba(0,0,0,0.1)}
         #progressoModal .progress-bar{height:100%;background:linear-gradient(90deg,var(--cor-principal),#D4AF37);border-radius:50px;transition:width .5s cubic-bezier(.4,0,.2,1);width:0%;position:relative}
@@ -313,23 +446,17 @@
         @keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
         #progressoModal .progress-percent{text-align:center;font-size:.85rem;font-weight:700;color:var(--cor-principal);margin:4px 0 0;font-family:'Courier New',monospace}
         #progressoModal .progress-status{text-align:center;font-size:.8rem;color:#888;margin:4px 0 12px}
-        .preview-container{border:2px solid var(--cor-principal);border-radius:8px;padding:8px;margin:8px 0;background:#f8f9fa}
-        .preview-container img{max-width:100%;max-height:150px;border-radius:4px;display:block;margin:0 auto}
-        .preview-container .preview-info{text-align:center;font-size:.8rem;color:#555;margin-top:4px}
-        .preview-container .btn-remover-preview{display:block;margin:4px auto;padding:2px 12px;background:#dc3545;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:.7rem}
-        .preview-container .btn-remover-preview:hover{background:#c82333}
     </style>
 </head>
 <body>
 
-    <!-- HEADER -->
+    <!-- ====== HEADER ====== -->
     <header id="header">
         <div class="top-guia">
             <div class="search-container">
                 <div class="search-wrapper">
                     <input type="text" id="guiaInput" placeholder="Guia da Vida Local em Portugal" autocomplete="off" onfocus="abrirDropdownPesquisa()" oninput="filtrarDropdownPesquisa(this.value)" onblur="fecharDropdownPesquisaDelay()">
                     <div class="search-dropdown" id="searchDropdown">
-                        <!-- Apenas Cidades e Localidades -->
                         <div class="dropdown-item" data-tipo="cidades">🏙️ Cidades e Localidades - Portugal</div>
                     </div>
                     <button onclick="executarGuiaInput()"><i class="fas fa-search"></i> Ir</button>
@@ -353,14 +480,21 @@
         </div>
     </header>
 
-    <!-- HOME PAGE - IMAGEM CORRIGIDA -->
+    <!-- ====== HOME / HERO SLIDESHOW ====== -->
     <div id="paginaInicial" class="hero-wrapper">
-        <div class="hero" id="hero">
-            <div class="overlay"></div>
+        <div class="hero-slideshow" id="heroSlideshow">
+            <button class="slide-nav-btn prev" id="slidePrev" aria-label="Slide anterior">◀</button>
+            <button class="slide-nav-btn next" id="slideNext" aria-label="Próximo slide">▶</button>
+            <div class="slide-dots" id="slideDots"></div>
+            <div class="slide-progress" id="slideProgress"></div>
             <div class="hero-btn-wrapper">
                 <button class="btn-login-hero" onclick="openModal('loginModal')"><i class="fas fa-sign-in-alt"></i> Registar / Entrar</button>
             </div>
+            <div class="slide-card-wrapper" id="slideCardWrapper">
+                <div class="slide-card" id="slideCard">Saber +</div>
+            </div>
         </div>
+
         <div class="feedback" id="feedback">
             <div class="feedback-inner">
                 <div class="feedback-item" onclick="abrirModalFeedback('visitantes')">
@@ -383,21 +517,19 @@
         </div>
     </div>
 
-    <!-- SERVIÇOS PAGE -->
+    <!-- ====== SERVIÇOS PAGE ====== -->
     <div class="servicos-page" id="servicosPage">
         <div class="page-header">
             <button class="btn-back" onclick="fecharPaginaServicos()"><i class="fas fa-arrow-left"></i> Voltar</button>
             <h2><span>Nossos</span> Serviços</h2>
         </div>
-
         <div class="cards-grid" id="servicosCards"></div>
-
         <div class="resultado" id="resultadoServicos">
             <div class="placeholder">Selecione um serviço para visualizar os detalhes.</div>
         </div>
     </div>
 
-    <!-- MODAL SERVIÇO -->
+    <!-- ====== MODAL SERVIÇO ====== -->
     <div class="modal-servico" id="modalServico">
         <div class="modal-box">
             <h3><i class="fas fa-paper-plane" style="color:var(--cor-principal);"></i> Solicitação de Serviço</h3>
@@ -409,30 +541,23 @@
         </div>
     </div>
 
-    <!-- PÁGINAS DE PESQUISA - APENAS CIDADES -->
-    <div class="search-page-container" id="page-cidades">
-        <div class="page-header">
-            <button class="btn-back" onclick="fecharPaginaPesquisa()"><i class="fas fa-arrow-left"></i> Voltar</button>
-            <h2><span>Cidades</span> e Localidades</h2>
+    <!-- ====== MODAL DISTRITO (NOVO) ====== -->
+    <div class="modal-overlay" id="modalDistrito">
+        <div class="modal">
+            <button class="close-modal" onclick="fecharModalDistrito()">✕</button>
+            <span class="distrito-icone" id="distritoIcone">📍</span>
+            <h2 class="distrito-nome" id="distritoTitulo">Distrito</h2>
+            <p class="sub" id="distritoSubtitulo">Informações gerais</p>
+            <div class="distrito-info" id="distritoInfo">
+                <p>Carregando...</p>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:12px;">
+                <button class="btn-secondary" onclick="fecharModalDistrito()" style="flex:1;padding:8px;font-size:.85rem;"><i class="fas fa-arrow-left"></i> Voltar</button>
+            </div>
         </div>
-        <div class="input-group">
-            <select id="distritoSelect" aria-label="Selecione o distrito ou região autónoma">
-                <option value="">-- Selecione o distrito / região autónoma --</option>
-            </select>
-        </div>
-        <div class="radio-group" id="radioGroup" style="display:none;">
-            <label><input type="radio" name="opcao" value="gerais" checked> Informações gerais</label>
-            <label><input type="radio" name="opcao" value="municipios"> Municípios</label>
-        </div>
-        <div class="municipio-freguesia-group" id="municipioFreguesiaGroup" style="display:none;">
-            <select id="municipioSelect" aria-label="Selecionar município"><option value="">-- Selecionar município --</option></select>
-            <select id="freguesiaSelect" aria-label="Selecionar freguesia"><option value="">-- Selecionar freguesia --</option></select>
-        </div>
-        <button class="btn-pesquisar" id="btnPesquisarCidades">Pesquisar</button>
-        <div class="result" id="resultadoCidades"><div id="conteudoResultadoCidades"></div></div>
     </div>
 
-    <!-- PÁGINAS INSTITUCIONAIS (mantidas) -->
+    <!-- ====== PÁGINAS INSTITUCIONAIS ====== -->
     <div class="page-section" id="section-acerca">
         <div class="section-header"><button class="btn-back" onclick="showSection('inicio')"><i class="fas fa-arrow-left"></i> Voltar</button><h2><span>Acerca</span> da Study Connection</h2></div>
         <div class="content-placeholder" id="conteudoAcerca"></div>
@@ -450,7 +575,7 @@
         <div class="content-placeholder" id="conteudoNoticias"></div>
     </div>
 
-    <!-- RODAPÉ (mantido) -->
+    <!-- ====== RODAPÉ ====== -->
     <div class="footer" id="footer">
         <div class="footer-inner">
             <div><h4><i class="fas fa-file-contract"></i> Termos e Condições</h4><p id="footerTermos">Carregando...</p></div>
@@ -488,7 +613,7 @@
         <div class="footer-bottom"><p>&copy; 2026 Study Connection. Todos os direitos reservados.</p></div>
     </div>
 
-    <!-- MODAIS (mantidos) -->
+    <!-- ====== MODAIS GERAIS ====== -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal">
             <button class="close-modal" onclick="closeModal('loginModal')">✕</button>
@@ -613,7 +738,7 @@
         </div>
     </div>
 
-    <!-- ADMIN PANEL -->
+    <!-- ====== ADMIN PANEL ====== -->
     <div class="admin-page" id="adminPage">
         <div class="admin-header-mobile" id="adminHeaderMobile">
             <div class="left-group">
@@ -687,6 +812,7 @@
         </div>
     </div>
 
+    <!-- ========================== JAVASCRIPT ========================== -->
     <script>
         // ============================================================
         // 🔥 FIREBASE
@@ -706,33 +832,33 @@
         console.log('🔥 Firebase inicializado!');
 
         // ============================================================
-        // DADOS ADMINISTRATIVOS (mantidos)
+        // DADOS ADMINISTRATIVOS (FALLBACK)
         // ============================================================
         const dadosAdministrativos = {
-            "Aveiro": { info: "Distrito de Aveiro, na região Centro. Conhecido pela Ria de Aveiro e pelas praias da Costa Nova.", municipios: { "Águeda": ["Aguada de Cima", "Fermentelos", "Macinhata do Vouga", "Valongo do Vouga"], "Albergaria-a-Velha": ["Albergaria-a-Velha e Valmaior", "Alquerubim", "Angeja", "Branca"], "Aveiro": ["Glória e Vera Cruz", "Santa Joana", "São Bernardo", "Esgueira", "Cacia"], "Ílhavo": ["Gafanha da Nazaré", "Gafanha da Encarnação", "Gafanha do Carmo", "Ílhavo (São Salvador)"] } },
-            "Beja": { info: "Distrito de Beja, no Baixo Alentejo. Terra de planícies, montado e forte herança romana.", municipios: { "Beja": ["União das Freguesias de Beja", "Albernoa", "Baleizão", "Beringel", "Cabeça Gorda"], "Mértola": ["Mértola", "Alcaria Ruiva", "Corte do Pinto", "Santana de Cambas"], "Serpa": ["Serpa (Salvador e Santa Maria)", "Brinches", "Pias", "Vila Verde de Ficalho"] } },
-            "Braga": { info: "Distrito de Braga, no Minho. Cidade dos arcebispos, com riquíssimo património religioso.", municipios: { "Braga": ["Maximinos, Sé e Cividade", "São Victor", "São Vicente", "Real, Dume e Semelhe"], "Guimarães": ["Oliveira, São Paio e São Sebastião", "Azurém", "Urgezes", "Creixomil"], "Vila Nova de Famalicão": ["Vila Nova de Famalicão e Calendário", "Ribeirão", "Joane"] } },
-            "Bragança": { info: "Distrito de Bragança, em Trás-os-Montes. Forte tradição rural e castelo medieval.", municipios: { "Bragança": ["Sé, Santa Maria e Meixedo", "Santa Comba de Rossas", "São Pedro de Sarracenos"], "Mirandela": ["Mirandela", "Alvites", "Carvalhais", "Frechas"] } },
-            "Castelo Branco": { info: "Distrito de Castelo Branco, na Beira Baixa. Jardins do Paço e bordados típicos.", municipios: { "Castelo Branco": ["Castelo Branco", "Alcains", "Benquerenças", "Santo André das Tojeiras"], "Covilhã": ["Covilhã e Canhoso", "Teixoso e Sarzedo", "Paul", "Tortosendo"] } },
-            "Coimbra": { info: "Distrito de Coimbra, berço da mais antiga universidade portuguesa.", municipios: { "Coimbra": ["União das Freguesias de Coimbra", "Santo António dos Olivais", "Santa Clara e Castelo Viegas"], "Figueira da Foz": ["Buarcos e São Julião", "Tavarede", "Alhadas", "Marinha das Ondas"] } },
-            "Évora": { info: "Distrito de Évora, no Alentejo Central. Património Mundial da UNESCO.", municipios: { "Évora": ["União das Freguesias de Évora", "Bacelo e Senhora da Saúde", "Malagueira e Horta das Figueiras"], "Montemor-o-Novo": ["Nossa Senhora da Vila, Nossa Senhora do Bispo e Silveiras", "Foros de Vale de Figueira"] } },
-            "Faro": { info: "Distrito de Faro, capital do Algarve. Porta de entrada para as praias do sul.", municipios: { "Faro": ["União das Freguesias de Faro", "Conceição e Estoi", "Montenegro", "Santa Bárbara de Nexe"], "Albufeira": ["Albufeira e Olhos de Água", "Ferreiras", "Guia", "Paderne"], "Loulé": ["Loulé (São Clemente)", "Quarteira", "Almancil", "Boliqueime"] } },
-            "Guarda": { info: "Distrito da Guarda, o mais alto de Portugal. Porta para a Serra da Estrela.", municipios: { "Guarda": ["União das Freguesias da Guarda", "Alvendre", "Cavadoude", "Faia"], "Seia": ["Seia, São Romão e Lapa dos Dinheiros", "São Martinho", "Valezim"] } },
-            "Leiria": { info: "Distrito de Leiria, entre o mar e a serra. Castelo medieval e praias.", municipios: { "Leiria": ["União das Freguesias de Leiria", "Marrazes e Barosa", "Parceiros e Azoia"], "Pombal": ["Pombal", "Carriço", "Guia", "Louriçal"] } },
-            "Lisboa": { info: "Distrito de Lisboa, o mais populoso. Capital do país, rica em história e diversidade.", municipios: { "Lisboa": ["Santa Maria Maior", "Misericórdia", "São Vicente", "Alvalade", "Belém", "Parque das Nações"], "Sintra": ["Sintra (Santa Maria e São Miguel, São Martinho e São Pedro de Penaferrim)", "Agualva e Mira-Sintra", "Algueirão-Mem Martins"], "Cascais": ["Cascais e Estoril", "Alcabideche", "São Domingos de Rana"], "Loures": ["Loures", "Sacavém e Prior Velho", "Camarate, Unhos e Apelação"], "Odivelas": ["Odivelas", "Pontinha", "Ramada", "Póvoa de Santo Adrião", "Olival Basto"] } },
-            "Portalegre": { info: "Distrito de Portalegre, no Alto Alentejo. Tapeçaria e Serra de São Mamede.", municipios: { "Portalegre": ["União das Freguesias de Portalegre", "Urra", "Fortios"], "Elvas": ["Caia, São Pedro e Alcáçova", "Assunção, Ajuda, Salvador e Santo Ildefonso"] } },
-            "Porto": { info: "Distrito do Porto, segunda maior cidade. Vinho do Porto e arquitetura notável.", municipios: { "Porto": ["Centro Histórico (Sé, São Nicolau, Vitória, Miragaia)", "Boavista (Cedofeita, Santo Ildefonso, Massarelos)", "Foz do Douro"], "Matosinhos": ["Matosinhos e Leça da Palmeira", "São Mamede de Infesta e Senhora da Hora"], "Vila Nova de Gaia": ["Santa Marinha e São Pedro da Afurada", "Mafamude e Vilar do Paraíso", "Canidelo"] } },
-            "Santarém": { info: "Distrito de Santarém, no Ribatejo. Planalto com vista para o Tejo e tradição tauromáquica.", municipios: { "Santarém": ["União das Freguesias de Santarém", "Alcanhões", "Almoster", "Moçarria"], "Tomar": ["Tomar (São João Baptista e Santa Maria dos Olivais)", "Além da Ribeira e Pedreira"], "Torres Novas": ["União das Freguesias de Torres Novas", "Brogueira", "Riachos", "Pedrógão", "Zibreira"], "Entroncamento": ["Nossa Senhora de Fátima", "São João Baptista"] } },
-            "Setúbal": { info: "Distrito de Setúbal, na margem sul do Sado. Arrábida e gastronomia marítima.", municipios: { "Setúbal": ["União das Freguesias de Setúbal", "São Sebastião", "Gâmbia-Pontes-Alto da Guerra"], "Palmela": ["Palmela", "Pinhal Novo", "Quinta do Anjo"], "Almada": ["Almada, Cova da Piedade, Pragal e Cacilhas", "Laranjeiro e Feijó", "Charneca de Caparica e Sobreda"], "Seixal": ["Seixal, Arrentela e Aldeia de Paio Pires", "Corroios", "Amora"], "Barreiro": ["Barreiro e Lavradio", "Santo António da Charneca", "Alto do Seixalinho, Santo André e Verderena"], "Moita": ["Moita", "Alhos Vedros", "Baixa da Banheira e Vale da Amoreira"], "Montijo": ["Montijo e Afonsoeiro", "Sarilhos Grandes", "Canha"], "Alcochete": ["Alcochete", "Samouco", "São Francisco"] } },
-            "Viana do Castelo": { info: "Distrito de Viana do Castelo, no Minho. Romarias e filigrana.", municipios: { "Viana do Castelo": ["União das Freguesias de Viana do Castelo", "Areosa", "Darque", "Cardielos e Serreleis"], "Ponte de Lima": ["Ponte de Lima", "Arca e Ponte de Lima", "Anais"] } },
-            "Vila Real": { info: "Distrito de Vila Real, em Trás-os-Montes. Próximo do Parque Natural do Alvão.", municipios: { "Vila Real": ["União das Freguesias de Vila Real", "Folhadela", "Lordelo", "Mouçós e Lamares"], "Chaves": ["Chaves", "Ervededo", "Mairos"] } },
-            "Viseu": { info: "Distrito de Viseu, na região do Dão. Centro histórico bem preservado e vinhos.", municipios: { "Viseu": ["União das Freguesias de Viseu", "Abraveses", "Bodiosa", "Campo", "Orgens"], "Lamego": ["Lamego (Almacave e Sé)", "Cambres", "Lalim"] } },
-            "Açores": { info: "Região Autónoma dos Açores. Arquipélago de nove ilhas de beleza vulcânica.", municipios: { "Ponta Delgada (São Miguel)": ["São Sebastião", "São José", "São Pedro", "Fajã de Baixo"], "Angra do Heroísmo (Terceira)": ["Sé", "Nossa Senhora da Conceição", "Santa Luzia", "São Pedro"], "Horta (Faial)": ["Matriz", "Conceição", "Praia do Almoxarife", "Flamengos"] } },
-            "Madeira": { info: "Região Autónoma da Madeira. Ilha florida, famosa pelo vinho, bordados e paisagens.", municipios: { "Funchal": ["Sé", "São Pedro", "Santa Maria Maior", "Imaculado Coração de Maria", "Monte"], "Santa Cruz": ["Santa Cruz", "Camacha", "Gaula"], "Câmara de Lobos": ["Câmara de Lobos", "Estreito de Câmara de Lobos"] } }
+            "Aveiro": { info: "Distrito de Aveiro, na região Centro. Conhecido pela Ria de Aveiro e pelas praias da Costa Nova." },
+            "Beja": { info: "Distrito de Beja, no Baixo Alentejo. Terra de planícies, montado e forte herança romana." },
+            "Braga": { info: "Distrito de Braga, no Minho. Cidade dos arcebispos, com riquíssimo património religioso." },
+            "Bragança": { info: "Distrito de Bragança, em Trás-os-Montes. Forte tradição rural e castelo medieval." },
+            "Castelo Branco": { info: "Distrito de Castelo Branco, na Beira Baixa. Jardins do Paço e bordados típicos." },
+            "Coimbra": { info: "Distrito de Coimbra, berço da mais antiga universidade portuguesa." },
+            "Évora": { info: "Distrito de Évora, no Alentejo Central. Património Mundial da UNESCO." },
+            "Faro": { info: "Distrito de Faro, capital do Algarve. Porta de entrada para as praias do sul." },
+            "Guarda": { info: "Distrito da Guarda, o mais alto de Portugal. Porta para a Serra da Estrela." },
+            "Leiria": { info: "Distrito de Leiria, entre o mar e a serra. Castelo medieval e praias." },
+            "Lisboa": { info: "Distrito de Lisboa, o mais populoso. Capital do país, rica em história e diversidade." },
+            "Portalegre": { info: "Distrito de Portalegre, no Alto Alentejo. Tapeçaria e Serra de São Mamede." },
+            "Porto": { info: "Distrito do Porto, segunda maior cidade. Vinho do Porto e arquitetura notável." },
+            "Santarém": { info: "Distrito de Santarém, no Ribatejo. Planalto com vista para o Tejo e tradição tauromáquica." },
+            "Setúbal": { info: "Distrito de Setúbal, na margem sul do Sado. Arrábida e gastronomia marítima." },
+            "Viana do Castelo": { info: "Distrito de Viana do Castelo, no Minho. Romarias e filigrana." },
+            "Vila Real": { info: "Distrito de Vila Real, em Trás-os-Montes. Próximo do Parque Natural do Alvão." },
+            "Viseu": { info: "Distrito de Viseu, na região do Dão. Centro histórico bem preservado e vinhos." },
+            "Açores": { info: "Região Autónoma dos Açores. Arquipélago de nove ilhas de beleza vulcânica." },
+            "Madeira": { info: "Região Autónoma da Madeira. Ilha florida, famosa pelo vinho, bordados e paisagens." }
         };
 
         // ============================================================
-        // BASE DE SERVIÇOS
+        // SERVIÇOS (fixos)
         // ============================================================
         const servicosData = {
             consultoria: { titulo: "Consultoria Personalizada", icone: "💼", descricao: "Consultoria personalizada para estudantes e profissionais em diferentes áreas.", itens: ["Consultoria Académica", "Consultoria Profissional", "Consultoria Jurídica", "Consultoria Migratória", "Acesso personalizado 24h"] },
@@ -750,6 +876,10 @@
             slides: [],
             currentSlide: 0,
             slideInterval: null,
+            isPaused: false,
+            progressInterval: null,
+            progressWidth: 0,
+            slideDuration: 15000,
             paginas: {
                 acerca: { titulo: 'Acerca da Study Connection', conteudo: '<p>A Study Connection é uma plataforma inovadora que visa conectar estudantes, profissionais e instituições dos países da CPLP.</p><p>A nossa missão é facilitar o acesso à educação, à informação e às oportunidades profissionais.</p>' },
                 termos: { titulo: 'Termos e Condições', conteudo: '<p>Os presentes Termos e Condições regem a utilização da plataforma Study Connection.</p><p>Ao utilizar a plataforma, o utilizador declara ter lido e aceite os presentes termos.</p>' },
@@ -778,7 +908,7 @@
             estatisticas: { visitantes: 0, membros: 0, parceirosIndividuais: 0, parceirosInstitucionais: 0, avaliacao: 0, totalAvaliacoes: 0 },
             configuracoes: { modulosAtivos: { slideshow: false, noticias: true, guiaLocal: true, servicos: true, comunidades: true, chat: true } },
             servicosSolicitados: [],
-            freguesiasInfo: {}
+            distritosInfo: {}
         };
         const ADMIN_CREDS = { email: 'admin@sc.com', senha: '123456' };
 
@@ -788,13 +918,13 @@
         async function init() {
             try { await carregarDadosIniciais(); } catch (error) { console.warn('⚠️ Firebase não disponível, a usar dados locais.', error);
                 carregarDadosLocaisFallback(); }
-            inicializarCidades();
             carregarServicosCards();
             toggleTipoRegisto();
             atualizarBadges();
             atualizarIndicadores();
             carregarConteudosHome();
-            console.log('🚀 Study Connection pronto! (sem slideshow, sem outras pesquisas)');
+            iniciarSlideshow();
+            console.log('🚀 Study Connection pronto!');
         }
 
         async function carregarDadosIniciais() {
@@ -806,9 +936,17 @@
                 STATE.utilizadores = usersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch (e) { console.warn('Erro utilizadores:', e); }
             try { const codigosSnap = await db.collection('codigos').get();
                 STATE.codigos = codigosSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch (e) { console.warn('Erro códigos:', e); }
-            try { const fregSnap = await db.collection('freguesias').get();
-                STATE.freguesiasInfo = {};
-                fregSnap.forEach(doc => { STATE.freguesiasInfo[doc.id] = doc.data(); }); } catch (e) { console.warn('Erro freguesias:', e); }
+            try {
+                const distSnap = await db.collection('distritos').get();
+                STATE.distritosInfo = {};
+                distSnap.forEach(doc => { STATE.distritosInfo[doc.id] = doc.data(); });
+                for (let nome in dadosAdministrativos) {
+                    if (!STATE.distritosInfo[nome]) {
+                        STATE.distritosInfo[nome] = { info: dadosAdministrativos[nome].info };
+                    }
+                }
+            } catch (e) { console.warn('Erro distritos:', e);
+                STATE.distritosInfo = {}; }
             try { const servSnap = await db.collection('servicosSolicitados').get();
                 STATE.servicosSolicitados = servSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch (e) { console.warn('Erro serviços:', e); }
             try { const pagesDoc = await db.collection('configuracoes').doc('paginas').get();
@@ -845,7 +983,10 @@
                 { id: 2, tipoServico: 'Mentoria', modo: 'presencial', dataMarcacao: '2026-08-12', dataPrevista: '2026-08-20', status: 'pendente', parceiro: null }
             ];
             STATE.codigos = [];
-            STATE.freguesiasInfo = {};
+            STATE.distritosInfo = {};
+            for (let nome in dadosAdministrativos) {
+                STATE.distritosInfo[nome] = { info: dadosAdministrativos[nome].info };
+            }
             STATE.logs = [];
             carregarNoticias();
             atualizarIndicadores();
@@ -855,8 +996,366 @@
         }
 
         // ============================================================
-        // AUTENTICAÇÃO, CRUD, UI (mantidos, simplificados)
+        // SLIDESHOW
         // ============================================================
+        function iniciarSlideshow() {
+            const slides = [
+                { imagem: "https://i.postimg.cc/yD9sttLv/imagem.jpg", titulo: "Saber + sobre Lisboa", distrito: "Lisboa" },
+                { imagem: "https://i.postimg.cc/McCRxCSC/imagem.jpg", titulo: "Saber + sobre Cidade do Porto", distrito: "Porto" },
+                { imagem: "https://i.postimg.cc/XGgw82Mn/imagem.jpg", titulo: "Saber + sobre Coimbra", distrito: "Coimbra" },
+                { imagem: "https://i.postimg.cc/S2VM8J8Y/imagem.jpg", titulo: "Saber + sobre Açores", distrito: "Açores" }
+            ];
+            STATE.slides = slides;
+            STATE.currentSlide = 0;
+
+            const container = document.getElementById('heroSlideshow');
+            container.querySelectorAll('.slide').forEach(el => el.remove());
+            slides.forEach((slide, index) => {
+                const div = document.createElement('div');
+                div.className = 'slide' + (index === 0 ? ' active' : '');
+                div.style.backgroundImage = `url(${slide.imagem})`;
+                div.dataset.distrito = slide.distrito;
+                div.dataset.index = index;
+                container.appendChild(div);
+            });
+
+            atualizarCard(0);
+            construirDots();
+
+            document.getElementById('slidePrev').addEventListener('click', function(e) {
+                e.stopPropagation();
+                navegarSlide(-1);
+            });
+            document.getElementById('slideNext').addEventListener('click', function(e) {
+                e.stopPropagation();
+                navegarSlide(1);
+            });
+
+            container.addEventListener('mouseenter', function() {
+                STATE.isPaused = true;
+                pausarProgresso();
+                if (STATE.slideInterval) {
+                    clearInterval(STATE.slideInterval);
+                    STATE.slideInterval = null;
+                }
+            });
+            container.addEventListener('mouseleave', function() {
+                STATE.isPaused = false;
+                retomarProgresso();
+                if (!STATE.slideInterval) {
+                    iniciarCicloAutomatico();
+                }
+            });
+
+            const card = document.getElementById('slideCard');
+            if (card) {
+                card.addEventListener('click', function() {
+                    const distrito = this.dataset.distrito;
+                    if (distrito) {
+                        abrirModalDistrito(distrito);
+                    }
+                });
+            }
+
+            iniciarCicloAutomatico();
+        }
+
+        function navegarSlide(direcao) {
+            if (STATE.slides.length === 0) return;
+            let novoIndex = (STATE.currentSlide + direcao + STATE.slides.length) % STATE.slides.length;
+            STATE.currentSlide = novoIndex;
+            atualizarSlideAtivo();
+            construirDots();
+            const slideData = STATE.slides[STATE.currentSlide];
+            if (slideData) atualizarCard(STATE.currentSlide);
+            reiniciarProgresso();
+            if (!STATE.isPaused) {
+                if (STATE.slideInterval) {
+                    clearInterval(STATE.slideInterval);
+                    STATE.slideInterval = null;
+                }
+                iniciarCicloAutomatico();
+            }
+        }
+
+        function irParaSlide(index) {
+            if (index < 0 || index >= STATE.slides.length) return;
+            STATE.currentSlide = index;
+            atualizarSlideAtivo();
+            construirDots();
+            const slideData = STATE.slides[STATE.currentSlide];
+            if (slideData) atualizarCard(STATE.currentSlide);
+            reiniciarProgresso();
+            if (!STATE.isPaused) {
+                if (STATE.slideInterval) {
+                    clearInterval(STATE.slideInterval);
+                    STATE.slideInterval = null;
+                }
+                iniciarCicloAutomatico();
+            }
+        }
+
+        function atualizarSlideAtivo() {
+            const slidesElements = document.querySelectorAll('.hero-slideshow .slide');
+            slidesElements.forEach((el, idx) => {
+                el.classList.toggle('active', idx === STATE.currentSlide);
+            });
+        }
+
+        function atualizarCard(index) {
+            const slide = STATE.slides[index];
+            if (!slide) return;
+            const card = document.getElementById('slideCard');
+            if (card) {
+                card.textContent = `Saber + Sobre ${slide.distrito}`;
+                card.dataset.distrito = slide.distrito;
+            }
+        }
+
+        function construirDots() {
+            const dotsContainer = document.getElementById('slideDots');
+            dotsContainer.innerHTML = '';
+            STATE.slides.forEach((slide, idx) => {
+                const dot = document.createElement('span');
+                dot.className = 'slide-dot' + (idx === STATE.currentSlide ? ' active' : '');
+                dot.dataset.index = idx;
+                dot.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const index = parseInt(this.dataset.index);
+                    irParaSlide(index);
+                });
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function iniciarCicloAutomatico() {
+            if (STATE.slideInterval) clearInterval(STATE.slideInterval);
+            STATE.slideInterval = setInterval(() => {
+                if (STATE.isPaused) return;
+                if (STATE.slides.length === 0) return;
+                let nextIndex = (STATE.currentSlide + 1) % STATE.slides.length;
+                STATE.currentSlide = nextIndex;
+                atualizarSlideAtivo();
+                construirDots();
+                const slideData = STATE.slides[STATE.currentSlide];
+                if (slideData) atualizarCard(STATE.currentSlide);
+                reiniciarProgresso();
+            }, STATE.slideDuration);
+            iniciarProgresso();
+        }
+
+        function iniciarProgresso() {
+            if (STATE.progressInterval) clearInterval(STATE.progressInterval);
+            STATE.progressWidth = 0;
+            const barra = document.getElementById('slideProgress');
+            const incremento = 100 / (STATE.slideDuration / 100);
+            STATE.progressInterval = setInterval(() => {
+                if (STATE.isPaused) return;
+                STATE.progressWidth += incremento;
+                if (STATE.progressWidth >= 100) {
+                    STATE.progressWidth = 100;
+                    clearInterval(STATE.progressInterval);
+                    STATE.progressInterval = null;
+                }
+                barra.style.width = STATE.progressWidth + '%';
+            }, 100);
+        }
+
+        function pausarProgresso() {
+            if (STATE.progressInterval) {
+                clearInterval(STATE.progressInterval);
+                STATE.progressInterval = null;
+            }
+        }
+
+        function retomarProgresso() {
+            if (!STATE.progressInterval && !STATE.isPaused) {
+                const barra = document.getElementById('slideProgress');
+                const incremento = 100 / (STATE.slideDuration / 100);
+                STATE.progressInterval = setInterval(() => {
+                    if (STATE.isPaused) return;
+                    STATE.progressWidth += incremento;
+                    if (STATE.progressWidth >= 100) {
+                        STATE.progressWidth = 100;
+                        clearInterval(STATE.progressInterval);
+                        STATE.progressInterval = null;
+                    }
+                    barra.style.width = STATE.progressWidth + '%';
+                }, 100);
+            }
+        }
+
+        function reiniciarProgresso() {
+            STATE.progressWidth = 0;
+            document.getElementById('slideProgress').style.width = '0%';
+            if (STATE.progressInterval) {
+                clearInterval(STATE.progressInterval);
+                STATE.progressInterval = null;
+            }
+            if (!STATE.isPaused) {
+                iniciarProgresso();
+            }
+        }
+
+        // ============================================================
+        // PESQUISA (AGORA ABRE MODAL)
+        // ============================================================
+        function abrirDropdownPesquisa() {
+            clearTimeout(dropdownTimeout);
+            document.getElementById('searchDropdown').classList.add('open');
+        }
+
+        function fecharDropdownPesquisa() {
+            document.getElementById('searchDropdown').classList.remove('open');
+        }
+
+        let dropdownTimeout = null;
+
+        function fecharDropdownPesquisaDelay() {
+            dropdownTimeout = setTimeout(() => { fecharDropdownPesquisa(); }, 200);
+        }
+
+        function filtrarDropdownPesquisa(valor) {
+            const items = document.querySelectorAll('.dropdown-item');
+            const termo = valor.toLowerCase().trim();
+            items.forEach(item => {
+                const texto = item.textContent.toLowerCase();
+                if (termo === '' || texto.includes(termo)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function executarGuiaInput() {
+            const input = document.getElementById('guiaInput');
+            const valor = input.value.trim().toLowerCase();
+            if (!valor) {
+                alert('Por favor, selecione uma opção da lista ou digite o termo desejado.');
+                return;
+            }
+            // Se for "cidades", "localidades" ou "portugal", abre um seletor de distritos num modal
+            if (valor.includes('cidades') || valor.includes('localidades') || valor.includes('portugal')) {
+                abrirModalSelecionarDistrito();
+                return;
+            }
+            const distritoEncontrado = Object.keys(dadosAdministrativos).find(d =>
+                d.toLowerCase().includes(valor) || valor.includes(d.toLowerCase())
+            );
+            if (distritoEncontrado) {
+                abrirModalDistrito(distritoEncontrado);
+                return;
+            }
+            alert('🔍 Pesquisando: "' + input.value + '"\n\nNenhum resultado encontrado.');
+        }
+
+        // ============================================================
+        // MODAL DISTRITO
+        // ============================================================
+        function abrirModalDistrito(distrito) {
+            if (!distrito) return;
+            const infoObj = STATE.distritosInfo[distrito] || dadosAdministrativos[distrito] || { info: 'Informações não disponíveis.' };
+            const descricao = infoObj.info || 'Informações não disponíveis.';
+            const iconMap = {
+                'Aveiro': '🏖️',
+                'Beja': '🌾',
+                'Braga': '⛪',
+                'Bragança': '🏰',
+                'Castelo Branco': '🌸',
+                'Coimbra': '📚',
+                'Évora': '🏛️',
+                'Faro': '🌊',
+                'Guarda': '⛰️',
+                'Leiria': '🏖️',
+                'Lisboa': '🌆',
+                'Portalegre': '🧵',
+                'Porto': '🍷',
+                'Santarém': '🐂',
+                'Setúbal': '⛰️',
+                'Viana do Castelo': '⛵',
+                'Vila Real': '🏞️',
+                'Viseu': '🍇',
+                'Açores': '🌋',
+                'Madeira': '🌺'
+            };
+            document.getElementById('distritoIcone').textContent = iconMap[distrito] || '📍';
+            document.getElementById('distritoTitulo').textContent = distrito;
+            document.getElementById('distritoSubtitulo').textContent = 'Informações gerais';
+            document.getElementById('distritoInfo').innerHTML = `<p>${descricao}</p>`;
+            openModal('modalDistrito');
+        }
+
+        function fecharModalDistrito() {
+            closeModal('modalDistrito');
+        }
+
+        // ============================================================
+        // MODAL SELECIONAR DISTRITO (para pesquisa)
+        // ============================================================
+        function abrirModalSelecionarDistrito() {
+            const distritos = Object.keys(dadosAdministrativos).sort((a, b) => {
+                if (a === 'Açores' || a === 'Madeira') return 1;
+                if (b === 'Açores' || b === 'Madeira') return -1;
+                return a.localeCompare(b);
+            });
+            let optionsHtml = '';
+            distritos.forEach(d => {
+                optionsHtml += `<option value="${d}">${d}</option>`;
+            });
+            // Criar modal temporário com a lista de distritos
+            const modalHTML = `
+                <div class="modal-overlay active" id="modalSelecionarDistrito" style="z-index:2100;">
+                    <div class="modal" style="max-width:500px;">
+                        <button class="close-modal" onclick="document.getElementById('modalSelecionarDistrito').remove()">✕</button>
+                        <h2><i class="fas fa-search" style="color:var(--cor-principal);"></i> <span class="highlight">Selecione</span> um Distrito</h2>
+                        <p class="sub">Escolha um distrito ou região autónoma para ver as informações.</p>
+                        <div class="form-group">
+                            <label>Distrito / Região Autónoma</label>
+                            <select id="selectDistritoModal" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--cor-borda);font-size:.95rem;">
+                                <option value="">-- Selecione --</option>
+                                ${optionsHtml}
+                            </select>
+                        </div>
+                        <div style="display:flex;gap:10px;margin-top:16px;">
+                            <button class="btn-primary" style="flex:1;" onclick="selecionarDistritoModal()"><i class="fas fa-arrow-right"></i> Ver informações</button>
+                            <button class="btn-secondary" style="flex:1;" onclick="document.getElementById('modalSelecionarDistrito').remove()">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            // Focar no select
+            setTimeout(() => {
+                const select = document.getElementById('selectDistritoModal');
+                if (select) select.focus();
+            }, 300);
+        }
+
+        function selecionarDistritoModal() {
+            const select = document.getElementById('selectDistritoModal');
+            const distrito = select.value;
+            if (!distrito) {
+                alert('Por favor, selecione um distrito.');
+                return;
+            }
+            document.getElementById('modalSelecionarDistrito').remove();
+            abrirModalDistrito(distrito);
+        }
+
+        // ============================================================
+        // FUNÇÕES ORIGINAIS MANTIDAS (inicializarCidades, etc)
+        // ============================================================
+        // A função inicializarCidades já não é usada, mas mantida para compatibilidade
+        function inicializarCidades() {
+            // Função vazia para compatibilidade com chamadas antigas
+            console.log('📌 inicializarCidades() chamada - função obsoleta (usamos modal agora)');
+        }
+
+        // ============================================================
+        // AUTENTICAÇÃO, ADMIN, SERVIÇOS, ETC. (TODAS AS FUNÇÕES)
+        // ============================================================
+
         async function processarLogin() {
             const email = document.getElementById('loginEmail').value;
             const senha = document.getElementById('loginPassword').value;
@@ -1043,13 +1542,13 @@
             }, 1500);
         }
 
-        async function salvarFreguesiaFirebase(chave, dados) {
+        async function salvarDistritoFirebase(distrito, info) {
             try {
-                await db.collection('freguesias').doc(chave).set(dados, { merge: true });
-                STATE.freguesiasInfo[chave] = dados;
-                registrarLog(`Salvou freguesia ${chave}`, 'Distritos');
+                await db.collection('distritos').doc(distrito).set({ info: info }, { merge: true });
+                STATE.distritosInfo[distrito] = { info: info };
+                registrarLog(`Salvou descrição do distrito ${distrito}`, 'Distritos');
                 return true;
-            } catch (error) { console.error('Erro ao salvar freguesia:', error);
+            } catch (error) { console.error('Erro ao salvar distrito:', error);
                 throw error; }
         }
 
@@ -1300,9 +1799,6 @@
             document.getElementById('avaliacaoStars').textContent = '⭐'.repeat(estrelas) + '☆'.repeat(5 - estrelas);
         }
 
-        // ============================================================
-        // FUNÇÕES DE MODAIS (mantidas)
-        // ============================================================
         function openModal(id) {
             const el = document.getElementById(id);
             if (el) { el.classList.add('active');
@@ -1412,77 +1908,6 @@
             }
         }
 
-        // ============================================================
-        // FUNÇÕES DE PESQUISA (apenas Cidades)
-        // ============================================================
-        function abrirDropdownPesquisa() { clearTimeout(dropdownTimeout);
-            document.getElementById('searchDropdown').classList.add('open'); }
-
-        function fecharDropdownPesquisa() { document.getElementById('searchDropdown').classList.remove('open'); }
-
-        let dropdownTimeout = null;
-
-        function fecharDropdownPesquisaDelay() { dropdownTimeout = setTimeout(() => { fecharDropdownPesquisa(); }, 200); }
-
-        function filtrarDropdownPesquisa(valor) {
-            const items = document.querySelectorAll('.dropdown-item');
-            const termo = valor.toLowerCase().trim();
-            items.forEach(item => {
-                const texto = item.textContent.toLowerCase();
-                if (termo === '' || texto.includes(termo)) { item.style.display = 'flex'; } else { item.style.display = 'none'; }
-            });
-        }
-
-        function abrirPaginaPesquisa(tipo) {
-            document.getElementById('paginaInicial').style.display = 'none';
-            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.servico-page').forEach(el => el.classList.remove('active'));
-            document.getElementById('servicosPage').classList.remove('active');
-            document.querySelectorAll('.search-page-container').forEach(el => el.classList.remove('active'));
-            if (tipo === 'cidades') {
-                const target = document.getElementById('page-cidades');
-                if (target) {
-                    target.classList.add('active');
-                    inicializarCidades();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-            }
-        }
-
-        function fecharPaginaPesquisa() {
-            document.querySelectorAll('.search-page-container').forEach(el => el.classList.remove('active'));
-            document.getElementById('paginaInicial').style.display = 'flex';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function executarGuiaInput() {
-            const input = document.getElementById('guiaInput');
-            const valor = input.value.trim().toLowerCase();
-            if (!valor) { alert('Por favor, selecione uma opção da lista ou digite o termo desejado.'); return; }
-            if (valor.includes('cidades') || valor.includes('localidades') || valor.includes('portugal')) {
-                abrirPaginaPesquisa('cidades');
-                return;
-            }
-            const distritoEncontrado = Object.keys(dadosAdministrativos).find(d => d.toLowerCase().includes(valor) || valor.includes(d.toLowerCase()));
-            if (distritoEncontrado) {
-                abrirPaginaPesquisa('cidades');
-                const distritoSelect = document.getElementById('distritoSelect');
-                if (distritoSelect) {
-                    distritoSelect.value = distritoEncontrado;
-                    const event = new Event('change');
-                    distritoSelect.dispatchEvent(event);
-                    const radioGerais = document.querySelector('#page-cidades input[value="gerais"]');
-                    if (radioGerais) radioGerais.checked = true;
-                    document.getElementById('btnPesquisarCidades').click();
-                }
-                return;
-            }
-            alert('🔍 Pesquisando: "' + input.value + '"\n\nNenhum resultado encontrado.');
-        }
-
-        // ============================================================
-        // SERVIÇOS - CARDS FIXOS
-        // ============================================================
         function carregarServicosCards() {
             const container = document.getElementById('servicosCards');
             if (!container) return;
@@ -1576,9 +2001,6 @@
             });
         }
 
-        // ============================================================
-        // FUNÇÕES DE ADMIN UI
-        // ============================================================
         function toggleSidebarMobile() {
             const sidebar = document.getElementById('adminSidebarMobile');
             const overlay = document.getElementById('sidebarOverlay');
@@ -1623,9 +2045,6 @@
             e.target.reset();
         }
 
-        // ============================================================
-        // PROGRESSO
-        // ============================================================
         let progressoInterval = null;
 
         function mostrarProgresso(titulo, mensagem, duracao = 2000) {
@@ -1698,9 +2117,6 @@
             }, duracao);
         }
 
-        // ============================================================
-        // ADMIN VIEW
-        // ============================================================
         function adminView(view) {
             document.querySelectorAll('.admin-sidebar-mobile .menu-item, .admin-sidebar-desktop .menu-item').forEach(el => el.classList.remove('active'));
             const map = {
@@ -1758,9 +2174,6 @@
             }
         }
 
-        // ============================================================
-        // RENDERS (mantidos, mas distritos simplificado)
-        // ============================================================
         function renderDashboard(container) {
             const totalPedidos = STATE.pedidos.length;
             const pendentes = STATE.pedidos.filter(p => p.status === 'pendente').length;
@@ -1770,7 +2183,7 @@
             const totalInstituicoes = STATE.instituicoes.length;
             const noticiasCount = STATE.noticias.length;
             const servicosPendentes = STATE.servicosSolicitados.filter(s => s.status === 'pendente').length;
-            const totalFreguesias = Object.keys(STATE.freguesiasInfo).length;
+            const totalDistritos = Object.keys(STATE.distritosInfo).length;
             container.innerHTML = `
                         <div class="admin-stats">
                             <div class="admin-stat-card"><div class="card-icon orange"><i class="fas fa-clipboard-list"></i></div><div class="card-info"><div class="number">${totalPedidos}</div><div class="label">Total Pedidos</div></div></div>
@@ -1781,7 +2194,7 @@
                             <div class="admin-stat-card"><div class="card-icon teal"><i class="fas fa-university"></i></div><div class="card-info"><div class="number">${totalInstituicoes}</div><div class="label">Instituições</div></div></div>
                             <div class="admin-stat-card"><div class="card-icon teal"><i class="fas fa-newspaper"></i></div><div class="card-info"><div class="number">${noticiasCount}</div><div class="label">Notícias</div></div></div>
                             <div class="admin-stat-card"><div class="card-icon teal"><i class="fas fa-briefcase"></i></div><div class="card-info"><div class="number">${servicosPendentes}</div><div class="label">Serviços Pendentes</div></div></div>
-                            <div class="admin-stat-card"><div class="card-icon teal"><i class="fas fa-map-marked-alt"></i></div><div class="card-info"><div class="number">${totalFreguesias}</div><div class="label">Freguesias</div></div></div>
+                            <div class="admin-stat-card"><div class="card-icon teal"><i class="fas fa-map-marked-alt"></i></div><div class="card-info"><div class="number">${totalDistritos}</div><div class="label">Distritos</div></div></div>
                         </div>
                         <div class="admin-table-wrap">
                             <div class="table-header"><h3><i class="fas fa-list"></i> Últimos Registos</h3><span class="link-ver-todos" onclick="adminView('solicitacoes')">Ver todos →</span></div>
@@ -1871,104 +2284,57 @@
             }
         }
 
-        // ============================================================
-        // DISTRITOS - APENAS RESUMO
-        // ============================================================
         function renderDistritos(container) {
             let html = `
                 <h3>Gestão de Distritos / Regiões Autónomas</h3>
-                <button class="btn-primary" onclick="actualizarTudoFreguesia()" style="margin-bottom:15px;"><i class="fas fa-sync"></i> Actualizar Todas</button>
                 <div style="background:var(--cor-superficie);padding:15px;border-radius:8px;margin-bottom:15px;">
                     <label>Selecionar Distrito / Região Autónoma</label>
-                    <select id="adminDistritoSelect" style="width:100%;padding:8px;border-radius:4px;border:1px solid var(--cor-borda);margin:8px 0;" onchange="adminCarregarMunicipios()">
+                    <select id="adminDistritoSelect" style="width:100%;padding:8px;border-radius:4px;border:1px solid var(--cor-borda);margin:8px 0;" onchange="adminCarregarInfoDistrito()">
                         <option value="">-- Selecione --</option>
                         ${Object.keys(dadosAdministrativos).sort().map(d => `<option value="${d}">${d}</option>`).join('')}
                     </select>
-                    <label>Município</label>
-                    <select id="adminMunicipioSelect" style="width:100%;padding:8px;border-radius:4px;border:1px solid var(--cor-borda);margin:8px 0;" onchange="adminCarregarFreguesias()" disabled>
-                        <option value="">-- Selecione --</option>
-                    </select>
-                    <label>Freguesia</label>
-                    <select id="adminFreguesiaSelect" style="width:100%;padding:8px;border-radius:4px;border:1px solid var(--cor-borda);margin:8px 0;" onchange="adminCarregarInfoFreguesia()" disabled>
-                        <option value="">-- Selecione --</option>
-                    </select>
                 </div>
-                <div id="adminFreguesiaInfo" style="background:var(--cor-fundo);padding:15px;border-radius:8px;border:1px solid var(--cor-borda);">
-                    <p>Selecione uma freguesia para editar a descrição.</p>
+                <div id="adminDistritoInfo" style="background:var(--cor-fundo);padding:15px;border-radius:8px;border:1px solid var(--cor-borda);">
+                    <p>Selecione um distrito para editar a descrição.</p>
                 </div>
             `;
             container.innerHTML = html;
         }
 
-        function adminCarregarMunicipios() {
+        function adminCarregarInfoDistrito() {
             const distrito = document.getElementById('adminDistritoSelect').value;
-            const munSelect = document.getElementById('adminMunicipioSelect');
-            const fregSelect = document.getElementById('adminFreguesiaSelect');
-            munSelect.innerHTML = '<option value="">-- Selecione --</option>';
-            fregSelect.innerHTML = '<option value="">-- Selecione --</option>';
-            fregSelect.disabled = true;
-            if (!distrito || !dadosAdministrativos[distrito]) { munSelect.disabled = true; return; }
-            munSelect.disabled = false;
-            const municipios = Object.keys(dadosAdministrativos[distrito].municipios).sort();
-            municipios.forEach(m => { const opt = document.createElement('option');
-                opt.value = m;
-                opt.textContent = m;
-                munSelect.appendChild(opt); });
-        }
-
-        function adminCarregarFreguesias() {
-            const distrito = document.getElementById('adminDistritoSelect').value;
-            const municipio = document.getElementById('adminMunicipioSelect').value;
-            const fregSelect = document.getElementById('adminFreguesiaSelect');
-            fregSelect.innerHTML = '<option value="">-- Selecione --</option>';
-            fregSelect.disabled = true;
-            if (!distrito || !municipio || !dadosAdministrativos[distrito]?.municipios[municipio]) return;
-            fregSelect.disabled = false;
-            const freguesias = dadosAdministrativos[distrito].municipios[municipio];
-            freguesias.forEach(f => { const opt = document.createElement('option');
-                opt.value = f;
-                opt.textContent = f;
-                fregSelect.appendChild(opt); });
-        }
-
-        function adminCarregarInfoFreguesia() {
-            const distrito = document.getElementById('adminDistritoSelect').value;
-            const municipio = document.getElementById('adminMunicipioSelect').value;
-            const freguesia = document.getElementById('adminFreguesiaSelect').value;
-            const div = document.getElementById('adminFreguesiaInfo');
-            if (!distrito || !municipio || !freguesia) { div.innerHTML = '<p>Selecione uma freguesia.</p>'; return; }
-            const chave = `${distrito}|${municipio}|${freguesia}`;
-            const dados = STATE.freguesiasInfo[chave] || {};
-            const idResumo = 'resumo_' + chave.replace(/[^a-zA-Z0-9]/g, '_');
-
-            div.dataset.chave = chave;
+            const div = document.getElementById('adminDistritoInfo');
+            if (!distrito) {
+                div.innerHTML = '<p>Selecione um distrito para editar a descrição.</p>';
+                return;
+            }
+            const dados = STATE.distritosInfo[distrito] || { info: '' };
+            const idResumo = 'resumo_distrito_' + distrito.replace(/[^a-zA-Z0-9]/g, '_');
+            div.dataset.distrito = distrito;
             div.innerHTML = `
-                <h4>${freguesia} (${municipio}, ${distrito})</h4>
-                <div style="font-size:.75rem;color:#999;margin-bottom:15px;">🔑 Chave: <code style="background:#f0f0f0;padding:2px 8px;border-radius:4px;">${chave}</code></div>
+                <h4>${distrito}</h4>
+                <div style="font-size:.75rem;color:#999;margin-bottom:15px;">🔑 ID: <code style="background:#f0f0f0;padding:2px 8px;border-radius:4px;">${distrito}</code></div>
                 <div style="border:1px solid var(--cor-borda);border-radius:8px;padding:12px;margin-bottom:15px;background:var(--cor-superficie);">
                     <div style="font-weight:700;font-size:.95rem;color:var(--cor-texto);margin-bottom:8px;display:flex;align-items:center;gap:8px;">
-                        <i class="fas fa-info-circle" style="color:var(--cor-principal);"></i> Informações Gerais da Freguesia
+                        <i class="fas fa-info-circle" style="color:var(--cor-principal);"></i> Descrição Geral do Distrito
                     </div>
-                    <textarea id="${idResumo}" placeholder="Insira aqui as informações gerais da freguesia (extensão territorial, densidade populacional, cultura, gastronomia, música, clima, etc.)" style="width:100%;min-height:150px;padding:10px;border:2px solid var(--cor-borda);border-radius:8px;font-size:.9rem;font-family:inherit;resize:vertical;background:var(--cor-fundo);">${dados.resumo || ''}</textarea>
+                    <textarea id="${idResumo}" placeholder="Insira aqui a descrição geral do distrito (história, cultura, pontos de interesse, etc.)" style="width:100%;min-height:150px;padding:10px;border:2px solid var(--cor-borda);border-radius:8px;font-size:.9rem;font-family:inherit;resize:vertical;background:var(--cor-fundo);">${dados.info || ''}</textarea>
                 </div>
-                <button class="btn-primary" onclick="salvarResumoFreguesia()" style="width:100%;padding:14px;font-size:1rem;"><i class="fas fa-save"></i> Salvar Descrição</button>
+                <button class="btn-primary" onclick="salvarDescricaoDistrito()" style="width:100%;padding:14px;font-size:1rem;"><i class="fas fa-save"></i> Salvar Descrição</button>
             `;
         }
 
-        function salvarResumoFreguesia() {
-            const div = document.getElementById('adminFreguesiaInfo');
-            const chave = div.dataset.chave;
-            if (!chave) { alert('Selecione uma freguesia primeiro.'); return; }
-            const idResumo = 'resumo_' + chave.replace(/[^a-zA-Z0-9]/g, '_');
-            const resumo = document.getElementById(idResumo)?.value || '';
-            const dados = STATE.freguesiasInfo[chave] || {};
-            dados.resumo = resumo;
-            dados.ultimaAtualizacao = new Date().toISOString();
+        function salvarDescricaoDistrito() {
+            const div = document.getElementById('adminDistritoInfo');
+            const distrito = div.dataset.distrito;
+            if (!distrito) { alert('Selecione um distrito primeiro.'); return; }
+            const idResumo = 'resumo_distrito_' + distrito.replace(/[^a-zA-Z0-9]/g, '_');
+            const info = document.getElementById(idResumo)?.value || '';
             mostrarProgresso('A salvar descrição...', 'A guardar...', 1000);
-            salvarFreguesiaFirebase(chave, dados).then(() => {
+            salvarDistritoFirebase(distrito, info).then(() => {
                 fecharProgresso();
-                registrarLog(`Salvou descrição de ${chave}`, 'Distritos');
-                adminCarregarInfoFreguesia();
+                registrarLog(`Salvou descrição do distrito ${distrito}`, 'Distritos');
+                adminCarregarInfoDistrito();
                 alert('✅ Descrição guardada com sucesso!');
             }).catch((error) => {
                 fecharProgresso();
@@ -1976,37 +2342,6 @@
             });
         }
 
-        function actualizarTudoFreguesia() {
-            const total = Object.keys(STATE.freguesiasInfo).length;
-            if (total === 0) { alert('⚠️ Não há dados para actualizar.'); return; }
-            if (!confirm(`🔄 Actualizar todas as ${total} freguesias?`)) { return; }
-            executarComProgresso('A actualizar todas...', `A guardar ${total} freguesias...`, async () => {
-                try {
-                    let count = 0;
-                    for (let chave in STATE.freguesiasInfo) {
-                        const dados = STATE.freguesiasInfo[chave];
-                        dados.ultimaAtualizacao = new Date().toISOString();
-                        await db.collection('freguesias').doc(chave).set(dados, { merge: true });
-                        count++;
-                        const percent = Math.round((count / total) * 100);
-                        document.getElementById('progressoPercentual').textContent = percent + '%';
-                        document.getElementById('progressoBarra').style.width = percent + '%';
-                        document.getElementById('progressoStatus').textContent = `A salvar ${count} de ${total} freguesias...`;
-                    }
-                    fecharProgresso();
-                    alert(`✅ ${count} freguesias actualizadas com sucesso!`);
-                    registrarLog('Actualizou todas as freguesias', 'Distritos');
-                } catch (error) {
-                    fecharProgresso();
-                    console.error('Erro ao actualizar:', error);
-                    alert('❌ Erro ao actualizar: ' + error.message);
-                }
-            }, Math.max(3000, total * 500));
-        }
-
-        // ============================================================
-        // NOTÍCIAS ADMIN - SEM UPLOAD DE IMAGEM (mantido)
-        // ============================================================
         function renderNoticiasAdmin(container) {
             let html = `
                 <h3>Notícias em Foco</h3>
@@ -2059,9 +2394,6 @@
 
         function removerNoticiaAdmin(id) { removerNoticiaFirebase(id); }
 
-        // ============================================================
-        // SERVIÇOS SOLICITADOS (mantido)
-        // ============================================================
         function renderServicosSolicitados(container) {
             const lista = STATE.servicosSolicitados;
             let html = `<div class="admin-table-wrap"><div class="table-header"><h3><i class="fas fa-briefcase"></i> Solicitações de Serviços (${lista.length})</h3></div><table class="admin-table"><thead><tr><th>Tipo</th><th>Modo</th><th>Data Marcação</th><th>Data Prevista</th><th>Status</th><th>Parceiro</th><th>Ações</th></tr></thead><tbody>`;
@@ -2150,9 +2482,6 @@
             });
         }
 
-        // ============================================================
-        // OUTROS RENDERS (mantidos)
-        // ============================================================
         function renderRelatorios(container) {
             container.innerHTML = `<div class="admin-table-wrap"><div class="table-header"><h3>Relatório financeiros</h3></div><div style="padding:20px;text-align:center;color:#888;">Módulo em desenvolvimento. Dados financeiros serão apresentados aqui.</div></div>`;
         }
@@ -2188,183 +2517,6 @@
             container.innerHTML = html;
         }
 
-        // ============================================================
-        // INICIALIZAÇÃO DE CIDADES (mantida)
-        // ============================================================
-        function inicializarCidades() {
-            const distritoSelect = document.getElementById('distritoSelect');
-            const radioGroup = document.getElementById('radioGroup');
-            const municipioFreguesiaGroup = document.getElementById('municipioFreguesiaGroup');
-            const municipioSelect = document.getElementById('municipioSelect');
-            const freguesiaSelect = document.getElementById('freguesiaSelect');
-            const btnPesquisar = document.getElementById('btnPesquisarCidades');
-            const conteudoResultado = document.getElementById('conteudoResultadoCidades');
-            const radioGerais = document.querySelector('#page-cidades input[value="gerais"]');
-            const radioMunicipios = document.querySelector('#page-cidades input[value="municipios"]');
-
-            distritoSelect.innerHTML = '<option value="">-- Selecione o distrito / região autónoma --</option>';
-            const opcoes = Object.keys(dadosAdministrativos).sort((a, b) => {
-                if (a === 'Açores' || a === 'Madeira') return 1;
-                if (b === 'Açores' || b === 'Madeira') return -1;
-                return a.localeCompare(b);
-            });
-            opcoes.forEach(nome => { const option = document.createElement('option');
-                option.value = nome;
-                option.textContent = nome;
-                distritoSelect.appendChild(option); });
-
-            function limparMunicipioFreguesia() {
-                municipioSelect.innerHTML = '<option value="">-- Selecionar município --</option>';
-                freguesiaSelect.innerHTML = '<option value="">-- Selecionar freguesia --</option>';
-                municipioSelect.disabled = true;
-                freguesiaSelect.disabled = true;
-            }
-
-            function preencherMunicipios(distritoRegiao) {
-                limparMunicipioFreguesia();
-                if (!distritoRegiao || !dadosAdministrativos[distritoRegiao]) return;
-                const municipios = Object.keys(dadosAdministrativos[distritoRegiao].municipios).sort();
-                municipios.forEach(mun => { const option = document.createElement('option');
-                    option.value = mun;
-                    option.textContent = mun;
-                    municipioSelect.appendChild(option); });
-                municipioSelect.disabled = false;
-            }
-
-            function preencherFreguesias(distritoRegiao, municipio) {
-                freguesiaSelect.innerHTML = '<option value="">-- Selecionar freguesia --</option>';
-                if (!distritoRegiao || !municipio || !dadosAdministrativos[distritoRegiao] || !dadosAdministrativos[distritoRegiao].municipios[municipio]) {
-                    freguesiaSelect.disabled = true;
-                    return;
-                }
-                const freguesias = dadosAdministrativos[distritoRegiao].municipios[municipio];
-                freguesias.forEach(freg => { const option = document.createElement('option');
-                    option.value = freg;
-                    option.textContent = freg;
-                    freguesiaSelect.appendChild(option); });
-                freguesiaSelect.disabled = false;
-            }
-
-            function exibirResultadoDetalhado(distritoVal, municipioVal, freguesiaVal) {
-                const chave = `${distritoVal}|${municipioVal}|${freguesiaVal}`;
-                const dados = STATE.freguesiasInfo[chave] || {};
-                let html = `<div class="info-card"><h3>🏘️ ${freguesiaVal}</h3>
-                            <p><strong>Distrito/Região:</strong> ${distritoVal}</p>
-                            <p><strong>Município:</strong> ${municipioVal}</p>
-                            <p><strong>Freguesia:</strong> ${freguesiaVal}</p>
-                            <div class="destaque">✅ Freguesia integrada no município de <strong>${municipioVal}</strong>, distrito/região de <strong>${distritoVal}</strong>.</div>`;
-                if (dados.resumo) {
-                    html += `<div style="margin-top:15px;padding:15px;background:#f8f9fa;border-radius:8px;border-left:4px solid var(--cor-principal);">
-                                <h4 style="color:var(--cor-principal);margin-bottom:8px;">📝 Informações Gerais</h4>
-                                <p style="white-space:pre-wrap;line-height:1.8;color:#444;">${dados.resumo}</p>
-                            </div>`;
-                }
-                if (dados.ultimaAtualizacao) {
-                    const data = new Date(dados.ultimaAtualizacao);
-                    html += `<div style="margin-top:15px;font-size:.75rem;color:#999;text-align:right;"><i class="fas fa-clock"></i> Última atualização: ${data.toLocaleDateString('pt-PT')} ${data.toLocaleTimeString('pt-PT')}</div>`;
-                }
-                html += `</div>`;
-                return html;
-            }
-
-            function exibirResultado() {
-                const distritoVal = distritoSelect.value;
-                if (!distritoVal) { conteudoResultado.innerHTML = ''; return; }
-                if (radioGerais.checked) {
-                    const info = dadosAdministrativos[distritoVal].info;
-                    const totalMunicipios = Object.keys(dadosAdministrativos[distritoVal].municipios).length;
-                    let totalFreguesias = 0;
-                    Object.values(dadosAdministrativos[distritoVal].municipios).forEach(arr => totalFreguesias += arr.length);
-                    let dadosDistrito = '';
-                    for (let chave in STATE.freguesiasInfo) {
-                        if (chave.startsWith(distritoVal + '|')) {
-                            const dados = STATE.freguesiasInfo[chave];
-                            if (dados.resumo) { dadosDistrito = dados.resumo; break; }
-                        }
-                    }
-                    conteudoResultado.innerHTML = `<div class="info-card"><h3>📍 ${distritoVal}</h3><p>${info}</p>
-                                ${dadosDistrito ? `<p style="margin-top:10px;padding:10px;background:#f8f9fa;border-radius:6px;border-left:3px solid var(--cor-principal);">${dadosDistrito}</p>` : ''}
-                                <div class="destaque">📊 Este distrito/região contém <strong>${totalMunicipios}</strong> municípios e um total de <strong>${totalFreguesias}</strong> freguesias.</div>
-                                <p style="margin-top:12px;color:#888;font-size:.85rem;"><i class="fas fa-info-circle"></i> Para informações detalhadas por freguesia, selecione "Municípios" e escolha uma freguesia.</p>
-                            </div>`;
-                } else if (radioMunicipios.checked) {
-                    const municipioVal = municipioSelect.value;
-                    const freguesiaVal = freguesiaSelect.value;
-                    if (!municipioVal || !freguesiaVal) {
-                        conteudoResultado.innerHTML = `<div class="placeholder" style="margin-top:80px;">Selecione um município e uma freguesia, depois clique em "Pesquisar".</div>`;
-                        return;
-                    }
-                    if (!dadosAdministrativos[distritoVal] || !dadosAdministrativos[distritoVal].municipios[municipioVal] || !dadosAdministrativos[distritoVal].municipios[municipioVal].includes(freguesiaVal)) {
-                        conteudoResultado.innerHTML = '<p style="color:red;">❌ Combinação inválida.</p>';
-                        return;
-                    }
-                    conteudoResultado.innerHTML = exibirResultadoDetalhado(distritoVal, municipioVal, freguesiaVal);
-                }
-            }
-
-            radioGerais.addEventListener('change', () => {
-                if (radioGerais.checked) {
-                    municipioFreguesiaGroup.style.display = 'none';
-                    if (distritoSelect.value) exibirResultado();
-                }
-            });
-            radioMunicipios.addEventListener('change', () => {
-                if (radioMunicipios.checked) {
-                    municipioFreguesiaGroup.style.display = 'flex';
-                    if (distritoSelect.value) {
-                        preencherMunicipios(distritoSelect.value);
-                        municipioSelect.value = '';
-                        freguesiaSelect.value = '';
-                        freguesiaSelect.disabled = true;
-                        conteudoResultado.innerHTML = `<div class="placeholder" style="margin-top:80px;">Selecione um município e uma freguesia, depois clique em "Pesquisar".</div>`;
-                    }
-                }
-            });
-            distritoSelect.addEventListener('change', () => {
-                const val = distritoSelect.value;
-                if (!val) {
-                    radioGroup.style.display = 'none';
-                    municipioFreguesiaGroup.style.display = 'none';
-                    radioGerais.checked = true;
-                    conteudoResultado.innerHTML = '';
-                    return;
-                }
-                radioGroup.style.display = 'flex';
-                if (radioMunicipios.checked) {
-                    preencherMunicipios(val);
-                    municipioFreguesiaGroup.style.display = 'flex';
-                    municipioSelect.value = '';
-                    freguesiaSelect.value = '';
-                    freguesiaSelect.disabled = true;
-                    conteudoResultado.innerHTML = `<div class="placeholder" style="margin-top:80px;">Selecione um município e uma freguesia, depois clique em "Pesquisar".</div>`;
-                } else { exibirResultado(); }
-            });
-            municipioSelect.addEventListener('change', function() {
-                if (this.value) {
-                    preencherFreguesias(distritoSelect.value, this.value);
-                    freguesiaSelect.value = '';
-                    conteudoResultado.innerHTML = `<div class="placeholder" style="margin-top:80px;">Selecione uma freguesia e clique em "Pesquisar".</div>`;
-                } else {
-                    freguesiaSelect.innerHTML = '<option value="">-- Selecionar freguesia --</option>';
-                    freguesiaSelect.disabled = true;
-                }
-            });
-            freguesiaSelect.addEventListener('change', function() { if (this.value) { exibirResultado(); } });
-            btnPesquisar.addEventListener('click', exibirResultado);
-            radioGroup.style.display = 'none';
-            municipioFreguesiaGroup.style.display = 'none';
-            municipioSelect.disabled = true;
-            freguesiaSelect.disabled = true;
-            conteudoResultado.innerHTML = `<div class="placeholder" style="margin-top:80px;"><i class="fas fa-search" style="font-size:2rem;display:block;margin-bottom:12px;color:var(--cor-principal);opacity:.3;"></i>Selecione um distrito para começar a pesquisa.</div>`;
-        }
-
-        // ============================================================
-        // PESQUISAS REMOVIDAS (ensino, creches, administracao, comercial, apoio)
-        // ============================================================
-
-        // ============================================================
-        // LOGOUT (mantido)
-        // ============================================================
         function terminarSessao() {
             closeModal('sairModal');
             STATE.adminLogado = false;
@@ -2457,7 +2609,10 @@
                     const texto = this.textContent.trim();
                     document.getElementById('guiaInput').value = texto;
                     fecharDropdownPesquisa();
-                    abrirPaginaPesquisa(tipo);
+                    // Agora em vez de abrir página, abre modal se for "cidades"
+                    if (tipo === 'cidades') {
+                        abrirModalSelecionarDistrito();
+                    }
                 });
             });
             document.addEventListener('click', function(e) {
@@ -2474,4 +2629,3 @@
     </script>
 </body>
 </html>
-```
