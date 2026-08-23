@@ -11,9 +11,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
     <style>
-        /* ============================================================
-           ESTILOS BASE (MANTIDOS)
-           ============================================================ */
+        /* ====== TODOS OS ESTILOS BASE (MANTIDOS) ====== */
         *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
         :root{--cor-principal:#FF6A00;--cor-fundo:#FFFFFF;--cor-superficie:#F8F9FA;--cor-texto:#1A1A1A;--cor-borda:#E0E0E0;--shadow:0 4px 12px rgba(0,0,0,0.06)}
         html, body{background:var(--cor-fundo);color:var(--cor-texto);overflow-x:hidden;width:100%;max-width:100vw;margin:0;padding:0}
@@ -21,7 +19,7 @@
         #header{transition:all .3s ease;width:100%;max-width:100vw;overflow-x:hidden}
         #header.hidden{display:none!important}
 
-        /* ====== ADMIN - OCULTAR TODOS OS ELEMENTOS DA HOME ====== */
+        /* ====== ADMIN - OCULTAR HOME ====== */
         .admin-page{display:none!important;min-height:100vh;background:var(--cor-superficie);width:100%;max-width:100vw;overflow-x:hidden}
         .admin-page.active{display:block!important}
         .admin-page.active ~ #header,
@@ -43,9 +41,7 @@
             display: none !important;
         }
 
-        /* ============================================================
-           ESTILOS DO HEADER E MENU (MANTIDOS)
-           ============================================================ */
+        /* ====== HEADER E MENU (MANTIDOS) ====== */
         .header-top {
             display: flex;
             align-items: center;
@@ -152,7 +148,7 @@
         }
         .overlay-menu.show { opacity: 1; visibility: visible; }
 
-        /* ====== BARRA DE PESQUISA ====== */
+        /* ====== BARRA DE PESQUISA (MANTIDA) ====== */
         .search-bar {
             padding: 8px 16px 12px;
             background: #fff;
@@ -225,7 +221,7 @@
         .dropdown-item:hover { background: #f5f5f5; color: #FF6A00; }
         .dropdown-item:last-child { border-bottom: none; }
 
-        /* ====== CARDS ====== */
+        /* ====== CARDS (MANTIDOS) ====== */
         .cards-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -270,7 +266,7 @@
             background: linear-gradient(135deg, #10b99a 0%, #0a9c8a 45%, #4fae39 100%);
         }
 
-        /* ====== HERO ====== */
+        /* ====== HERO (MANTIDO) ====== */
         .hero-wrapper {
             display: flex;
             flex-direction: column;
@@ -297,7 +293,6 @@
             z-index: 1;
         }
         .hero-slideshow .slide.active { opacity: 1; z-index: 2; }
-
         .slide-nav-btn {
             position: absolute;
             top: 50%;
@@ -318,7 +313,6 @@
         .slide-nav-btn:hover { background: rgba(0,0,0,0.6); }
         .slide-nav-btn.prev { left: 8px; }
         .slide-nav-btn.next { right: 8px; }
-
         .slide-dots {
             position: absolute;
             bottom: 16px;
@@ -352,7 +346,6 @@
             width: 0%;
             transition: width .1s linear;
         }
-
         .hero-btn-wrapper {
             position: absolute;
             bottom: 15%;
@@ -385,7 +378,7 @@
             transform: scale(1.03);
         }
 
-        /* ====== FEEDBACK ====== */
+        /* ====== FEEDBACK (MANTIDO) ====== */
         .feedback {
             background: #fff;
             border-top: 1px solid #e0e0e0;
@@ -425,7 +418,7 @@
         .feedback-item .label { font-size: .55rem; color: #777; font-weight: 600; }
         .feedback-item .stars { color: #D4AF37; font-size: .7rem; }
 
-        /* ====== SERVIÇOS ====== */
+        /* ====== SERVIÇOS (MANTIDOS) ====== */
         .servicos-page{display:none;padding:60px 16px 40px;background:var(--cor-fundo);min-height:70vh;width:100%;max-width:100vw;animation:fadeIn .4s ease}
         .servicos-page.active{display:block}
         .servicos-page .page-header{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto 20px;padding-bottom:10px;border-bottom:2px solid var(--cor-borda);flex-wrap:wrap}
@@ -454,7 +447,7 @@
         .servicos-page .btn-solicitar{background:var(--cor-principal);color:#fff;border:none;padding:12px 28px;border-radius:8px;font-weight:700;cursor:pointer;transition:.3s;margin-top:12px;font-size:1rem;display:inline-flex;align-items:center;gap:8px}
         .servicos-page .btn-solicitar:hover{background:#e56d00;transform:translateY(-2px)}
 
-        /* ====== MODAL SERVIÇO ====== */
+        /* ====== MODAL SERVIÇO (MANTIDO) ====== */
         .modal-servico{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;z-index:999;backdrop-filter:blur(4px)}
         .modal-servico.ativo{display:flex}
         .modal-servico .modal-box{background:var(--cor-fundo);width:90%;max-width:450px;padding:30px 24px;border-radius:10px;text-align:center;animation:fadeIn .3s;border:1px solid var(--cor-borda);box-shadow:0 20px 60px rgba(0,0,0,0.2)}
@@ -466,9 +459,7 @@
         .modal-servico .modal-box .btn-group .btn-cancelar{background:#e0e0e0;color:#333;border:none;padding:12px;border-radius:8px;font-weight:600;cursor:pointer;transition:.3s;font-size:.95rem}
         .modal-servico .modal-box .btn-group .btn-cancelar:hover{background:#ccc}
 
-        /* ============================================================
-           PÁGINAS INSTITUCIONAIS (MANTIDAS)
-           ============================================================ */
+        /* ====== PÁGINAS INSTITUCIONAIS (MANTIDAS) ====== */
         .page-section{display:none;padding:60px 12px 40px;background:var(--cor-fundo);min-height:70vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;max-width:100vw}
         .page-section.active{display:flex;animation:fadeIn .4s ease}
         .page-section .section-header{width:100%;max-width:800px;display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--cor-borda);justify-content:flex-start;flex-wrap:wrap}
@@ -481,9 +472,7 @@
         .page-section .content-placeholder h3{font-size:1.2rem;color:#333;margin-bottom:8px}
         .page-section .content-placeholder p{font-size:.95rem;color:#555;line-height:1.8;text-align:left}
 
-        /* ============================================================
-           RODAPÉ (MANTIDO)
-           ============================================================ */
+        /* ====== RODAPÉ (MANTIDO) ====== */
         .footer{background:var(--cor-superficie);color:#555;padding:24px 12px 12px;border-top:1px solid var(--cor-borda);width:100%;max-width:100vw;overflow-x:hidden}
         .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:20px}
         @media(min-width:768px){.footer-inner{grid-template-columns:1.5fr 1fr 1fr 1fr}}
@@ -503,9 +492,7 @@
         .footer form .btn-enviar:hover{background:#e05f00;transform:translateY(-2px)}
         .footer-bottom{text-align:center;padding-top:12px;margin-top:16px;border-top:1px solid var(--cor-borda);font-size:.75rem;color:#aaa}
 
-        /* ============================================================
-           MODAIS GERAIS (MANTIDOS)
-           ============================================================ */
+        /* ====== MODAIS GERAIS (MANTIDOS) ====== */
         .modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.5);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px}
         .modal-overlay.active{display:flex}
         .modal{background:var(--cor-fundo);border-radius:16px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:20px 16px;animation:modalIn .25s ease;position:relative;border:1px solid var(--cor-borda);box-shadow:0 16px 40px rgba(0,0,0,0.12)}
@@ -535,16 +522,14 @@
         .modal .message-box.success{background:#e6f5e6;color:#2e7d32;border:1px solid #a5d6a7}
         .modal .message-box.warning{background:#fff3e0;color:#e65100;border:1px solid #ffcc80}
 
-        /* ====== MODAL DISTRITO ====== */
+        /* ====== MODAL DISTRITO (MANTIDO) ====== */
         #modalDistrito .modal{max-width:550px}
         #modalDistrito .modal .distrito-nome{font-size:1.8rem;font-weight:800;color:var(--cor-principal);margin:8px 0 4px;text-align:center}
         #modalDistrito .modal .distrito-info{background:var(--cor-superficie);padding:16px;border-radius:8px;margin:12px 0;line-height:1.8;color:#444;text-align:left;border-left:4px solid var(--cor-principal)}
         #modalDistrito .modal .distrito-info p{margin:6px 0}
         #modalDistrito .modal .distrito-icone{font-size:3rem;text-align:center;display:block;margin-bottom:4px}
 
-        /* ============================================================
-           ADMIN (MANTIDO)
-           ============================================================ */
+        /* ====== ADMIN (MANTIDO) ====== */
         .admin-page{display:none!important;min-height:100vh;background:var(--cor-superficie);width:100%;max-width:100vw;overflow-x:hidden}
         .admin-page.active{display:block!important}
         .admin-header-mobile{display:flex;align-items:center;justify-content:space-between;background:var(--cor-fundo);padding:8px 12px;border-bottom:1px solid var(--cor-borda);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.04);width:100%}
@@ -672,7 +657,7 @@
         .admin-table th,.admin-table td{padding:4px 6px}}
         .hidden{display:none!important}.text-center{text-align:center}
 
-        /* ====== PROGRESSO ====== */
+        /* ====== PROGRESSO (MANTIDO) ====== */
         #progressoModal .modal{max-width:400px}
         #progressoModal .progress-container{background:var(--cor-superficie);border-radius:50px;overflow:hidden;height:8px;margin:16px 0 8px;box-shadow:inset 0 1px 3px rgba(0,0,0,0.1)}
         #progressoModal .progress-bar{height:100%;background:linear-gradient(90deg,var(--cor-principal),#D4AF37);border-radius:50px;transition:width .5s cubic-bezier(.4,0,.2,1);width:0%;position:relative}
@@ -684,7 +669,7 @@
         @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
         /* ============================================================
-           ESTILOS DO COMPONENTE DE NOTÍCIAS PÚBLICO (Anexo-1)
+           ESTILOS DO COMPONENTE DE NOTÍCIAS PÚBLICO (ATUALIZADO)
            ============================================================ */
         .sc-news-component {
             width: 100%;
@@ -937,8 +922,8 @@
             font-size: 7px;
         }
 
-        /* Modal de notícia (público) */
-        .sc-news-modal {
+        /* Modal para filtros (acesso exclusivo) */
+        .sc-news-modal-acesso {
             position: fixed;
             z-index: 9999;
             inset: 0;
@@ -949,117 +934,74 @@
             background: rgba(0,0,0,.58);
             backdrop-filter: blur(5px);
         }
-        .sc-news-modal.open {
+        .sc-news-modal-acesso.open {
             display: flex;
         }
-        .sc-news-modal-box {
-            width: min(690px,100%);
+        .sc-news-modal-acesso .modal-box {
+            width: min(480px,100%);
             max-height: 90vh;
             overflow: auto;
             border-radius: 23px;
             background: #fff;
+            padding: 28px 24px;
             box-shadow: 0 30px 90px rgba(0,0,0,.3);
             animation: modalIn .3s ease;
-        }
-        .sc-news-modal-image {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-        }
-        .sc-news-modal-content {
-            padding: 22px;
-        }
-        .sc-news-modal-category {
-            color: var(--cor-principal);
-            font-size: 8px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-        .sc-news-modal-title {
-            margin: 7px 0;
-            font-size: 25px;
-            line-height: 1.1;
-            letter-spacing: -.7px;
-        }
-        .sc-news-modal-date {
-            color: #999;
-            font-size: 8px;
-        }
-        .sc-news-modal-text {
-            margin-top: 15px;
-            color: #555;
-            font-size: 11px;
-            line-height: 1.75;
-        }
-        .sc-news-close {
-            margin-top: 18px;
-            border: 0;
-            border-radius: 10px;
-            padding: 10px 15px;
-            background: #1d1d1d;
-            color: #fff;
-            font-size: 8px;
-            font-weight: 900;
-            cursor: pointer;
-        }
-
-        /* Modal restrito (anúncios) */
-        .sc-news-restricted {
-            width: min(420px,100%);
-            padding: 27px;
-            border-radius: 24px;
-            background: #fff;
             text-align: center;
-            box-shadow: 0 30px 90px rgba(0,0,0,.3);
-            animation: modalIn .3s ease;
         }
-        .sc-news-lock {
-            display: grid;
-            place-items: center;
-            width: 58px;
-            height: 58px;
-            margin: auto;
-            border-radius: 50%;
-            background: #fff0dc;
-            font-size: 24px;
+        .sc-news-modal-acesso .modal-box .lock-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
         }
-        .sc-news-restricted h2 {
-            margin: 12px 0 7px;
-            font-size: 21px;
+        .sc-news-modal-acesso .modal-box h2 {
+            margin: 0 0 8px;
+            font-size: 22px;
+            color: var(--cor-texto);
         }
-        .sc-news-restricted p {
-            margin: 0;
-            color: #777;
-            font-size: 10px;
-            line-height: 1.65;
-        }
-        .sc-news-register {
-            width: 100%;
-            margin-top: 16px;
-            border: 0;
-            border-radius: 11px;
-            padding: 12px;
-            background: linear-gradient(135deg, var(--cor-principal), #D4AF37);
-            color: #fff;
-            font-size: 9px;
-            font-weight: 950;
-            cursor: pointer;
-        }
-        .sc-news-close-light {
-            width: 100%;
-            margin-top: 7px;
-            border: 1px solid var(--cor-borda);
-            border-radius: 11px;
-            padding: 10px;
-            background: #fff;
+        .sc-news-modal-acesso .modal-box p {
+            margin: 0 0 16px;
             color: #555;
-            font-size: 8px;
-            font-weight: 900;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .sc-news-modal-acesso .modal-box .vantagens {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            text-align: left;
+            font-size: 12px;
+            color: #444;
+        }
+        .sc-news-modal-acesso .modal-box .vantagens strong {
+            color: var(--cor-principal);
+        }
+        .sc-news-modal-acesso .modal-box .btn-registar {
+            background: linear-gradient(135deg, var(--cor-principal), #FF8C42);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .25s;
+        }
+        .sc-news-modal-acesso .modal-box .btn-registar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255,106,0,.3);
+        }
+        .sc-news-modal-acesso .modal-box .btn-fechar {
+            display: block;
+            margin-top: 12px;
+            background: transparent;
+            border: none;
+            color: #999;
+            font-size: 12px;
             cursor: pointer;
         }
 
         /* ============================================================
-           ESTILOS DO CRUD ADMIN (Anexo-2)
+           ESTILOS DO ADMIN - CRUD DE NOTÍCIAS E FEEDBACK
            ============================================================ */
         .sc-admin-news { width:100%; max-width:1000px; margin:0 auto; padding:10px 0; }
         .sc-admin-news .stats-grid {
@@ -1360,8 +1302,108 @@
             .sc-news-slider { height:320px; border-radius:18px; }
             .sc-news-slide-info { left:18px; right:18px; bottom:18px; }
             .sc-news-slide-title { font-size:23px; }
-            .sc-news-modal-image { height:180px; }
-            .sc-news-modal-content { padding:18px; }
+        }
+
+        /* Estilos do Feedback dinâmico */
+        .feedback-mensagem {
+            background:#fff;
+            border:1px solid var(--cor-borda);
+            border-radius:10px;
+            padding:12px 15px;
+            margin-bottom:8px;
+            transition:.2s;
+        }
+        .feedback-mensagem:hover {
+            border-color:var(--cor-principal);
+            box-shadow:0 4px 12px rgba(0,0,0,.06);
+        }
+        .feedback-mensagem.nao-lida {
+            border-left:4px solid var(--cor-principal);
+        }
+        .feedback-mensagem .feedback-cabecalho {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:6px;
+        }
+        .feedback-mensagem .feedback-nome {
+            font-weight:700;
+            font-size:.95rem;
+        }
+        .feedback-mensagem .feedback-data {
+            color:#999;
+            font-size:.7rem;
+        }
+        .feedback-mensagem .feedback-email {
+            color:#555;
+            font-size:.8rem;
+        }
+        .feedback-mensagem .feedback-mensagem-texto {
+            margin-top:6px;
+            color:#444;
+            font-size:.85rem;
+            line-height:1.5;
+        }
+        .feedback-mensagem .feedback-acoes {
+            display:flex;
+            gap:6px;
+            margin-top:8px;
+            flex-wrap:wrap;
+        }
+        .feedback-mensagem .feedback-acoes button {
+            border:none;
+            padding:4px 12px;
+            border-radius:6px;
+            font-size:.7rem;
+            font-weight:600;
+            cursor:pointer;
+            transition:.2s;
+        }
+        .feedback-mensagem .feedback-acoes .btn-ler {
+            background:#e3f2fd;
+            color:#0d47a1;
+        }
+        .feedback-mensagem .feedback-acoes .btn-ler:hover {
+            background:#bbdefb;
+        }
+        .feedback-mensagem .feedback-acoes .btn-apagar {
+            background:#ffebee;
+            color:#c62828;
+        }
+        .feedback-mensagem .feedback-acoes .btn-apagar:hover {
+            background:#ffcdd2;
+        }
+        .feedback-badge {
+            background:#d32f2f;
+            color:#fff;
+            font-size:.55rem;
+            font-weight:700;
+            padding:1px 6px;
+            border-radius:50px;
+            margin-left:4px;
+        }
+
+        /* Estilos dos logs */
+        .log-entry {
+            padding:6px 12px;
+            border-bottom:1px solid #f0f0f0;
+            font-size:.8rem;
+            display:flex;
+            justify-content:space-between;
+            flex-wrap:wrap;
+            gap:4px;
+        }
+        .log-entry .log-data {
+            color:#999;
+            font-size:.7rem;
+        }
+        .log-entry .log-msg {
+            color:#333;
+        }
+        .log-entry .log-usuario {
+            color:var(--cor-principal);
+            font-weight:600;
         }
     </style>
 </head>
@@ -1394,10 +1436,10 @@
     <div class="cards-row">
         <div class="card-moderno card-noticias" onclick="showSection('noticias')">
             <div class="card-icon">📰</div>
-            <div class="card-title">Notícias<br>em foco</div>
+            <div class="card-title">Em foco:<br>Notícias e Anúncios</div>
             <div class="card-sub">Fique atualizado</div>
         </div>
-        <div class="card-moderno card-comunidade" onclick="openModal('loginModal')">
+        <div class="card-moderno card-comunidade" onclick="openModal('registoModal')">
             <div class="card-icon">👥</div>
             <div class="card-title">Nossa<br>Comunidade</div>
             <div class="card-sub">Junte-se a nós</div>
@@ -1439,9 +1481,9 @@
                 <span class="icon"><i class="fas fa-eye"></i></span>
                 <div class="info"><div class="number" id="visitantesCount">0</div><div class="label">Visitantes</div></div>
             </div>
-            <div class="feedback-item" onclick="abrirModalFeedback('utilizadores')">
+            <div class="feedback-item" onclick="abrirModalFeedback('membros')">
                 <span class="icon"><i class="fas fa-users"></i></span>
-                <div class="info"><div class="number" id="membrosCount">0</div><div class="label">Utilizadores</div></div>
+                <div class="info"><div class="number" id="membrosCount">0</div><div class="label">Membros</div></div>
             </div>
             <div class="feedback-item" onclick="abrirModalFeedback('avaliacao')">
                 <span class="icon"><i class="fas fa-star"></i></span>
@@ -1496,38 +1538,35 @@
 </div>
 
 <!-- ============================================================
-     SECÇÃO NOTÍCIAS (PÚBLICO) - COMPONENTE ANEXO-1
+     SECÇÃO NOTÍCIAS (PÚBLICO) - COMPONENTE ATUALIZADO
      ============================================================ -->
 <div class="page-section" id="section-noticias">
     <div class="section-header" style="border-bottom: none; padding-bottom: 0;">
         <button class="btn-back" onclick="showSection('inicio')"><i class="fas fa-arrow-left"></i> Voltar</button>
-        <h2><span>Notícias</span> em Foco</h2>
+        <h2><span>Em foco:</span> Notícias e Anúncios</h2>
     </div>
     <div class="content-placeholder" style="padding: 0 0 30px 0; max-width: 100%; width: 100%;">
         <div id="scNewsComponent" class="sc-news-component">
-            <!-- O componente será renderizado via JavaScript -->
+            <!-- Renderizado via JavaScript -->
         </div>
     </div>
 </div>
 
-<!-- ====== MODAIS PÚBLICOS (NOTÍCIAS) ====== -->
-<div class="sc-news-modal" id="scNewsModal">
-    <div class="sc-news-modal-box" id="scNewsModalBox"></div>
-</div>
-
-<div class="sc-news-modal" id="scRestrictedModal">
-    <div class="sc-news-restricted">
-        <div class="sc-news-lock">🔐</div>
-        <h2>Conteúdo exclusivo da comunidade</h2>
-        <p>
-            Este anúncio contém informações reservadas
-            aos membros da comunidade StudyConnection.
-            <br><br>
-            Faça o seu registo para poder consultar
-            os detalhes completos.
-        </p>
-        <button class="sc-news-register" onclick="openModal('loginModal');closeScRestricted();">Solicitar registo</button>
-        <button class="sc-news-close-light" onclick="closeScRestricted()">Fechar</button>
+<!-- ====== MODAL DE ACESSO EXCLUSIVO (FILTROS) ====== -->
+<div class="sc-news-modal-acesso" id="scModalAcesso">
+    <div class="modal-box">
+        <div class="lock-icon">🔐</div>
+        <h2>Acesso Exclusivo para membros da nossa comunidade</h2>
+        <p>Ao fazer parte da comunidade StudyConnection, terá acesso a informações detalhadas, oportunidades exclusivas e poderá interagir com outros membros.</p>
+        <div class="vantagens">
+            <strong>🌍 Vantagens:</strong><br>
+            • Acesso a anúncios e informações completas<br>
+            • Networking com profissionais e estudantes<br>
+            • Participação em eventos e workshops<br>
+            • Conteúdo premium e oportunidades de parceria
+        </div>
+        <button class="btn-registar" onclick="closeModalAcesso(); openModal('registoModal');">Regista-se</button>
+        <button class="btn-fechar" onclick="closeModalAcesso()">Fechar</button>
     </div>
 </div>
 
@@ -1551,10 +1590,11 @@
         <div><h4><i class="fas fa-file-contract"></i> Termos e Condições</h4><p id="footerTermos">Carregando...</p></div>
         <div>
             <h4><i class="fas fa-comment-dots"></i> Fale Connosco</h4>
-            <form onsubmit="enviarFormulario(event)">
-                <input type="text" placeholder="Seu nome" required>
-                <input type="tel" placeholder="Seu contacto">
-                <input type="email" placeholder="Seu e-mail" required>
+            <form id="formFaleConnosco" onsubmit="enviarMensagemContacto(event)">
+                <input type="text" id="contactoNome" placeholder="Seu nome" required>
+                <input type="tel" id="contactoTelefone" placeholder="Seu contacto">
+                <input type="email" id="contactoEmail" placeholder="Seu e-mail" required>
+                <textarea id="contactoMensagem" placeholder="A sua mensagem..." rows="3" style="width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--cor-borda);background:var(--cor-fundo);color:var(--cor-texto);font-size:.85rem;resize:vertical;"></textarea>
                 <div class="checkbox-group"><input type="checkbox" id="concordoFooter" required><label for="concordoFooter">Concordo com os Termos</label></div>
                 <button type="submit" class="btn-enviar"><i class="fas fa-paper-plane"></i> Enviar</button>
             </form>
@@ -1562,13 +1602,13 @@
         <div>
             <h4><i class="fas fa-address-book"></i> Contactos</h4>
             <div class="social" id="redesSociais">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://facebook.com/StudyConnection" target="_blank"><i class="fab fa-facebook-f"></i></a>
                 <a href="#"><i class="fab fa-instagram"></i></a>
                 <a href="#"><i class="fab fa-tiktok"></i></a>
                 <a href="#"><i class="fab fa-x-twitter"></i></a>
                 <a href="#"><i class="fab fa-whatsapp"></i></a>
             </div>
-            <p style="margin-top:6px;"><i class="fas fa-envelope" style="color:var(--cor-principal);"></i> <span id="footerEmail">Carregando...</span></p>
+            <p style="margin-top:6px;"><i class="fas fa-envelope" style="color:var(--cor-principal);"></i> studyconnect_experimental@outlook.com</p>
             <p><i class="fas fa-phone" style="color:var(--cor-principal);"></i> <span id="footerTelefone">Carregando...</span></p>
         </div>
         <div>
@@ -1577,13 +1617,17 @@
             <a href="#" onclick="showSection('acerca')"><i class="fas fa-chevron-right" style="color:var(--cor-principal);font-size:.5rem;"></i> Acerca</a><br>
             <a href="#" onclick="showSection('termos')"><i class="fas fa-chevron-right" style="color:var(--cor-principal);font-size:.5rem;"></i> Termos</a><br>
             <a href="#" onclick="showSection('contactos')"><i class="fas fa-chevron-right" style="color:var(--cor-principal);font-size:.5rem;"></i> Contactos</a><br>
-            <a href="#" onclick="openModal('loginModal')"><i class="fas fa-chevron-right" style="color:var(--cor-principal);font-size:.5rem;"></i> Comunidade</a>
+            <a href="#" onclick="openModal('registoModal')"><i class="fas fa-chevron-right" style="color:var(--cor-principal);font-size:.5rem;"></i> Comunidade</a>
         </div>
     </div>
     <div class="footer-bottom"><p>&copy; 2026 Study Connection. Todos os direitos reservados.</p></div>
 </div>
 
-<!-- ====== MODAIS GERAIS ====== -->
+<!-- ============================================================
+     MODAIS GERAIS
+     ============================================================ -->
+
+<!-- MODAL LOGIN -->
 <div class="modal-overlay" id="loginModal">
     <div class="modal">
         <button class="close-modal" onclick="closeModal('loginModal')">✕</button>
@@ -1602,11 +1646,12 @@
     </div>
 </div>
 
+<!-- ====== MODAL REGISTO (ÚNICO) ====== -->
 <div class="modal-overlay" id="registoModal">
-    <div class="modal">
+    <div class="modal" style="max-width:550px;">
         <button class="close-modal" onclick="closeModal('registoModal')">✕</button>
         <h2><i class="fas fa-edit" style="color:var(--cor-principal);"></i> <span class="highlight">Regista-se</span></h2>
-        <p class="sub">Preencha o formulário para solicitar a sua adesão.</p>
+        <p class="sub">Escolha o tipo de registo e preencha os dados.</p>
         <div id="registoMessage" class="message-box"></div>
         <div class="form-group">
             <label>Como deseja registar-se?</label>
@@ -1615,14 +1660,16 @@
                 <label><input type="radio" name="tipoRegisto" value="membro" onchange="toggleTipoRegisto()"> 👤 Membro da Comunidade</label>
             </div>
         </div>
+        <!-- Campos específicos do Parceiro -->
         <div class="form-group" id="parceiroClassificacao">
             <label>Classificação do Parceiro</label>
-            <select id="tipoParceiro" onchange="atualizarCamposDinamicos()">
+            <select id="tipoParceiro" onchange="atualizarCamposParceiro()">
                 <option value="individual">Parceiro Individual</option>
                 <option value="institucional">Parceiro Institucional</option>
             </select>
         </div>
         <div id="dynamicRegistoFields"></div>
+        <!-- Campos comuns -->
         <div class="form-group"><label>E-mail *</label><input type="email" id="regEmail" placeholder="exemplo@estudante.com"></div>
         <div class="form-group"><label>Telefone / WhatsApp *</label><input type="tel" id="regTelefone" placeholder="+351 912 345 678"></div>
         <div class="form-group">
@@ -1640,10 +1687,45 @@
         <div class="form-group"><label>Cidade em Portugal *</label><input type="text" id="regCidade" placeholder="Ex: Lisboa, Porto..."></div>
         <div class="form-group"><label>Mensagem / Observações</label><textarea id="regMensagem" placeholder="Conte-nos mais sobre si..."></textarea></div>
         <button class="btn-primary" onclick="enviarRegisto()"><i class="fas fa-paper-plane"></i> Enviar Pedido</button>
-        <p style="font-size:.65rem;color:#888;text-align:center;margin-top:6px;">* Campos obrigatórios. Aguarde validação do administrador.</p>
+        <p style="font-size:.65rem;color:#888;text-align:center;margin-top:6px;">* Campos obrigatórios. Para membros, após o envio será redirecionado para o pagamento.</p>
     </div>
 </div>
 
+<!-- ====== MODAL PAGAMENTO (MEMBRO) - CORRIGIDO ====== -->
+<div class="modal-overlay" id="pagamentoComunidadeModal">
+    <div class="modal" style="max-width:500px;">
+        <button class="close-modal" onclick="closeModal('pagamentoComunidadeModal')">✕</button>
+        <h2><i class="fas fa-credit-card" style="color:var(--cor-principal);"></i> <span class="highlight">Pagamento</span></h2>
+        <p class="sub">Escolha o método de pagamento simulado para concluir o registo.</p>
+        <div id="pagamentoComInfo" style="background:#f5f5f5;padding:10px;border-radius:8px;margin:10px 0;text-align:center;font-weight:700;">
+            Valor a pagar: <span id="comValorPagamento">0.00</span> €
+        </div>
+        <div class="opcoes-pagamento" id="comOpcoesPagamento">
+            <!-- Preenchido via JavaScript com um <select> funcional -->
+        </div>
+        <button class="btn-primary" id="btnComSimular" onclick="simularPagamentoComunidade()" style="margin-top:10px;">
+            <i class="fas fa-check"></i> Confirmar pagamento
+        </button>
+        <button class="btn-secondary" onclick="closeModal('pagamentoComunidadeModal')" style="margin-top:6px;">Cancelar</button>
+    </div>
+</div>
+
+<!-- ====== MODAL COMPROVATIVO (MEMBRO) ====== -->
+<div class="modal-overlay" id="comprovativoComunidadeModal">
+    <div class="modal" style="max-width:450px;">
+        <button class="close-modal" onclick="closeModal('comprovativoComunidadeModal')">✕</button>
+        <h2><i class="fas fa-check-circle" style="color:#2e7d32;"></i> <span class="highlight">Comprovativo</span></h2>
+        <p class="sub">O seu registo foi concluído com sucesso. Guarde o código abaixo.</p>
+        <div style="background:#f5f5f5;padding:20px;border-radius:12px;margin:10px 0;">
+            <span id="comCodigoRegisto" class="codigo" style="font-size:2rem;font-weight:900;color:var(--cor-principal);letter-spacing:4px;background:#f5f5f5;padding:10px 20px;border-radius:10px;display:inline-block;font-family:'Courier New',monospace;">SC0000</span>
+        </div>
+        <p style="font-size:.85rem;color:#555;">Copie este código para criar a sua conta de utilizador.</p>
+        <button class="btn-primary" onclick="copiarCodigoComunidade()"><i class="fas fa-copy"></i> Copiar código</button>
+        <button class="btn-secondary" onclick="closeModal('comprovativoComunidadeModal')" style="margin-top:10px;">Fechar</button>
+    </div>
+</div>
+
+<!-- ====== MODAL CRIAR CONTA ====== -->
 <div class="modal-overlay" id="criarContaModal">
     <div class="modal">
         <button class="close-modal" onclick="closeModal('criarContaModal')">✕</button>
@@ -1659,6 +1741,30 @@
     </div>
 </div>
 
+<!-- ====== MODAL AVALIAÇÃO (NOVO) ====== -->
+<div class="modal-overlay" id="avaliacaoModal">
+    <div class="modal" style="max-width:400px;">
+        <button class="close-modal" onclick="closeModal('avaliacaoModal')">✕</button>
+        <h2><i class="fas fa-star" style="color:var(--cor-principal);"></i> <span class="highlight">Avalie-nos</span></h2>
+        <p class="sub">A sua opinião é muito importante para nós.</p>
+        <div id="avaliacaoMessage" class="message-box"></div>
+        <div class="form-group" style="text-align:center;margin:16px 0;">
+            <label style="font-size:14px;font-weight:700;margin-bottom:8px;display:block;">Nota (1-5 estrelas):</label>
+            <div style="font-size:36px;cursor:pointer;" id="estrelasAvaliacao">
+                <span onclick="definirNota(1)">☆</span>
+                <span onclick="definirNota(2)">☆</span>
+                <span onclick="definirNota(3)">☆</span>
+                <span onclick="definirNota(4)">☆</span>
+                <span onclick="definirNota(5)">☆</span>
+            </div>
+            <input type="hidden" id="notaAvaliacao" value="0">
+        </div>
+        <div class="form-group"><label>Comentário (opcional)</label><textarea id="comentarioAvaliacao" rows="3" placeholder="Deixe o seu comentário..."></textarea></div>
+        <button class="btn-primary" onclick="submeterAvaliacao()"><i class="fas fa-paper-plane"></i> Enviar Avaliação</button>
+    </div>
+</div>
+
+<!-- ====== OUTROS MODAIS (MANTIDOS) ====== -->
 <div class="modal-overlay" id="feedbackModal">
     <div class="modal">
         <button class="close-modal" onclick="closeModal('feedbackModal')">✕</button>
@@ -1813,7 +1919,7 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 
 // ============================================================
-// DADOS - TODOS OS 20 DISTRITOS E REGIÕES AUTÓNOMAS
+// DADOS - DISTRITOS E REGIÕES AUTÓNOMAS
 // ============================================================
 const dadosAdministrativos = {
     "Aveiro": { info: "Conhecido pela Ria de Aveiro e pelas praias da Costa Nova." },
@@ -1861,7 +1967,7 @@ const STATE = {
     paginas: {
         acerca: { titulo: 'Acerca', conteudo: '<p>Study Connection é uma plataforma inovadora que conecta estudantes, profissionais e instituições da CPLP.</p>' },
         termos: { titulo: 'Termos', conteudo: '<p>Termos e Condições de utilização da plataforma Study Connection.</p>' },
-        contactos: { titulo: 'Contactos', conteudo: '<p><strong>E-mail:</strong> geral@studyconnection.pt</p><p><strong>Telefone:</strong> +351 210 123 456</p>' }
+        contactos: { titulo: 'Contactos', conteudo: '<p><strong>E-mail:</strong> studyconnect_experimental@outlook.com</p><p><strong>Telefone:</strong> +351 210 123 456</p>' }
     },
     noticias: [],
     utilizadores: [],
@@ -1875,9 +1981,11 @@ const STATE = {
 };
 const ADMIN_CREDS = { email: 'admin@sc.com', senha: '123456' };
 let codigoValidacaoAtual = '';
+let pedidoMembroAtual = null; // para pagamento
+let notaSelecionada = 0; // para avaliação
 
 // ============================================================
-// MENU LATERAL
+// FUNÇÕES DE UTILIDADE E INICIALIZAÇÃO
 // ============================================================
 function toggleMenu() {
     document.getElementById('hamburgerBtn').classList.toggle('active');
@@ -1895,23 +2003,20 @@ document.getElementById('hamburgerBtn').addEventListener('click', toggleMenu);
 document.getElementById('overlayMenu').addEventListener('click', fecharMenu);
 document.addEventListener('keydown', function(e) { if (e.key === 'Escape') fecharMenu(); });
 
-// ============================================================
-// INICIALIZAÇÃO
-// ============================================================
 async function init() {
     STATE.distritosInfo = {};
     for (let nome in dadosAdministrativos) {
         STATE.distritosInfo[nome] = { info: dadosAdministrativos[nome].info };
     }
-    
     try { await carregarDadosIniciais(); } catch(e) { carregarDadosLocais(); }
     carregarServicosCards();
-    toggleTipoRegisto();
+    toggleTipoRegisto(); // prepara campos iniciais
     atualizarBadges();
     atualizarIndicadores();
     carregarConteudosHome();
     iniciarSlideshow();
-    renderizarNoticiasPublicas(); // renderiza o componente público
+    renderizarNoticiasPublicas();
+    contarVisitantes();
 }
 
 async function carregarDadosIniciais() {
@@ -1925,11 +2030,7 @@ async function carregarDadosIniciais() {
         STATE.utilizadores = usersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch(e) {}
     try {
         const distSnap = await db.collection('distritos').get();
-        distSnap.forEach(doc => { 
-            if (STATE.distritosInfo[doc.id]) {
-                STATE.distritosInfo[doc.id] = doc.data();
-            }
-        });
+        distSnap.forEach(doc => { if (STATE.distritosInfo[doc.id]) STATE.distritosInfo[doc.id] = doc.data(); });
     } catch(e) {}
     try { const codSnap = await db.collection('codigos').get();
         STATE.codigos = codSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch(e) {}
@@ -1937,7 +2038,16 @@ async function carregarDadosIniciais() {
         STATE.servicosSolicitados = servSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch(e) {}
     try { const pagesSnap = await db.collection('paginas').get();
         pagesSnap.forEach(doc => { if (STATE.paginas[doc.id]) STATE.paginas[doc.id].conteudo = doc.data().conteudo; }); } catch(e) {}
-    carregarNoticias();
+    try { const logsSnap = await db.collection('logs').orderBy('timestamp', 'desc').limit(50).get();
+        STATE.logs = logsSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })); } catch(e) {}
+    try {
+        const statsSnap = await db.collection('estatisticas').doc('geral').get();
+        if (statsSnap.exists) {
+            const data = statsSnap.data();
+            STATE.estatisticas.visitantes = data.visitantes || 0;
+            STATE.estatisticas.avaliacao = data.avaliacao || 0;
+        }
+    } catch(e) {}
     atualizarIndicadores();
     atualizarBadgeRegistos();
     atualizarBadgeNotificacoes();
@@ -1950,25 +2060,57 @@ function carregarDadosLocais() {
     STATE.utilizadores = [];
     STATE.codigos = [];
     STATE.servicosSolicitados = [];
-    carregarNoticias();
+    STATE.logs = [];
     atualizarIndicadores();
     atualizarBadgeRegistos();
     atualizarBadges();
 }
 
 // ============================================================
-// SLIDESHOW
+// CONTAR VISITANTES
+// ============================================================
+async function contarVisitantes() {
+    try {
+        const docRef = db.collection('estatisticas').doc('geral');
+        await docRef.update({ visitantes: firebase.firestore.FieldValue.increment(1) });
+    } catch(e) {
+        try { await db.collection('estatisticas').doc('geral').set({ visitantes: 1, avaliacao: 0 }); } catch(err) {}
+    }
+}
+
+// ============================================================
+// ATUALIZAR INDICADORES (dinâmicos)
+// ============================================================
+function atualizarIndicadores() {
+    const visitantes = STATE.estatisticas.visitantes || 0;
+    document.getElementById('visitantesCount').textContent = visitantes;
+
+    const membros = STATE.utilizadores.filter(u => u.tipo === 'membro' && u.ativo !== false).length;
+    document.getElementById('membrosCount').textContent = membros;
+    STATE.estatisticas.membros = membros;
+
+    const parceiros = STATE.utilizadores.filter(u => u.tipo === 'parceiro' && u.ativo !== false).length;
+    document.getElementById('parceirosCount').textContent = parceiros;
+    STATE.estatisticas.parceiros = parceiros;
+
+    const avaliacao = STATE.estatisticas.avaliacao || 0;
+    document.getElementById('avaliacaoValor').textContent = avaliacao.toFixed(1);
+    const estrelas = Math.round(avaliacao);
+    document.getElementById('avaliacaoStars').textContent = '⭐'.repeat(estrelas) + '☆'.repeat(5 - estrelas);
+}
+
+// ============================================================
+// SLIDESHOW (MANTIDO)
 // ============================================================
 function iniciarSlideshow() {
     const slides = [
-        { imagem: "https://i.postimg.cc/yD9sttLv/imagem.jpg", distrito: "Lisboa" },
-        { imagem: "https://i.postimg.cc/McCRxCSC/imagem.jpg", distrito: "Porto" },
-        { imagem: "https://i.postimg.cc/XGgw82Mn/imagem.jpg", distrito: "Coimbra" },
-        { imagem: "https://i.postimg.cc/S2VM8J8Y/imagem.jpg", distrito: "Açores" }
+        { imagem: "https://i.postimg.cc/fTThcDnh/copilot-image-1787313755938.jpg", distrito: "Lisboa" },
+        { imagem: "https://i.postimg.cc/Zq6gkMtQ/copilot-image-1787313765496.jpg", distrito: "Porto" },
+        { imagem: "https://i.postimg.cc/rFbYDkqN/copilot-image-1787314363553.jpg", distrito: "Coimbra" },
+        { imagem: "https://i.postimg.cc/pdQ0c5zk/copilot-image-1787317708196.jpg", distrito: "Açores" }
     ];
     STATE.slides = slides;
     STATE.currentSlide = 0;
-
     const container = document.getElementById('heroSlideshow');
     container.querySelectorAll('.slide').forEach(el => el.remove());
     slides.forEach((slide, index) => {
@@ -1978,20 +2120,16 @@ function iniciarSlideshow() {
         div.dataset.distrito = slide.distrito;
         container.appendChild(div);
     });
-
     atualizarCard(0);
     construirDots();
-
     document.getElementById('slidePrev').onclick = function() { navegarSlide(-1); };
     document.getElementById('slideNext').onclick = function() { navegarSlide(1); };
     document.getElementById('slideCard').onclick = function() {
         const distrito = this.dataset.distrito;
         if (distrito) abrirModalDistrito(distrito);
     };
-
     iniciarCicloAutomatico();
 }
-
 function navegarSlide(direcao) {
     if (STATE.slides.length === 0) return;
     STATE.currentSlide = (STATE.currentSlide + direcao + STATE.slides.length) % STATE.slides.length;
@@ -2000,13 +2138,11 @@ function navegarSlide(direcao) {
     atualizarCard(STATE.currentSlide);
     reiniciarProgresso();
 }
-
 function atualizarSlideAtivo() {
     document.querySelectorAll('.hero-slideshow .slide').forEach((el, idx) => {
         el.classList.toggle('active', idx === STATE.currentSlide);
     });
 }
-
 function atualizarCard(index) {
     const slide = STATE.slides[index];
     if (!slide) return;
@@ -2016,7 +2152,6 @@ function atualizarCard(index) {
         card.dataset.distrito = slide.distrito;
     }
 }
-
 function construirDots() {
     const dotsContainer = document.getElementById('slideDots');
     dotsContainer.innerHTML = '';
@@ -2027,7 +2162,6 @@ function construirDots() {
         dotsContainer.appendChild(dot);
     });
 }
-
 function irParaSlide(index) {
     STATE.currentSlide = index;
     atualizarSlideAtivo();
@@ -2035,7 +2169,6 @@ function irParaSlide(index) {
     atualizarCard(index);
     reiniciarProgresso();
 }
-
 function iniciarCicloAutomatico() {
     if (STATE.slideInterval) clearInterval(STATE.slideInterval);
     STATE.slideInterval = setInterval(() => {
@@ -2044,7 +2177,6 @@ function iniciarCicloAutomatico() {
     }, STATE.slideDuration);
     iniciarProgresso();
 }
-
 function iniciarProgresso() {
     if (STATE.progressInterval) clearInterval(STATE.progressInterval);
     STATE.progressWidth = 0;
@@ -2061,7 +2193,6 @@ function iniciarProgresso() {
         barra.style.width = STATE.progressWidth + '%';
     }, 100);
 }
-
 function reiniciarProgresso() {
     STATE.progressWidth = 0;
     document.getElementById('slideProgress').style.width = '0%';
@@ -2073,7 +2204,7 @@ function reiniciarProgresso() {
 }
 
 // ============================================================
-// PESQUISA
+// PESQUISA (MANTIDA)
 // ============================================================
 function abrirDropdownPesquisa() {
     clearTimeout(dropdownTimeout);
@@ -2110,7 +2241,7 @@ function executarGuiaInput() {
 }
 
 // ============================================================
-// MODAL DISTRITO
+// MODAL DISTRITO (MANTIDA)
 // ============================================================
 function abrirModalDistrito(distrito) {
     if (!distrito) return;
@@ -2127,7 +2258,6 @@ function abrirModalSelecionarDistrito() {
     let optionsHtml = distritos.map(d => `<option value="${d}">${d}</option>`).join('');
     const existing = document.getElementById('modalSelecionarDistrito');
     if (existing) existing.remove();
-    
     const modalHTML = `
         <div class="modal-overlay active" id="modalSelecionarDistrito" style="z-index:2100;display:flex;">
             <div class="modal" style="max-width:500px;">
@@ -2202,45 +2332,22 @@ function carregarPagina(pagina) {
     const container = document.getElementById('conteudo' + pagina.charAt(0).toUpperCase() + pagina.slice(1));
     if (container && STATE.paginas[pagina]) { container.innerHTML = STATE.paginas[pagina].conteudo; }
 }
-
-// Notícias públicas - mantida para compatibilidade (agora usando o componente)
-function carregarNoticias() {
-    // O componente público usa STATE.noticias diretamente
-}
-
+function carregarNoticias() {}
 function carregarConteudosHome() {
     carregarPagina('acerca');
     carregarPagina('termos');
     carregarPagina('contactos');
     document.getElementById('footerTermos').textContent = STATE.paginas.termos.conteudo.replace(/<[^>]*>/g, '').slice(0, 200) + '...';
-    const emailMatch = STATE.paginas.contactos.conteudo.match(/geral@[a-z]+\.pt/);
-    if (emailMatch) document.getElementById('footerEmail').textContent = emailMatch[0];
-    const telefoneMatch = STATE.paginas.contactos.conteudo.match(/\+351 \d{9}/);
-    if (telefoneMatch) document.getElementById('footerTelefone').textContent = telefoneMatch[0];
-}
-
-function atualizarIndicadores() {
-    STATE.estatisticas.visitantes = Math.floor(Math.random() * 1000) + 100;
-    const ativos = STATE.utilizadores.filter(u => u.ativo);
-    STATE.estatisticas.membros = ativos.filter(u => u.tipo === 'membro').length;
-    STATE.estatisticas.parceiros = ativos.filter(u => u.tipo === 'parceiro').length;
-    STATE.estatisticas.avaliacao = (Math.random() * 1.5 + 3.5);
-    document.getElementById('visitantesCount').textContent = STATE.estatisticas.visitantes;
-    document.getElementById('membrosCount').textContent = STATE.estatisticas.membros;
-    document.getElementById('parceirosCount').textContent = STATE.estatisticas.parceiros;
-    document.getElementById('avaliacaoValor').textContent = STATE.estatisticas.avaliacao.toFixed(1);
-    const estrelas = Math.round(STATE.estatisticas.avaliacao);
-    document.getElementById('avaliacaoStars').textContent = '⭐'.repeat(estrelas) + '☆'.repeat(5 - estrelas);
 }
 
 function atualizarBadges() {
-    const pendentes = STATE.pedidos.filter(p => p.status === 'pendente').length;
+    const pendentes = STATE.pedidos.filter(p => p.status === 'pendente' && p.tipo === 'parceiro').length;
     document.querySelectorAll('#badgeSolicitacoesM, #badgeSolicitacoesD').forEach(el => { if (el) el.textContent = pendentes; });
     const servPendentes = STATE.servicosSolicitados.filter(s => s.status === 'pendente').length;
     document.querySelectorAll('#badgeServicosSolicitadosM, #badgeServicosSolicitadosD').forEach(el => { if (el) el.textContent = servPendentes; });
 }
 function atualizarBadgeRegistos() {
-    const pendentes = STATE.pedidos.filter(p => p.status === 'pendente').length;
+    const pendentes = STATE.pedidos.filter(p => p.status === 'pendente' && p.tipo === 'parceiro').length;
     document.querySelectorAll('#badgeRegistos, #badgeRegistosM, #badgeRegistosD').forEach(el => { if (el) el.textContent = pendentes; });
 }
 function atualizarBadgeNotificacoes() {
@@ -2249,19 +2356,107 @@ function atualizarBadgeNotificacoes() {
 }
 
 function abrirModalFeedback(tipo) {
-    const titulos = { 'visitantes': 'Visitantes', 'utilizadores': 'Utilizadores', 'avaliacao': 'Avaliação', 'parceiros': 'Parceiros' };
+    const titulos = { 'visitantes': 'Visitantes', 'membros': 'Membros', 'avaliacao': 'Avaliação', 'parceiros': 'Parceiros' };
     document.getElementById('feedbackTitulo').textContent = titulos[tipo] || 'Indicador';
+    // Se for avaliação, abrir o modal de avaliação em vez do genérico
+    if (tipo === 'avaliacao') {
+        abrirModalAvaliacao();
+        return;
+    }
     openModal('feedbackModal');
 }
 
-function enviarFormulario(e) {
-    e.preventDefault();
-    alert('✅ Mensagem enviada com sucesso!');
-    e.target.reset();
+function abrirModalComunidade() {
+    openModal('registoModal');
 }
 
 // ============================================================
-// SERVIÇOS
+// AVALIAÇÃO - FUNCIONALIDADE NOVA
+// ============================================================
+function abrirModalAvaliacao() {
+    notaSelecionada = 0;
+    document.getElementById('notaAvaliacao').value = 0;
+    document.getElementById('comentarioAvaliacao').value = '';
+    atualizarEstrelas();
+    openModal('avaliacaoModal');
+}
+
+function definirNota(nota) {
+    notaSelecionada = nota;
+    document.getElementById('notaAvaliacao').value = nota;
+    atualizarEstrelas();
+}
+
+function atualizarEstrelas() {
+    const spans = document.querySelectorAll('#estrelasAvaliacao span');
+    spans.forEach((span, idx) => {
+        if (idx < notaSelecionada) span.textContent = '★';
+        else span.textContent = '☆';
+    });
+}
+
+function submeterAvaliacao() {
+    if (notaSelecionada === 0) {
+        alert('⚠️ Por favor, selecione uma nota.');
+        return;
+    }
+    const comentario = document.getElementById('comentarioAvaliacao').value.trim();
+    mostrarProgresso('A submeter...', 'A enviar avaliação...', 1000);
+    db.collection('avaliacoes').add({
+        nota: notaSelecionada,
+        comentario: comentario,
+        data: new Date().toISOString()
+    }).then(() => {
+        fecharProgresso();
+        alert('✅ Avaliação enviada com sucesso! Obrigado.');
+        closeModal('avaliacaoModal');
+        // Atualizar média
+        db.collection('avaliacoes').get().then(snapshot => {
+            if (!snapshot.empty) {
+                const soma = snapshot.docs.reduce((acc, doc) => acc + (doc.data().nota || 0), 0);
+                const media = soma / snapshot.size;
+                STATE.estatisticas.avaliacao = media;
+                // Atualizar documento de estatísticas
+                db.collection('estatisticas').doc('geral').set({ avaliacao: media }, { merge: true }).catch(() => {});
+                atualizarIndicadores();
+            }
+        });
+    }).catch(() => {
+        fecharProgresso();
+        alert('❌ Erro ao enviar avaliação.');
+    });
+}
+
+// ============================================================
+// RODAPÉ - ENVIAR MENSAGEM
+// ============================================================
+function enviarMensagemContacto(e) {
+    e.preventDefault();
+    const nome = document.getElementById('contactoNome').value.trim();
+    const telefone = document.getElementById('contactoTelefone').value.trim();
+    const email = document.getElementById('contactoEmail').value.trim();
+    const mensagem = document.getElementById('contactoMensagem').value.trim();
+    if (!nome || !email || !mensagem) {
+        alert('⚠️ Preencha todos os campos obrigatórios.');
+        return;
+    }
+    mostrarProgresso('A enviar...', 'A guardar a sua mensagem...', 1500);
+    db.collection('mensagens_contacto').add({
+        nome, telefone, email, mensagem,
+        lida: false,
+        data: new Date().toISOString()
+    }).then(() => {
+        fecharProgresso();
+        alert('✅ Mensagem enviada com sucesso!');
+        document.getElementById('formFaleConnosco').reset();
+    }).catch(() => {
+        fecharProgresso();
+        alert('❌ Erro ao enviar mensagem.');
+    });
+}
+
+// ============================================================
+// SERVIÇOS (MANTIDOS)
 // ============================================================
 function carregarServicosCards() {
     const container = document.getElementById('servicosCards');
@@ -2283,7 +2478,6 @@ function carregarServicosCards() {
     const firstCard = container.querySelector('.card-servico');
     if (firstCard) { firstCard.classList.add('active'); mostrarServicoPorChave(firstCard.dataset.chave); }
 }
-
 function mostrarServicoPorChave(chave) {
     const servico = servicosData[chave];
     const resultado = document.getElementById('resultadoServicos');
@@ -2291,7 +2485,6 @@ function mostrarServicoPorChave(chave) {
     let lista = servico.itens.map(item => `<li onclick="abrirModalServico('${item}')"><i class="fas fa-chevron-right" style="color:var(--cor-principal);"></i> ${item}</li>`).join('');
     resultado.innerHTML = `<div class="card"><h2>${servico.icone} ${servico.titulo}</h2><p class="descricao">${servico.descricao}</p><h4><i class="fas fa-list" style="color:var(--cor-principal);"></i> Serviços disponíveis:</h4><ul class="lista-servicos">${lista}</ul><button class="btn-solicitar" onclick="abrirModalServico('${servico.titulo}')"><i class="fas fa-paper-plane"></i> Solicitar Serviço</button></div>`;
 }
-
 function abrirPaginaServicos() {
     document.getElementById('paginaInicial').style.display = 'none';
     document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
@@ -2304,7 +2497,6 @@ function fecharPaginaServicos() {
     document.getElementById('servicosPage').classList.remove('active');
     document.getElementById('paginaInicial').style.display = 'flex';
 }
-
 let servicoAtual = "";
 function abrirModalServico(nome) {
     servicoAtual = nome;
@@ -2325,7 +2517,6 @@ function solicitarServico() {
         fecharModalServico();
     }).catch(() => { fecharProgresso(); alert("❌ Erro ao enviar solicitação."); });
 }
-
 async function adicionarServicoSolicitadoFirebase(servico) {
     try {
         const docRef = await db.collection('servicosSolicitados').add(servico);
@@ -2395,81 +2586,49 @@ function entrarAdmin(email) {
     document.getElementById('adminAvatarMobile').textContent = email.charAt(0).toUpperCase();
     document.getElementById('adminAvatarDesktop').textContent = email.charAt(0).toUpperCase();
     adminView('dashboard');
+    adicionarLog('admin', 'Login', `Admin ${email} entrou no painel`);
 }
 
-async function enviarRegisto() {
-    const tipo = document.querySelector('input[name="tipoRegisto"]:checked');
-    const msg = document.getElementById('registoMessage');
-    if (!tipo) return;
-    let dados = {}, nome = '';
-    if (tipo.value === 'parceiro') {
-        const subTipo = document.getElementById('tipoParceiro').value;
-        dados.subtipo = subTipo;
-        if (subTipo === 'individual') {
-            nome = document.getElementById('regNome')?.value.trim();
-            dados.cedula = document.getElementById('regCedula')?.value.trim();
-            dados.especialidade = document.getElementById('regEspecialidade')?.value;
-            if (!nome || !dados.cedula || !dados.especialidade) { msg.className = 'message-box warning show'; msg.textContent = '⚠️ Preencha todos os campos.'; return; }
-        } else {
-            nome = document.getElementById('regRazaoSocial')?.value.trim();
-            dados.nif = document.getElementById('regNif')?.value.trim();
-            dados.tipoInstituicao = document.getElementById('regTipoInstituicao')?.value;
-            if (!nome || !dados.nif || !dados.tipoInstituicao) { msg.className = 'message-box warning show'; msg.textContent = '⚠️ Preencha todos os campos.'; return; }
-        }
-    } else {
-        nome = document.getElementById('regNome')?.value.trim();
-        dados.dataNasc = document.getElementById('regDataNasc')?.value;
-        dados.nacionalidade = document.getElementById('regNacionalidade')?.value;
-        if (!nome || !dados.dataNasc || !dados.nacionalidade) { msg.className = 'message-box warning show'; msg.textContent = '⚠️ Preencha todos os campos.'; return; }
-    }
-    const email = document.getElementById('regEmail').value.trim();
-    const telefone = document.getElementById('regTelefone').value.trim();
-    const pais = document.getElementById('regPais').value;
-    const cidade = document.getElementById('regCidade').value.trim();
-    if (!email || !telefone || !pais || !cidade) { msg.className = 'message-box warning show'; msg.textContent = '⚠️ Preencha todos os campos.'; return; }
-    const pedido = { tipo: tipo.value, subtipo: tipo.value === 'parceiro' ? dados.subtipo : null, nome, email, telefone, pais, cidade, dados, status: 'pendente', data: new Date().toISOString() };
-    mostrarProgresso('A enviar pedido...', 'A submeter o seu registo...', 1500);
-    try {
-        await adicionarPedidoFirebase(pedido);
-        fecharProgresso();
-        msg.className = 'message-box success show';
-        msg.textContent = '✅ Pedido enviado com sucesso. Aguarde validação do Administrador.';
-        setTimeout(() => { closeModal('registoModal'); msg.className = 'message-box'; msg.textContent = ''; }, 4000);
-    } catch (error) {
-        fecharProgresso();
-        msg.className = 'message-box warning show';
-        msg.textContent = '❌ Erro ao enviar pedido.';
-    }
-}
-
-async function adicionarPedidoFirebase(pedido) {
-    try {
-        const docRef = await db.collection('pedidos').add(pedido);
-        STATE.pedidos.push({ id: docRef.id, ...pedido });
-        atualizarBadgeRegistos();
-        atualizarBadges();
-        await db.collection('notificacoes').add({ tipo: 'pedido', mensagem: `Novo pedido de ${pedido.nome}`, data: new Date().toISOString(), lida: false });
-        return docRef;
-    } catch (error) { console.error('Erro:', error); throw error; }
-}
-
+// ============================================================
+// REGISTO (ÚNICO - PARCEIRO/MEMBRO)
+// ============================================================
 function toggleTipoRegisto() {
     const tipo = document.querySelector('input[name="tipoRegisto"]:checked');
     const parceiroDiv = document.getElementById('parceiroClassificacao');
     if (tipo && tipo.value === 'parceiro') {
         parceiroDiv.style.display = 'block';
-        atualizarCamposDinamicos();
+        atualizarCamposParceiro();
     } else {
         parceiroDiv.style.display = 'none';
-        document.getElementById('dynamicRegistoFields').innerHTML = `
-            <div class="form-group"><label>Nome completo *</label><input type="text" id="regNome" placeholder="Ex: João Silva"></div>
-            <div class="form-group"><label>Data de Nascimento *</label><input type="date" id="regDataNasc"></div>
-            <div class="form-group"><label>Nacionalidade *</label><select id="regNacionalidade"><option value="">Selecione...</option><option value="Angola">Angola</option><option value="Brasil">Brasil</option><option value="Cabo Verde">Cabo Verde</option><option value="Moçambique">Moçambique</option><option value="Portugal">Portugal</option></select></div>
+        // Campos para membro da comunidade
+        const container = document.getElementById('dynamicRegistoFields');
+        container.innerHTML = `
+            <div class="form-group"><label>Nome completo *</label><input type="text" id="regMembroNome" placeholder="Ex: João Silva"></div>
+            <div class="form-group"><label>Data de nascimento *</label><input type="date" id="regMembroDataNasc"></div>
+            <div class="form-group"><label>Nº de documento *</label><input type="text" id="regMembroDoc" placeholder="Ex: BI 12345678"></div>
+            <div class="form-group"><label>Validade do documento *</label><input type="date" id="regMembroValidade"></div>
+            <div class="form-group"><label>Nacionalidade *</label><input type="text" id="regMembroNacionalidade" placeholder="Ex: Portuguesa"></div>
+            <div class="form-group"><label>Nível de acesso *</label><select id="regMembroNivel" onchange="toggleDistritoMembro()"><option value="Basico">Básico</option><option value="Medio">Médio</option><option value="Premium">Premium</option></select></div>
+            <div class="form-group" id="distritoMembroGroup" style="display:none;">
+                <label>Distrito / Região Autónoma *</label>
+                <select id="regMembroDistrito">
+                    <option value="">Selecione...</option>
+                    ${Object.keys(dadosAdministrativos).map(d => `<option value="${d}">${d}</option>`).join('')}
+                </select>
+            </div>
         `;
+        toggleDistritoMembro();
     }
 }
 
-function atualizarCamposDinamicos() {
+function toggleDistritoMembro() {
+    const nivel = document.getElementById('regMembroNivel').value;
+    const div = document.getElementById('distritoMembroGroup');
+    if (nivel === 'Basico') div.style.display = 'block';
+    else div.style.display = 'none';
+}
+
+function atualizarCamposParceiro() {
     const tipo = document.querySelector('input[name="tipoRegisto"]:checked');
     if (!tipo || tipo.value !== 'parceiro') return;
     const subTipo = document.getElementById('tipoParceiro').value;
@@ -2489,8 +2648,276 @@ function atualizarCamposDinamicos() {
     }
 }
 
+async function enviarRegisto() {
+    const tipo = document.querySelector('input[name="tipoRegisto"]:checked');
+    const msg = document.getElementById('registoMessage');
+    if (!tipo) return;
+    let dados = {}, nome = '';
+    
+    // Campos comuns
+    const email = document.getElementById('regEmail').value.trim();
+    const telefone = document.getElementById('regTelefone').value.trim();
+    const pais = document.getElementById('regPais').value;
+    const cidade = document.getElementById('regCidade').value.trim();
+    
+    if (tipo.value === 'parceiro') {
+        // Parceiro
+        const subTipo = document.getElementById('tipoParceiro').value;
+        dados.subtipo = subTipo;
+        if (subTipo === 'individual') {
+            nome = document.getElementById('regNome')?.value.trim();
+            dados.cedula = document.getElementById('regCedula')?.value.trim();
+            dados.especialidade = document.getElementById('regEspecialidade')?.value;
+            if (!nome || !dados.cedula || !dados.especialidade) { msg.className = 'message-box warning show'; msg.textContent = '⚠️ Preencha todos os campos.'; return; }
+        } else {
+            nome = document.getElementById('regRazaoSocial')?.value.trim();
+            dados.nif = document.getElementById('regNif')?.value.trim();
+            dados.tipoInstituicao = document.getElementById('regTipoInstituicao')?.value;
+            if (!nome || !dados.nif || !dados.tipoInstituicao) { msg.className = 'message-box warning show'; msg.textContent = '⚠️ Preencha todos os campos.'; return; }
+        }
+        if (!email || !telefone || !pais || !cidade) { msg.className = 'message-box warning show'; msg.textContent = '⚠️ Preencha todos os campos.'; return; }
+        
+        const pedido = { tipo: 'parceiro', subtipo: subTipo, nome, email, telefone, pais, cidade, dados, status: 'pendente', data: new Date().toISOString() };
+        mostrarProgresso('A enviar pedido...', 'A submeter o seu registo...', 1500);
+        try {
+            await adicionarPedidoFirebase(pedido);
+            fecharProgresso();
+            msg.className = 'message-box success show';
+            msg.textContent = '✅ Pedido enviado com sucesso. Aguarde validação do Administrador.';
+            setTimeout(() => { closeModal('registoModal'); msg.className = 'message-box'; msg.textContent = ''; }, 4000);
+            adicionarLog('admin', 'Novo pedido parceiro', `Pedido de ${nome}`);
+        } catch (error) {
+            fecharProgresso();
+            msg.className = 'message-box warning show';
+            msg.textContent = '❌ Erro ao enviar pedido.';
+        }
+    } else {
+        // Membro da comunidade
+        nome = document.getElementById('regMembroNome')?.value.trim();
+        dados.dataNasc = document.getElementById('regMembroDataNasc')?.value;
+        dados.documento = document.getElementById('regMembroDoc')?.value.trim();
+        dados.validadeDoc = document.getElementById('regMembroValidade')?.value;
+        dados.nacionalidade = document.getElementById('regMembroNacionalidade')?.value.trim();
+        dados.nivelAcesso = document.getElementById('regMembroNivel')?.value;
+        dados.distrito = document.getElementById('regMembroDistrito')?.value;
+        if (!nome || !dados.dataNasc || !dados.documento || !dados.validadeDoc || !dados.nacionalidade || !dados.nivelAcesso) {
+            msg.className = 'message-box warning show'; msg.textContent = '⚠️ Preencha todos os campos.'; return;
+        }
+        if (dados.nivelAcesso === 'Basico' && !dados.distrito) { msg.className = 'message-box warning show'; msg.textContent = '⚠️ Selecione o Distrito.'; return; }
+        if (!email || !telefone || !pais || !cidade) { msg.className = 'message-box warning show'; msg.textContent = '⚠️ Preencha todos os campos.'; return; }
+        
+        mostrarProgresso('A enviar solicitação...', 'A submeter o seu registo...', 1500);
+        const dadosCompletos = {
+            nome, dataNasc: dados.dataNasc, numDoc: dados.documento, validadeDoc: dados.validadeDoc,
+            nacionalidade: dados.nacionalidade, nivelAcesso: dados.nivelAcesso,
+            distrito: dados.distrito || null, email, telefone, pais, cidade,
+            dataSolicitacao: new Date().toISOString(),
+            tipo: 'membro', status: 'pendente_pagamento'
+        };
+        try {
+            const docRef = await db.collection('solicitacoes_comunidade').add(dadosCompletos);
+            fecharProgresso();
+            closeModal('registoModal');
+            abrirPagamentoComunidade(docRef.id, dadosCompletos);
+            adicionarLog('comunidade', 'Nova solicitação membro', `Solicitação de ${nome}`);
+        } catch (error) {
+            fecharProgresso();
+            msg.className = 'message-box warning show';
+            msg.textContent = '❌ Erro ao enviar pedido.';
+        }
+    }
+}
+
+async function adicionarPedidoFirebase(pedido) {
+    try {
+        const docRef = await db.collection('pedidos').add(pedido);
+        STATE.pedidos.push({ id: docRef.id, ...pedido });
+        atualizarBadgeRegistos();
+        atualizarBadges();
+        await db.collection('notificacoes').add({ tipo: 'pedido', mensagem: `Novo pedido de ${pedido.nome}`, data: new Date().toISOString(), lida: false });
+        return docRef;
+    } catch (error) { console.error('Erro:', error); throw error; }
+}
+
 // ============================================================
-// CRIAÇÃO DE CONTA
+// PAGAMENTO MEMBRO (FLUXO) - CORRIGIDO
+// ============================================================
+const niveisValores = {
+    Basico: { EUR: 5, AOA: 9800, BRL: 55, CVE: 1100, MZN: 680, GNF: 6800, STN: 240 },
+    Medio: { EUR: 15, AOA: 24500, BRL: 140, CVE: 2750, MZN: 1700, GNF: 17000, STN: 600 },
+    Premium: { EUR: 30, AOA: 49000, BRL: 280, CVE: 5500, MZN: 3400, GNF: 34000, STN: 1200 }
+};
+const paisesCPLP = {
+    'Angola': { moeda: 'AOA', simbolo: 'Kz' },
+    'Brasil': { moeda: 'BRL', simbolo: 'R$' },
+    'Cabo Verde': { moeda: 'CVE', simbolo: 'Esc' },
+    'Moçambique': { moeda: 'MZN', simbolo: 'MT' },
+    'Guiné-Bissau': { moeda: 'GNF', simbolo: 'FG' },
+    'São Tomé e Príncipe': { moeda: 'STN', simbolo: 'Db' },
+    'Portugal': { moeda: 'EUR', simbolo: '€' }
+};
+
+function abrirPagamentoComunidade(docId, dados) {
+    const nivel = dados.nivelAcesso;
+    const pais = dados.pais;
+    const moedaInfo = paisesCPLP[pais] || { moeda: 'EUR', simbolo: '€' };
+    const valores = niveisValores[nivel] || niveisValores.Basico;
+    const valorMoeda = valores[moedaInfo.moeda] || valores.EUR;
+    const valorFormatado = `${moedaInfo.simbolo} ${valorMoeda.toFixed(2)}`;
+
+    // 🔥 CONSTRUIR O SELECT COM AS OPÇÕES
+    let optionsHtml = '';
+    if (pais === 'Portugal') {
+        optionsHtml = `
+            <option value="multibanco">🏦 Multibanco</option>
+            <option value="mbway">📱 MB Way</option>
+            <option value="cartao">💳 Cartão de Crédito</option>
+        `;
+    } else if (pais === 'Angola') {
+        optionsHtml = `
+            <option value="multicaixa">🏦 Multicaixa Express</option>
+            <option value="cartao">💳 Cartão</option>
+        `;
+    } else if (pais === 'Brasil') {
+        optionsHtml = `
+            <option value="pix">📱 Pix</option>
+            <option value="cartao">💳 Cartão</option>
+        `;
+    } else if (pais === 'Cabo Verde') {
+        optionsHtml = `
+            <option value="tpa">🏦 TPA</option>
+            <option value="cartao">💳 Cartão</option>
+        `;
+    } else if (pais === 'Moçambique') {
+        optionsHtml = `
+            <option value="mpesa">📱 M-Pesa</option>
+            <option value="cartao">💳 Cartão</option>
+        `;
+    } else if (pais === 'Guiné-Bissau') {
+        optionsHtml = `
+            <option value="moneygram">💵 MoneyGram</option>
+            <option value="cartao">💳 Cartão</option>
+        `;
+    } else if (pais === 'São Tomé e Príncipe') {
+        optionsHtml = `
+            <option value="transferencia">🏦 Transferência</option>
+            <option value="cartao">💳 Cartão</option>
+        `;
+    } else {
+        optionsHtml = `
+            <option value="cartao">💳 Cartão</option>
+            <option value="transferencia">🏦 Transferência</option>
+        `;
+    }
+
+    // 🔥 ENVOLVER NUM SELECT COM ID E ESTILO
+    document.getElementById('pagamentoComInfo').innerHTML = `Valor a pagar: <span style="color:var(--cor-principal);font-weight:800;">${valorFormatado}</span>`;
+    document.getElementById('comOpcoesPagamento').innerHTML = `
+        <select id="selectMetodoPagamento" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--cor-borda); font-size:1rem; background:var(--cor-fundo); color:var(--cor-texto);">
+            ${optionsHtml}
+        </select>
+    `;
+
+    // Guardar dados no botão (incluindo nome e email)
+    const btn = document.getElementById('btnComSimular');
+    btn.dataset.docId = docId;
+    btn.dataset.nivel = nivel;
+    btn.dataset.pais = pais;
+    btn.dataset.nome = dados.nome;
+    btn.dataset.email = dados.email;
+
+    openModal('pagamentoComunidadeModal');
+}
+
+function simularPagamentoComunidade() {
+    // 🔥 LER DO SELECT CORRETO
+    const select = document.getElementById('selectMetodoPagamento');
+    if (!select) { alert('Erro: método de pagamento não encontrado.'); return; }
+    const metodo = select.value;
+    if (!metodo) { alert('⚠️ Selecione um método de pagamento.'); return; }
+
+    const btn = document.getElementById('btnComSimular');
+    const docId = btn.dataset.docId;
+    const nivel = btn.dataset.nivel;
+    const pais = btn.dataset.pais;
+    const nome = btn.dataset.nome;
+    const email = btn.dataset.email;
+
+    if (!nome || !email) {
+        alert('⚠️ Dados do membro não encontrados. Refaça o registo.');
+        return;
+    }
+
+    // Mensagens personalizadas por método
+    const mensagens = {
+        'multibanco': { titulo: 'Multibanco', processando: 'A gerar referência Multibanco…', concluido: 'Referência Multibanco gerada com sucesso!' },
+        'mbway': { titulo: 'MB Way', processando: 'A enviar notificação para o MB Way…', concluido: 'Notificação MB Way enviada!' },
+        'cartao': { titulo: 'Cartão de Crédito', processando: 'A processar pagamento com cartão…', concluido: 'Pagamento com cartão aprovado!' },
+        'multicaixa': { titulo: 'Multicaixa Express', processando: 'A gerar referência Multicaixa…', concluido: 'Referência Multicaixa gerada!' },
+        'pix': { titulo: 'Pix', processando: 'A gerar QR Code Pix…', concluido: 'Pagamento via Pix confirmado!' },
+        'tpa': { titulo: 'TPA', processando: 'A processar pagamento no TPA…', concluido: 'Pagamento TPA autorizado!' },
+        'mpesa': { titulo: 'M-Pesa', processando: 'A enviar pedido M-Pesa…', concluido: 'Pagamento M-Pesa confirmado!' },
+        'moneygram': { titulo: 'MoneyGram', processando: 'A gerar referência MoneyGram…', concluido: 'Referência MoneyGram gerada!' },
+        'transferencia': { titulo: 'Transferência Bancária', processando: 'A gerar dados para transferência…', concluido: 'Transferência agendada!' }
+    };
+
+    const info = mensagens[metodo] || { titulo: 'Pagamento', processando: 'A processar…', concluido: 'Processado!' };
+
+    mostrarProgresso(info.titulo, info.processando, 2000);
+
+    setTimeout(() => {
+        document.getElementById('progressoStatus').textContent = info.concluido;
+
+        const codigo = 'SC' + String(Math.floor(Math.random() * 9000 + 1000));
+        document.getElementById('comCodigoRegisto').textContent = codigo;
+
+        db.collection('solicitacoes_comunidade').doc(docId).update({
+            status: 'pago',
+            metodoPagamento: metodo,
+            dataPagamento: new Date().toISOString(),
+            codigoRegisto: codigo
+        }).then(() => {
+            db.collection('codigos_registo').add({
+                codigo: codigo,
+                solicitacaoId: docId,
+                usado: false,
+                dataCriacao: new Date().toISOString(),
+                tipo: 'membro',
+                nome: nome,
+                email: email
+            }).then(() => {
+                fecharProgresso();
+                closeModal('pagamentoComunidadeModal');
+                openModal('comprovativoComunidadeModal');
+                adicionarLog('comunidade', 'Pagamento confirmado', `Método: ${metodo}, Código: ${codigo}`);
+            }).catch(() => {
+                fecharProgresso();
+                alert('❌ Erro ao guardar código de registo.');
+            });
+        }).catch(() => {
+            fecharProgresso();
+            alert('❌ Erro ao processar pagamento.');
+        });
+    }, 2000);
+}
+
+function copiarCodigoComunidade() {
+    const codigo = document.getElementById('comCodigoRegisto').textContent;
+    navigator.clipboard.writeText(codigo).then(() => {
+        alert('✅ Código copiado!');
+    }).catch(() => {
+        const textarea = document.createElement('textarea');
+        textarea.value = codigo;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        alert('✅ Código copiado!');
+    });
+}
+
+// ============================================================
+// CRIAÇÃO DE CONTA (CORRIGIDA - evita erro codigoObj)
 // ============================================================
 function criarContaFinal() {
     const codigo = document.getElementById('codigoValidacao').value.trim();
@@ -2498,7 +2925,6 @@ function criarContaFinal() {
     const senha = document.getElementById('novaSenha').value;
     const confirmar = document.getElementById('confirmarSenha').value;
     const msg = document.getElementById('criarContaMessage');
-    
     if (!codigo || !username || !senha || !confirmar) {
         msg.className = 'message-box warning show';
         msg.textContent = '⚠️ Preencha todos os campos.';
@@ -2514,23 +2940,56 @@ function criarContaFinal() {
         msg.textContent = '⚠️ A palavra-passe deve ter pelo menos 6 caracteres.';
         return;
     }
-    
-    const codigoValido = STATE.codigos.find(c => c.codigo === codigo && !c.usado);
-    if (!codigoValido) {
-        msg.className = 'message-box warning show';
-        msg.textContent = '❌ Código de validação inválido ou já utilizado.';
-        return;
-    }
-    
+
+    mostrarProgresso('A validar código...', 'A verificar código de validação...', 1000);
+    // Verificar em codigos (parceiros aprovados)
+    db.collection('codigos').where('codigo', '==', codigo).where('usado', '==', false).get()
+        .then(snapshot => {
+            if (!snapshot.empty) {
+                const doc = snapshot.docs[0];
+                const codigoData = { id: doc.id, ...doc.data() };
+                criarContaComCodigo(codigoData, username, senha, msg);
+                return;
+            }
+            // Verificar em codigos_registo (membros pagos)
+            db.collection('codigos_registo').where('codigo', '==', codigo).where('usado', '==', false).get()
+                .then(snap2 => {
+                    if (snap2.empty) {
+                        fecharProgresso();
+                        msg.className = 'message-box warning show';
+                        msg.textContent = '❌ Código de validação inválido ou já utilizado.';
+                        return;
+                    }
+                    const doc = snap2.docs[0];
+                    const codigoData = { id: doc.id, ...doc.data() };
+                    criarContaComCodigo(codigoData, username, senha, msg);
+                })
+                .catch(() => {
+                    fecharProgresso();
+                    msg.className = 'message-box warning show';
+                    msg.textContent = '❌ Erro ao validar código.';
+                });
+        })
+        .catch(() => {
+            fecharProgresso();
+            msg.className = 'message-box warning show';
+            msg.textContent = '❌ Erro ao validar código.';
+        });
+}
+
+function criarContaComCodigo(codigoValido, username, senha, msg) {
     mostrarProgresso('A criar conta...', 'A validar informações...', 2000);
-    
     auth.createUserWithEmailAndPassword(username, senha)
         .then(async (cred) => {
             const user = cred.user;
             codigoValido.usado = true;
             codigoValido.utilizadoEm = new Date().toISOString();
-            await db.collection('codigos').doc(codigoValido.id).update({ usado: true, utilizadoEm: new Date().toISOString() });
-            
+            // Atualizar na coleção correta
+            if (codigoValido.pedidoId) {
+                await db.collection('codigos').doc(codigoValido.id).update({ usado: true, utilizadoEm: new Date().toISOString() });
+            } else {
+                await db.collection('codigos_registo').doc(codigoValido.id).update({ usado: true, utilizadoEm: new Date().toISOString() });
+            }
             const userData = {
                 uid: user.uid,
                 username: username,
@@ -2541,16 +3000,18 @@ function criarContaFinal() {
             };
             await db.collection('utilizadores').doc(user.uid).set(userData);
             STATE.utilizadores.push(userData);
-            
             fecharProgresso();
             msg.className = 'message-box success show';
             msg.textContent = '✅ Conta criada com sucesso! Faça login para continuar.';
+            // Atualizar indicadores imediatamente
+            atualizarIndicadores();
             setTimeout(() => {
                 closeModal('criarContaModal');
                 openModal('loginModal');
                 document.getElementById('loginEmail').value = username;
                 msg.className = 'message-box';
                 msg.textContent = '';
+                adicionarLog('admin', 'Nova conta criada', `Utilizador ${username} (${userData.tipo})`);
             }, 2000);
         })
         .catch((error) => {
@@ -2561,56 +3022,34 @@ function criarContaFinal() {
 }
 
 // ============================================================
-// ADMIN - VALIDAÇÃO DE PEDIDOS
+// ADMIN - VALIDAÇÃO DE PEDIDOS (PARCEIROS) - CORRIGIDO
 // ============================================================
 function aprovarPedidoAdmin(id) {
     const pedido = STATE.pedidos.find(p => p.id === id);
     if (!pedido || pedido.status !== 'pendente') return;
-    
     const codigo = 'SC' + String(1000 + STATE.codigos.length + 1).padStart(4, '0');
-    
     mostrarProgresso('A validar pedido...', 'A gerar código de validação...', 1500);
     
-    pedido.status = 'aprovado';
+    // Atualizar pedido para aprovado
     db.collection('pedidos').doc(id).update({ status: 'aprovado' })
         .then(() => {
-            const codigoObj = {
-                codigo: codigo,
-                pedidoId: id,
-                nome: pedido.nome,
-                email: pedido.email,
-                tipo: pedido.tipo,
-                dataCriacao: new Date().toISOString(),
-                usado: false
-            };
+            const codigoObj = { codigo, pedidoId: id, nome: pedido.nome, email: pedido.email, tipo: pedido.tipo, dataCriacao: new Date().toISOString(), usado: false };
             codigoValidacaoAtual = codigo;
             return db.collection('codigos').add(codigoObj);
         })
         .then((docRef) => {
-            const codigoData = {
-                id: docRef.id,
-                codigo: codigo,
-                pedidoId: id,
-                nome: pedido.nome,
-                email: pedido.email,
-                tipo: pedido.tipo,
-                dataCriacao: new Date().toISOString(),
-                usado: false
-            };
-            STATE.codigos.push(codigoData);
+            const novoCodigoObj = { codigo, pedidoId: id, nome: pedido.nome, email: pedido.email, tipo: pedido.tipo, dataCriacao: new Date().toISOString(), usado: false };
+            STATE.codigos.push({ id: docRef.id, ...novoCodigoObj });
             fecharProgresso();
             document.getElementById('codigoValidacaoGerado').textContent = codigo;
             document.getElementById('codigoValidacaoInfo').textContent = `Código para: ${pedido.nome}`;
             openModal('modalCodigoValidacao');
             adminView('solicitacoes');
             atualizarBadges();
+            adicionarLog('admin', 'Pedido aprovado', `Pedido de ${pedido.nome} aprovado. Código: ${codigo}`);
         })
-        .catch((error) => {
-            fecharProgresso();
-            alert('❌ Erro ao validar pedido: ' + error.message);
-        });
+        .catch((error) => { fecharProgresso(); alert('❌ Erro ao validar pedido: ' + error.message); });
 }
-
 function copiarCodigoValidacao() {
     const codigo = document.getElementById('codigoValidacaoGerado').textContent;
     navigator.clipboard.writeText(codigo).then(() => {
@@ -2625,18 +3064,13 @@ function copiarCodigoValidacao() {
         alert('✅ Código copiado!');
     });
 }
-
 function rejeitarPedidoAdmin(id) {
     const pedido = STATE.pedidos.find(p => p.id === id);
     if (!pedido || pedido.status !== 'pendente') return;
     if (!confirm('❌ Rejeitar este pedido?')) return;
     pedido.status = 'rejeitado';
     db.collection('pedidos').doc(id).update({ status: 'rejeitado' })
-        .then(() => {
-            alert('❌ Pedido rejeitado!');
-            adminView('solicitacoes');
-            atualizarBadges();
-        })
+        .then(() => { alert('❌ Pedido rejeitado!'); adminView('solicitacoes'); atualizarBadges(); adicionarLog('admin', 'Pedido rejeitado', `Pedido de ${pedido.nome} rejeitado`); })
         .catch(() => { alert('❌ Erro ao rejeitar.'); });
 }
 
@@ -2654,43 +3088,104 @@ function validarServicoAdmin(id, acao) {
             alert(`✅ Solicitação ${acao === 'aprovar' ? 'validada' : 'encaminhada'} com sucesso!`);
             adminView('servicos_solicitados');
             atualizarBadges();
+            adicionarLog('admin', 'Serviço ' + (acao === 'aprovar' ? 'validado' : 'encaminhado'), `Serviço ${servico.tipoServico} processado`);
         })
-        .catch(() => {
-            fecharProgresso();
-            alert('❌ Erro ao processar solicitação.');
-        });
+        .catch(() => { fecharProgresso(); alert('❌ Erro ao processar solicitação.'); });
 }
 
 // ============================================================
-// ADMIN - NOTÍCIAS (CRUD COMPLETO com componente Anexo-2)
+// ADMIN - GESTÃO DE UTILIZADORES (editar/excluir)
 // ============================================================
-function renderNoticiasAdmin(container) {
-    // Carregar notícias actualizadas
-    db.collection('noticias').orderBy('data', 'desc').get().then(snapshot => {
-        STATE.noticias = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        renderAdminContent(container);
+function renderUtilizadores(container) {
+    db.collection('utilizadores').get().then(snapshot => {
+        STATE.utilizadores = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderUtilizadoresContent(container);
     }).catch(() => {
-        renderAdminContent(container);
+        renderUtilizadoresContent(container);
     });
 }
 
+function renderUtilizadoresContent(container) {
+    const ativos = STATE.utilizadores.filter(u => u.ativo !== false);
+    container.innerHTML = `
+        <div class="admin-table-wrap"><div class="table-header"><h3>Utilizadores (${ativos.length})</h3></div>
+        <table class="admin-table"><thead><tr><th>Nome</th><th>Email</th><th>Tipo</th><th>Status</th><th>Ações</th></tr></thead><tbody>
+        ${ativos.map(u => `
+            <tr>
+                <td>${u.nome || u.username}</td>
+                <td>${u.username}</td>
+                <td>${u.tipo}</td>
+                <td><span class="status-badge ${u.ativo !== false ? 'active' : 'inactive'}">${u.ativo !== false ? 'Ativo' : 'Inativo'}</span></td>
+                <td>
+                    <button class="btn-action edit" onclick="editarUtilizador('${u.id}')"><i class="fas fa-toggle-on"></i> ${u.ativo !== false ? 'Desativar' : 'Ativar'}</button>
+                    <button class="btn-action delete" onclick="excluirUtilizador('${u.id}')"><i class="fas fa-trash"></i> Excluir</button>
+                </td>
+            </tr>
+        `).join('') || '<tr><td colspan="5">Nenhum utilizador.</td></tr>'}
+        </tbody></table></div>
+    `;
+}
+
+function editarUtilizador(id) {
+    const user = STATE.utilizadores.find(u => u.id === id);
+    if (!user) return;
+    const novoStatus = user.ativo !== false ? false : true;
+    if (!confirm(`Deseja ${novoStatus ? 'ativar' : 'desativar'} o utilizador ${user.nome || user.username}?`)) return;
+    mostrarProgresso('A atualizar...', 'A alterar status...', 1000);
+    db.collection('utilizadores').doc(id).update({ ativo: novoStatus })
+        .then(() => {
+            user.ativo = novoStatus;
+            fecharProgresso();
+            alert(`✅ Utilizador ${novoStatus ? 'ativado' : 'desativado'} com sucesso!`);
+            renderUtilizadores(document.getElementById('adminContent'));
+            atualizarIndicadores();
+            adicionarLog('admin', 'Utilizador ' + (novoStatus ? 'ativado' : 'desativado'), `${user.nome || user.username} (${user.tipo})`);
+        })
+        .catch(() => { fecharProgresso(); alert('❌ Erro ao atualizar.'); });
+}
+
+function excluirUtilizador(id) {
+    const user = STATE.utilizadores.find(u => u.id === id);
+    if (!user) return;
+    if (!confirm(`Tem certeza que deseja EXCLUIR permanentemente o utilizador ${user.nome || user.username}? Esta ação não pode ser desfeita.`)) return;
+    mostrarProgresso('A excluir...', 'A remover utilizador...', 1000);
+    if (user.uid) {
+        auth.deleteUser(user.uid).catch(() => {});
+    }
+    db.collection('utilizadores').doc(id).delete()
+        .then(() => {
+            STATE.utilizadores = STATE.utilizadores.filter(u => u.id !== id);
+            fecharProgresso();
+            alert('🗑️ Utilizador excluído com sucesso!');
+            renderUtilizadores(document.getElementById('adminContent'));
+            atualizarIndicadores();
+            adicionarLog('admin', 'Utilizador excluído', `${user.nome || user.username} (${user.tipo})`);
+        })
+        .catch(() => { fecharProgresso(); alert('❌ Erro ao excluir.'); });
+}
+
+// ============================================================
+// ADMIN - NOTÍCIAS (CRUD) - MANTIDO
+// ============================================================
+function renderNoticiasAdmin(container) {
+    db.collection('noticias').orderBy('data', 'desc').get().then(snapshot => {
+        STATE.noticias = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderAdminContent(container);
+    }).catch(() => { renderAdminContent(container); });
+}
 function renderAdminContent(container) {
     const news = STATE.noticias;
     const published = news.filter(n => n.status === 'published' || !n.status);
     const drafts = news.filter(n => n.status === 'draft');
     const ads = news.filter(n => n.type === 'ad');
-
     container.innerHTML = `
         <div class="sc-admin-news">
-            <!-- Estatísticas -->
             <div class="stats-grid">
                 <div class="stat-card"><span>Total de conteúdos</span><strong>${news.length}</strong></div>
                 <div class="stat-card"><span>Notícias publicadas</span><strong>${published.length}</strong></div>
                 <div class="stat-card"><span>Anúncios publicados</span><strong>${ads.filter(a => a.status !== 'draft').length}</strong></div>
                 <div class="stat-card"><span>Rascunhos</span><strong>${drafts.length}</strong></div>
             </div>
-
-            <!-- Toolbar -->
             <div class="toolbar">
                 <input class="input" id="scSearchNews" placeholder="Pesquisar por título, categoria..." oninput="renderAdminNewsTable()">
                 <select class="select" id="scFilterCategory" onchange="renderAdminNewsTable()">
@@ -2704,113 +3199,48 @@ function renderAdminContent(container) {
                     <option value="draft">Rascunho</option>
                 </select>
             </div>
-
-            <!-- Botão Novo Conteúdo -->
             <div style="text-align:right; margin-bottom:10px;">
-                <button class="btn primary" onclick="scOpenForm()" style="padding:8px 20px; font-size:.8rem;">
-                    <i class="fas fa-plus"></i> Novo conteúdo
-                </button>
+                <button class="btn primary" onclick="scOpenForm()" style="padding:8px 20px; font-size:.8rem;"><i class="fas fa-plus"></i> Novo conteúdo</button>
             </div>
-
-            <!-- Formulário CRUD -->
             <div class="sc-admin-form" id="scForm">
                 <h4 id="scFormTitle" style="margin-bottom:12px; font-size:1rem; color:#333;">Nova Notícia</h4>
                 <div class="form-grid">
-                    <div class="field">
-                        <label>Tipo</label>
-                        <select id="scType" onchange="scUpdateCategories()">
-                            <option value="news">Notícias em Foco</option>
-                            <option value="ad">Anúncios</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label>Categoria</label>
-                        <select id="scCategory"></select>
-                    </div>
-                    <div class="field full">
-                        <label>Título *</label>
-                        <input id="scTitle" placeholder="Título do conteúdo" required>
-                    </div>
-                    <div class="field full">
-                        <label>Resumo *</label>
-                        <textarea id="scSummary" placeholder="Resumo que aparece no slideshow..." rows="2" required></textarea>
-                    </div>
-                    <div class="field full">
-                        <label>Conteúdo completo</label>
-                        <textarea id="scBody" placeholder="Conteúdo completo que será apresentado no modal..." rows="4"></textarea>
-                    </div>
-                    <div class="field full">
-                        <label>Imagem (URL)</label>
-                        <div class="image-area">
-                            <div class="preview"><img id="scImagePreview" src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=500&q=80"></div>
-                            <div>
-                                <input id="scImage" type="url" placeholder="URL da imagem" oninput="scPreviewImage()">
-                                <div class="help">URL da imagem que aparecerá no slideshow.</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="field">
-                        <label>Visibilidade</label>
-                        <div class="options">
-                            <div class="option">
-                                <input type="radio" name="scVisibility" id="scPub" value="public" checked>
-                                <label for="scPub"><strong>Público</strong><span>Qualquer visitante</span></label>
-                            </div>
-                            <div class="option">
-                                <input type="radio" name="scVisibility" id="scMembers" value="members">
-                                <label for="scMembers"><strong>Apenas membros</strong><span>Conteúdo protegido</span></label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="field">
-                        <label>Estado</label>
-                        <select id="scStatus"><option value="published">Publicado</option><option value="draft">Rascunho</option></select>
-                    </div>
-                    <div class="field">
-                        <label>Prioridade</label>
-                        <input id="scPriority" type="number" value="0" min="0" max="999">
-                    </div>
-                    <div class="field">
-                        <label>Destaque no slideshow</label>
-                        <select id="scFeatured"><option value="true">Sim</option><option value="false">Não</option></select>
-                    </div>
+                    <div class="field"><label>Tipo</label><select id="scType" onchange="scUpdateCategories()"><option value="news">Notícias em Foco</option><option value="ad">Anúncios</option></select></div>
+                    <div class="field"><label>Categoria</label><select id="scCategory"></select></div>
+                    <div class="field full"><label>Título *</label><input id="scTitle" placeholder="Título do conteúdo" required></div>
+                    <div class="field full"><label>Resumo *</label><textarea id="scSummary" placeholder="Resumo que aparece no slideshow..." rows="2" required></textarea></div>
+                    <div class="field full"><label>Conteúdo completo</label><textarea id="scBody" placeholder="Conteúdo completo que será apresentado no modal..." rows="4"></textarea></div>
+                    <div class="field full"><label>Imagem (URL)</label><div class="image-area"><div class="preview"><img id="scImagePreview" src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=500&q=80"></div><div><input id="scImage" type="url" placeholder="URL da imagem" oninput="scPreviewImage()"><div class="help">URL da imagem que aparecerá no slideshow.</div></div></div></div>
+                    <div class="field"><label>Visibilidade</label><div class="options"><div class="option"><input type="radio" name="scVisibility" id="scPub" value="public" checked><label for="scPub"><strong>Público</strong><span>Qualquer visitante</span></label></div><div class="option"><input type="radio" name="scVisibility" id="scMembers" value="members"><label for="scMembers"><strong>Apenas membros</strong><span>Conteúdo protegido</span></label></div></div></div>
+                    <div class="field"><label>Estado</label><select id="scStatus"><option value="published">Publicado</option><option value="draft">Rascunho</option></select></div>
+                    <div class="field"><label>Prioridade</label><input id="scPriority" type="number" value="0" min="0" max="999"></div>
+                    <div class="field"><label>Destaque no slideshow</label><select id="scFeatured"><option value="true">Sim</option><option value="false">Não</option></select></div>
                 </div>
                 <div class="form-footer">
                     <button class="btn secondary" onclick="scCloseForm()">Cancelar</button>
                     <button class="btn primary" onclick="scSave()"><i class="fas fa-save"></i> Guardar</button>
                 </div>
             </div>
-
-            <!-- Tabela de conteúdos -->
             <div class="table-wrap" id="scTableWrap">
-                <table><thead><tr>
-                    <th>Conteúdo</th><th>Tipo</th><th>Visibilidade</th><th>Estado</th><th>Prioridade</th><th>Ações</th>
-                </tr></thead>
+                <table><thead><tr><th>Conteúdo</th><th>Tipo</th><th>Visibilidade</th><th>Estado</th><th>Prioridade</th><th>Ações</th></tr></thead>
                 <tbody id="scTableBody"></tbody></table>
             </div>
         </div>
     `;
-    
-    // Preencher categorias e carregar a tabela
     scUpdateCategories();
     renderAdminNewsTable();
 }
-
-// Variáveis para o formulário admin
 let scEditingId = null;
-
 function scUpdateCategories() {
     const type = document.getElementById('scType').value;
     const catSelect = document.getElementById('scCategory');
     const categories = type === 'news' ? ['AIMA','Ensino','Saúde'] : ['Recrutamento','Venda / Arrendamento','Vagas em Creches'];
     catSelect.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
 }
-
 function scPreviewImage() {
     const url = document.getElementById('scImage').value.trim();
     if (url) document.getElementById('scImagePreview').src = url;
 }
-
 function scOpenForm(data) {
     const form = document.getElementById('scForm');
     form.classList.add('open');
@@ -2847,19 +3277,11 @@ function scOpenForm(data) {
     }
     form.scrollIntoView({ behavior: 'smooth' });
 }
-
-function scCloseForm() {
-    document.getElementById('scForm').classList.remove('open');
-    scEditingId = null;
-}
-
+function scCloseForm() { document.getElementById('scForm').classList.remove('open'); scEditingId = null; }
 function scSave() {
     const title = document.getElementById('scTitle').value.trim();
     const summary = document.getElementById('scSummary').value.trim();
-    if (!title || !summary) {
-        alert('⚠️ Título e resumo são obrigatórios.');
-        return;
-    }
+    if (!title || !summary) { alert('⚠️ Título e resumo são obrigatórios.'); return; }
     const data = {
         type: document.getElementById('scType').value,
         category: document.getElementById('scCategory').value,
@@ -2873,71 +3295,61 @@ function scSave() {
         featured: document.getElementById('scFeatured').value === 'true',
         data: new Date().toISOString().slice(0,10)
     };
-
     mostrarProgresso('A salvar...', 'A guardar conteúdo...', 1500);
-
     const collection = db.collection('noticias');
     if (scEditingId) {
-        collection.doc(scEditingId).update(data)
-            .then(() => {
-                const idx = STATE.noticias.findIndex(n => n.id === scEditingId);
-                if (idx !== -1) STATE.noticias[idx] = { ...STATE.noticias[idx], ...data };
-                fecharProgresso();
-                alert('✅ Conteúdo atualizado!');
-                scCloseForm();
-                renderNoticiasAdmin(document.getElementById('adminContent'));
-                renderizarNoticiasPublicas();
-            })
-            .catch(() => { fecharProgresso(); alert('❌ Erro ao atualizar.'); });
+        collection.doc(scEditingId).update(data).then(() => {
+            const idx = STATE.noticias.findIndex(n => n.id === scEditingId);
+            if (idx !== -1) STATE.noticias[idx] = { ...STATE.noticias[idx], ...data };
+            fecharProgresso();
+            alert('✅ Conteúdo atualizado!');
+            scCloseForm();
+            renderNoticiasAdmin(document.getElementById('adminContent'));
+            renderizarNoticiasPublicas();
+            adicionarLog('admin', 'Notícia atualizada', `"${title}"`);
+        }).catch(() => { fecharProgresso(); alert('❌ Erro ao atualizar.'); });
     } else {
-        collection.add(data)
-            .then(docRef => {
-                STATE.noticias.unshift({ id: docRef.id, ...data });
-                fecharProgresso();
-                alert('✅ Conteúdo criado!');
-                scCloseForm();
-                renderNoticiasAdmin(document.getElementById('adminContent'));
-                renderizarNoticiasPublicas();
-            })
-            .catch(() => { fecharProgresso(); alert('❌ Erro ao criar.'); });
+        collection.add(data).then(docRef => {
+            STATE.noticias.unshift({ id: docRef.id, ...data });
+            fecharProgresso();
+            alert('✅ Conteúdo criado!');
+            scCloseForm();
+            renderNoticiasAdmin(document.getElementById('adminContent'));
+            renderizarNoticiasPublicas();
+            adicionarLog('admin', 'Notícia criada', `"${title}"`);
+        }).catch(() => { fecharProgresso(); alert('❌ Erro ao criar.'); });
     }
 }
-
 function scEdit(id) {
     const item = STATE.noticias.find(n => n.id === id);
     if (item) scOpenForm(item);
 }
-
 function scDelete(id) {
     if (!confirm('Eliminar permanentemente este conteúdo?')) return;
     mostrarProgresso('A excluir...', 'A remover...', 1000);
-    db.collection('noticias').doc(id).delete()
-        .then(() => {
-            STATE.noticias = STATE.noticias.filter(n => n.id !== id);
-            fecharProgresso();
-            alert('🗑️ Conteúdo excluído!');
-            renderNoticiasAdmin(document.getElementById('adminContent'));
-            renderizarNoticiasPublicas();
-        })
-        .catch(() => { fecharProgresso(); alert('❌ Erro ao excluir.'); });
+    db.collection('noticias').doc(id).delete().then(() => {
+        STATE.noticias = STATE.noticias.filter(n => n.id !== id);
+        fecharProgresso();
+        alert('🗑️ Conteúdo excluído!');
+        renderNoticiasAdmin(document.getElementById('adminContent'));
+        renderizarNoticiasPublicas();
+        adicionarLog('admin', 'Notícia excluída', `ID: ${id}`);
+    }).catch(() => { fecharProgresso(); alert('❌ Erro ao excluir.'); });
 }
-
 function scDuplicate(id) {
     const item = STATE.noticias.find(n => n.id === id);
     if (!item) return;
     const copy = { ...item, title: item.title + ' — cópia', status: 'draft', priority: 0, id: undefined };
     mostrarProgresso('A duplicar...', 'A criar cópia...', 1000);
-    db.collection('noticias').add(copy)
-        .then(docRef => {
-            STATE.noticias.unshift({ id: docRef.id, ...copy });
-            fecharProgresso();
-            alert('✅ Cópia criada como rascunho!');
-            renderNoticiasAdmin(document.getElementById('adminContent'));
-            renderizarNoticiasPublicas();
-        })
-        .catch(() => { fecharProgresso(); alert('❌ Erro ao duplicar.'); });
+    db.collection('noticias').add(copy).then(docRef => {
+        STATE.noticias.unshift({ id: docRef.id, ...copy });
+        fecharProgresso();
+        alert('✅ Cópia criada como rascunho!');
+        renderNoticiasAdmin(document.getElementById('adminContent'));
+        renderizarNoticiasPublicas();
+        adicionarLog('admin', 'Notícia duplicada', `"${item.title}"`);
+    }).catch(() => { fecharProgresso(); alert('❌ Erro ao duplicar.'); });
 }
-
 function renderAdminNewsTable() {
     const search = document.getElementById('scSearchNews')?.value?.toLowerCase() || '';
     const category = document.getElementById('scFilterCategory')?.value || 'all';
@@ -2947,7 +3359,6 @@ function renderAdminNewsTable() {
     if (status !== 'all') data = data.filter(n => n.status === status);
     if (search) data = data.filter(n => (n.title + n.category + n.summary).toLowerCase().includes(search));
     data.sort((a,b) => (b.priority || 0) - (a.priority || 0));
-
     const tbody = document.getElementById('scTableBody');
     if (!tbody) return;
     if (!data.length) {
@@ -2971,7 +3382,7 @@ function renderAdminNewsTable() {
 }
 
 // ============================================================
-// COMPONENTE PÚBLICO DE NOTÍCIAS (Anexo-1)
+// COMPONENTE PÚBLICO DE NOTÍCIAS (ATUALIZADO - filtros com imagens)
 // ============================================================
 let scNewsMode = 'news';
 let scNewsFilter = 'Tudo';
@@ -2981,17 +3392,26 @@ let scNewsTimer = null;
 function renderizarNoticiasPublicas() {
     const container = document.getElementById('scNewsComponent');
     if (!container) return;
-    
-    const newsItems = STATE.noticias.filter(n => n.type === 'news' && n.status !== 'draft');
-    const adItems = STATE.noticias.filter(n => n.type === 'ad' && n.status !== 'draft');
+    const newsCategories = ['Tudo', 'AIMA', 'Ensino', 'Saúde', 'Utilidade Pública'];
+    const adCategories = ['Tudo', 'Recrutamento', 'Vaga no centro infantil', 'Vende-se'];
+    const mapCatNews = { 'Ensino': 'Ensino', 'Saúde': 'Saúde', 'Utilidade Pública': 'Utilidade Pública' };
+    const mapCatAd = { 'Vaga no centro infantil': 'Creches', 'Vende-se': 'Imóveis' };
 
-    // Construir filtros
-    const allCategories = [...new Set([...newsItems, ...adItems].map(n => n.category).filter(Boolean))];
-    const filters = ['Tudo', ...allCategories];
+    const items = scNewsMode === 'news' ?
+        STATE.noticias.filter(n => n.type === 'news' && n.status !== 'draft') :
+        STATE.noticias.filter(n => n.type === 'ad' && n.status !== 'draft');
 
-    // Modo actual
-    const items = scNewsMode === 'news' ? newsItems : adItems;
-    const filteredItems = scNewsFilter === 'Tudo' ? items : items.filter(n => n.category === scNewsFilter);
+    let filteredItems = items;
+    if (scNewsFilter !== 'Tudo') {
+        if (scNewsMode === 'news') {
+            const realCat = mapCatNews[scNewsFilter] || scNewsFilter;
+            filteredItems = items.filter(n => n.category === realCat);
+        } else {
+            const realCat = mapCatAd[scNewsFilter] || scNewsFilter;
+            filteredItems = items.filter(n => n.category === realCat);
+        }
+    }
+    if (scNewsCurrentSlide >= filteredItems.length) scNewsCurrentSlide = 0;
 
     container.innerHTML = `
         <div class="sc-news-card">
@@ -3004,7 +3424,9 @@ function renderizarNoticiasPublicas() {
             </div>
             <div class="sc-news-filter-area">
                 <div class="sc-news-filters" id="scNewsFilters">
-                    ${filters.map(f => `<button class="sc-news-filter ${f === scNewsFilter ? 'active' : ''}" onclick="scNewsSetFilter('${f}')">${f}</button>`).join('')}
+                    ${(scNewsMode === 'news' ? newsCategories : adCategories).map(f => `
+                        <button class="sc-news-filter ${f === scNewsFilter ? 'active' : ''}" onclick="scNewsSetFilter('${f}')">${f}</button>
+                    `).join('')}
                 </div>
             </div>
             <div class="sc-news-content">
@@ -3018,7 +3440,10 @@ function renderizarNoticiasPublicas() {
                                 <span class="sc-news-label">${item.category || 'Geral'}</span>
                                 <h2 class="sc-news-slide-title">${item.title}</h2>
                                 <p class="sc-news-slide-summary">${item.summary || ''}</p>
-                                <button class="sc-news-more" onclick="scNewsOpen(${idx})">Ver mais <span>→</span></button>
+                                ${(scNewsFilter === 'Tudo') ?
+                                    `<button class="sc-news-more" onclick="scNewsOpen(${idx})">Ver mais <span>→</span></button>` :
+                                    `<button class="sc-news-more" onclick="abrirModalAcesso()">Ver mais <span>→</span></button>`
+                                }
                             </div>
                         </div>
                     `).join('')}
@@ -3033,9 +3458,22 @@ function renderizarNoticiasPublicas() {
             <div class="sc-news-hint">Informação resumida para despertar o interesse. O conteúdo completo dos anúncios é reservado à comunidade.</div>
         </div>
     `;
-    // Iniciar rotação automática
     scNewsStartAuto();
 }
+
+function abrirModalAcesso() {
+    document.getElementById('scModalAcesso').classList.add('open');
+}
+
+function closeModalAcesso() {
+    document.getElementById('scModalAcesso').classList.remove('open');
+}
+
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('sc-news-modal-acesso')) {
+        closeModalAcesso();
+    }
+});
 
 function scNewsSetMode(mode) {
     scNewsMode = mode;
@@ -3043,22 +3481,32 @@ function scNewsSetMode(mode) {
     scNewsCurrentSlide = 0;
     renderizarNoticiasPublicas();
 }
-
 function scNewsSetFilter(filter) {
     scNewsFilter = filter;
     scNewsCurrentSlide = 0;
     renderizarNoticiasPublicas();
 }
-
 function scNewsGoTo(index) {
     scNewsCurrentSlide = index;
     renderizarNoticiasPublicas();
 }
-
 function scNewsStartAuto() {
     if (scNewsTimer) clearInterval(scNewsTimer);
-    const items = scNewsMode === 'news' ? STATE.noticias.filter(n => n.type === 'news' && n.status !== 'draft') : STATE.noticias.filter(n => n.type === 'ad' && n.status !== 'draft');
-    const filtered = scNewsFilter === 'Tudo' ? items : items.filter(n => n.category === scNewsFilter);
+    const items = scNewsMode === 'news' ?
+        STATE.noticias.filter(n => n.type === 'news' && n.status !== 'draft') :
+        STATE.noticias.filter(n => n.type === 'ad' && n.status !== 'draft');
+    const mapCatNews = { 'Ensino': 'Ensino', 'Saúde': 'Saúde', 'Utilidade Pública': 'Utilidade Pública' };
+    const mapCatAd = { 'Vaga no centro infantil': 'Creches', 'Vende-se': 'Imóveis' };
+    let filtered = items;
+    if (scNewsFilter !== 'Tudo') {
+        if (scNewsMode === 'news') {
+            const realCat = mapCatNews[scNewsFilter] || scNewsFilter;
+            filtered = items.filter(n => n.category === realCat);
+        } else {
+            const realCat = mapCatAd[scNewsFilter] || scNewsFilter;
+            filtered = items.filter(n => n.category === realCat);
+        }
+    }
     if (filtered.length > 1) {
         scNewsTimer = setInterval(() => {
             scNewsCurrentSlide = (scNewsCurrentSlide + 1) % filtered.length;
@@ -3066,15 +3514,25 @@ function scNewsStartAuto() {
         }, 6500);
     }
 }
-
 function scNewsOpen(index) {
-    const items = scNewsMode === 'news' ? STATE.noticias.filter(n => n.type === 'news' && n.status !== 'draft') : STATE.noticias.filter(n => n.type === 'ad' && n.status !== 'draft');
-    const filtered = scNewsFilter === 'Tudo' ? items : items.filter(n => n.category === scNewsFilter);
+    const items = scNewsMode === 'news' ?
+        STATE.noticias.filter(n => n.type === 'news' && n.status !== 'draft') :
+        STATE.noticias.filter(n => n.type === 'ad' && n.status !== 'draft');
+    const mapCatNews = { 'Ensino': 'Ensino', 'Saúde': 'Saúde', 'Utilidade Pública': 'Utilidade Pública' };
+    const mapCatAd = { 'Vaga no centro infantil': 'Creches', 'Vende-se': 'Imóveis' };
+    let filtered = items;
+    if (scNewsFilter !== 'Tudo') {
+        if (scNewsMode === 'news') {
+            const realCat = mapCatNews[scNewsFilter] || scNewsFilter;
+            filtered = items.filter(n => n.category === realCat);
+        } else {
+            const realCat = mapCatAd[scNewsFilter] || scNewsFilter;
+            filtered = items.filter(n => n.category === realCat);
+        }
+    }
     const item = filtered[index];
     if (!item) return;
-
-    if (scNewsMode === 'news' || item.visibility === 'public') {
-        // Abrir modal de notícia
+    if (scNewsFilter === 'Tudo' || scNewsMode === 'news') {
         const modal = document.getElementById('scNewsModal');
         const box = document.getElementById('scNewsModalBox');
         box.innerHTML = `
@@ -3089,43 +3547,20 @@ function scNewsOpen(index) {
         `;
         modal.classList.add('open');
     } else {
-        // Anúncio restrito - modal de acesso restrito
-        document.getElementById('scRestrictedModal').classList.add('open');
+        abrirModalAcesso();
     }
 }
-
-function closeScNews() {
-    document.getElementById('scNewsModal').classList.remove('open');
-}
-
-function closeScRestricted() {
-    document.getElementById('scRestrictedModal').classList.remove('open');
-}
-
-// Fechar modais ao clicar fora
-document.addEventListener('click', function(e) {
-    if (e.target.classList.contains('sc-news-modal')) {
-        closeScNews();
-        closeScRestricted();
-    }
-});
+function closeScNews() { document.getElementById('scNewsModal').classList.remove('open'); }
 
 // ============================================================
-// ADMIN - PÁGINAS E DISTRITOS (MANTIDOS)
+// ADMIN - PÁGINAS E DISTRITOS
 // ============================================================
 function renderPaginas(container) {
     db.collection('paginas').get().then(snapshot => {
-        snapshot.forEach(doc => {
-            if (STATE.paginas[doc.id]) {
-                STATE.paginas[doc.id].conteudo = doc.data().conteudo;
-            }
-        });
+        snapshot.forEach(doc => { if (STATE.paginas[doc.id]) STATE.paginas[doc.id].conteudo = doc.data().conteudo; });
         renderPaginasContent(container);
-    }).catch(() => {
-        renderPaginasContent(container);
-    });
+    }).catch(() => { renderPaginasContent(container); });
 }
-
 function renderPaginasContent(container) {
     container.innerHTML = `<h3>Editar Páginas</h3>
     ${['acerca','termos','contactos'].map(p => `<div style="margin-bottom:12px;background:var(--cor-superficie);padding:12px;border-radius:8px;">
@@ -3134,39 +3569,26 @@ function renderPaginasContent(container) {
         <button class="btn-primary" onclick="salvarConteudoPagina('${p}')" style="margin-top:8px;padding:6px 16px;font-size:.75rem;width:auto;"><i class="fas fa-save"></i> Salvar</button>
     </div>`).join('')}`;
 }
-
 function salvarConteudoPagina(pagina) {
     const conteudo = document.getElementById('edit_' + pagina)?.value;
     if (!conteudo) return;
     mostrarProgresso('A salvar...', `A atualizar ${pagina}...`, 1000);
     STATE.paginas[pagina].conteudo = conteudo;
     db.collection('paginas').doc(pagina).set({ conteudo: conteudo })
-        .then(() => {
-            fecharProgresso();
-            alert('✅ Conteúdo atualizado!');
-            carregarConteudosHome();
-        })
-        .catch(() => {
-            fecharProgresso();
-            alert('❌ Erro ao salvar.');
-        });
+        .then(() => { fecharProgresso(); alert('✅ Conteúdo atualizado!'); carregarConteudosHome(); adicionarLog('admin', 'Página atualizada', pagina); })
+        .catch(() => { fecharProgresso(); alert('❌ Erro ao salvar.'); });
 }
-
 function renderDistritos(container) {
     let html = `<h3>Distritos / Regiões Autónomas</h3><div style="margin-bottom:12px;"><select id="adminDistritoSelect" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:4px;" onchange="adminCarregarInfoDistrito()"><option value="">-- Selecione --</option>`;
     Object.keys(dadosAdministrativos).sort().forEach(d => { html += `<option value="${d}">${d}</option>`; });
     html += `</select></div><div id="adminDistritoInfo"><p style="color:#888;">Selecione um distrito para editar.</p></div>`;
     container.innerHTML = html;
 }
-
 function adminCarregarInfoDistrito() {
     const select = document.getElementById('adminDistritoSelect');
     const distrito = select.value;
     const infoDiv = document.getElementById('adminDistritoInfo');
-    if (!distrito) {
-        infoDiv.innerHTML = '<p style="color:#888;">Selecione um distrito para editar.</p>';
-        return;
-    }
+    if (!distrito) { infoDiv.innerHTML = '<p style="color:#888;">Selecione um distrito para editar.</p>'; return; }
     const info = STATE.distritosInfo[distrito] || { info: '' };
     infoDiv.innerHTML = `
         <div style="background:var(--cor-superficie);padding:12px;border-radius:8px;margin-top:8px;">
@@ -3176,7 +3598,6 @@ function adminCarregarInfoDistrito() {
         </div>
     `;
 }
-
 function salvarDistrito(distrito) {
     const conteudo = document.getElementById('edit_distrito_' + distrito)?.value;
     if (!conteudo) return;
@@ -3184,16 +3605,109 @@ function salvarDistrito(distrito) {
     if (!STATE.distritosInfo[distrito]) STATE.distritosInfo[distrito] = {};
     STATE.distritosInfo[distrito].info = conteudo;
     db.collection('distritos').doc(distrito).set({ info: conteudo })
-        .then(() => {
-            fecharProgresso();
-            alert(`✅ Informação de ${distrito} atualizada!`);
-            if (dadosAdministrativos[distrito]) {
-                dadosAdministrativos[distrito].info = conteudo;
+        .then(() => { fecharProgresso(); alert(`✅ Informação de ${distrito} atualizada!`); if (dadosAdministrativos[distrito]) dadosAdministrativos[distrito].info = conteudo; adicionarLog('admin', 'Distrito atualizado', distrito); })
+        .catch(() => { fecharProgresso(); alert('❌ Erro ao salvar.'); });
+}
+
+// ============================================================
+// ADMIN - FEEDBACK DINÂMICO
+// ============================================================
+let feedbackUnsubscribe = null;
+
+function renderFeedback(container) {
+    if (feedbackUnsubscribe) { feedbackUnsubscribe(); feedbackUnsubscribe = null; }
+    container.innerHTML = `
+        <h3 style="display:flex;align-items:center;gap:8px;font-size:1.2rem;">
+            <i class="fas fa-star" style="color:var(--cor-principal);"></i>
+            Avaliação Dinâmica - Mensagens
+            <span id="feedbackNaoLidasBadge" class="feedback-badge" style="display:none;">0</span>
+        </h3>
+        <p style="color:#888;font-size:.8rem;margin-bottom:12px;">Mensagens recebidas através do formulário "Fale Connosco".</p>
+        <div id="feedbackLista" style="max-height:500px;overflow-y:auto;padding-right:4px;"></div>
+    `;
+    feedbackUnsubscribe = db.collection('mensagens_contacto')
+        .orderBy('data', 'desc')
+        .onSnapshot(snapshot => {
+            const mensagens = [];
+            let naoLidas = 0;
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                mensagens.push({ id: doc.id, ...data });
+                if (!data.lida) naoLidas++;
+            });
+            const lista = document.getElementById('feedbackLista');
+            const badge = document.getElementById('feedbackNaoLidasBadge');
+            if (badge) {
+                if (naoLidas > 0) { badge.style.display = 'inline-block'; badge.textContent = naoLidas; }
+                else badge.style.display = 'none';
             }
+            if (!mensagens.length) { lista.innerHTML = '<p style="color:#999;text-align:center;padding:30px;">Nenhuma mensagem recebida.</p>'; return; }
+            lista.innerHTML = mensagens.map(m => `
+                <div class="feedback-mensagem ${m.lida ? '' : 'nao-lida'}">
+                    <div class="feedback-cabecalho">
+                        <span class="feedback-nome">${m.nome}</span>
+                        <span class="feedback-data">${m.data ? new Date(m.data).toLocaleString('pt-PT') : 'Data desconhecida'}</span>
+                    </div>
+                    <div class="feedback-email"><i class="fas fa-envelope" style="color:#999;font-size:.7rem;"></i> ${m.email}</div>
+                    ${m.telefone ? `<div class="feedback-email"><i class="fas fa-phone" style="color:#999;font-size:.7rem;"></i> ${m.telefone}</div>` : ''}
+                    <div class="feedback-mensagem-texto">${m.mensagem}</div>
+                    <div class="feedback-acoes">
+                        ${!m.lida ? `<button class="btn-ler" onclick="marcarFeedbackLida('${m.id}')"><i class="fas fa-check"></i> Marcar como lida</button>` : '<span style="font-size:.7rem;color:#888;">✅ Lida</span>'}
+                        <button class="btn-apagar" onclick="apagarFeedback('${m.id}')"><i class="fas fa-trash"></i> Apagar</button>
+                    </div>
+                </div>
+            `).join('');
+        }, error => {
+            console.warn('Erro no listener feedback:', error);
+            document.getElementById('feedbackLista').innerHTML = '<p style="color:#999;text-align:center;padding:30px;">Erro ao carregar mensagens.</p>';
+        });
+}
+
+function marcarFeedbackLida(id) {
+    db.collection('mensagens_contacto').doc(id).update({ lida: true })
+        .then(() => { /* snapshot atualiza */ })
+        .catch(() => alert('❌ Erro ao marcar como lida.'));
+}
+function apagarFeedback(id) {
+    if (!confirm('Apagar esta mensagem permanentemente?')) return;
+    db.collection('mensagens_contacto').doc(id).delete()
+        .then(() => { /* snapshot atualiza */ })
+        .catch(() => alert('❌ Erro ao apagar mensagem.'));
+}
+
+// ============================================================
+// ADMIN - LOGS
+// ============================================================
+function adicionarLog(tipo, acao, descricao) {
+    db.collection('logs').add({
+        tipo: tipo,
+        acao: acao,
+        descricao: descricao,
+        timestamp: new Date().toISOString(),
+        usuario: auth.currentUser ? auth.currentUser.email : 'sistema'
+    }).catch(() => {});
+}
+
+function renderLogs(container) {
+    db.collection('logs').orderBy('timestamp', 'desc').limit(100).get()
+        .then(snapshot => {
+            const logs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            let html = `<h3>Logs do Sistema</h3><div style="max-height:400px;overflow-y:auto;border:1px solid var(--cor-borda);border-radius:8px;">`;
+            if (!logs.length) {
+                html += `<p style="padding:20px;color:#999;text-align:center;">Nenhum log registado.</p>`;
+            } else {
+                logs.forEach(log => {
+                    html += `<div class="log-entry">
+                        <span class="log-data">${new Date(log.timestamp).toLocaleString('pt-PT')}</span>
+                        <span class="log-msg"><span class="log-usuario">${log.usuario || 'sistema'}</span> - ${log.acao}: ${log.descricao}</span>
+                    </div>`;
+                });
+            }
+            html += `</div>`;
+            container.innerHTML = html;
         })
         .catch(() => {
-            fecharProgresso();
-            alert('❌ Erro ao salvar.');
+            container.innerHTML = '<p style="color:#888;">Erro ao carregar logs.</p>';
         });
 }
 
@@ -3248,7 +3762,7 @@ function adminView(view) {
 }
 
 function renderDashboard(container) {
-    const pendentes = STATE.pedidos.filter(p => p.status === 'pendente').length;
+    const pendentes = STATE.pedidos.filter(p => p.status === 'pendente' && p.tipo === 'parceiro').length;
     container.innerHTML = `<div class="admin-stats">
         <div class="admin-stat-card"><div class="card-icon orange"><i class="fas fa-clipboard-list"></i></div><div class="card-info"><div class="number">${STATE.pedidos.length}</div><div class="label">Total Pedidos</div></div></div>
         <div class="admin-stat-card"><div class="card-icon gold"><i class="fas fa-clock"></i></div><div class="card-info"><div class="number">${pendentes}</div><div class="label">Pendentes</div></div></div>
@@ -3256,25 +3770,16 @@ function renderDashboard(container) {
         <div class="admin-stat-card"><div class="card-icon teal"><i class="fas fa-newspaper"></i></div><div class="card-info"><div class="number">${STATE.noticias.length}</div><div class="label">Notícias</div></div></div>
     </div>
     <div class="admin-table-wrap"><div class="table-header"><h3><i class="fas fa-list"></i> Últimos Pedidos</h3></div><table class="admin-table"><thead><tr><th>Nome</th><th>Email</th><th>Tipo</th><th>Status</th><th>Ações</th></tr></thead><tbody>
-    ${STATE.pedidos.slice(0,5).map(p => `<tr><td>${p.nome}</td><td>${p.email}</td><td>${p.tipo === 'parceiro' ? '🤝 Parceiro' : '👤 Membro'}</td><td><span class="status-badge ${p.status}">${p.status}</span></td>
+    ${STATE.pedidos.filter(p => p.tipo === 'parceiro').slice(0,5).map(p => `<tr><td>${p.nome}</td><td>${p.email}</td><td>${p.tipo === 'parceiro' ? '🤝 Parceiro' : '👤 Membro'}</td><td><span class="status-badge ${p.status}">${p.status}</span></td>
     <td>${p.status === 'pendente' ? `<button class="btn-action approve" onclick="aprovarPedidoAdmin('${p.id}')"><i class="fas fa-check"></i> Validar</button>` : 'Processado'}</td></tr>`).join('') || '<tr><td colspan="5">Nenhum pedido</td></tr>'}
     </tbody></table></div>`;
 }
-
 function renderSolicitacoes(container) {
-    const pendentes = STATE.pedidos.filter(p => p.status === 'pendente');
-    container.innerHTML = `<div class="admin-table-wrap"><div class="table-header"><h3>Solicitações (${pendentes.length})</h3></div><table class="admin-table"><thead><tr><th>Nome</th><th>Email</th><th>Tipo</th><th>Ações</th></tr></thead><tbody>
+    const pendentes = STATE.pedidos.filter(p => p.status === 'pendente' && p.tipo === 'parceiro');
+    container.innerHTML = `<div class="admin-table-wrap"><div class="table-header"><h3>Solicitações de Parceiros (${pendentes.length})</h3></div><table class="admin-table"><thead><tr><th>Nome</th><th>Email</th><th>Tipo</th><th>Ações</th></tr></thead><tbody>
     ${pendentes.map(p => `<tr><td>${p.nome}</td><td>${p.email}</td><td>${p.tipo}</td><td><button class="btn-action approve" onclick="aprovarPedidoAdmin('${p.id}')"><i class="fas fa-check"></i> Validar</button></td></tr>`).join('') || '<tr><td colspan="4">Nenhuma solicitação pendente.</td></tr>'}
     </tbody></table></div>`;
 }
-
-function renderUtilizadores(container) {
-    const ativos = STATE.utilizadores.filter(u => u.ativo);
-    container.innerHTML = `<div class="admin-table-wrap"><div class="table-header"><h3>Utilizadores (${ativos.length})</h3></div><table class="admin-table"><thead><tr><th>Nome</th><th>Email</th><th>Tipo</th></tr></thead><tbody>
-    ${ativos.map(u => `<tr><td>${u.nome}</td><td>${u.username}</td><td>${u.tipo}</td></tr>`).join('') || '<tr><td colspan="3">Nenhum utilizador.</td></tr>'}
-    </tbody></table></div>`;
-}
-
 function renderServicosSolicitados(container) {
     const pendentes = STATE.servicosSolicitados.filter(s => s.status === 'pendente');
     const processados = STATE.servicosSolicitados.filter(s => s.status === 'validado' || s.status === 'encaminhado');
@@ -3288,12 +3793,9 @@ function renderServicosSolicitados(container) {
     ${processados.map(s => `<tr><td>${s.tipoServico}</td><td>${s.dataMarcacao || '-'}</td><td><span class="status-badge ${s.status}">${s.status}</span></td></tr>`).join('') || '<tr><td colspan="3">Nenhuma solicitação processada.</td></tr>'}
     </tbody></table></div>`;
 }
-
 function renderRelatorios(container) { container.innerHTML = '<div style="padding:40px;text-align:center;color:#888;"><i class="fas fa-chart-line" style="font-size:3rem;color:var(--cor-principal);opacity:.3;display:block;margin-bottom:12px;"></i><p>Relatórios em desenvolvimento.</p></div>'; }
 function renderChat(container) { container.innerHTML = '<div style="padding:40px;text-align:center;color:#888;"><i class="fas fa-comment-dots" style="font-size:3rem;color:var(--cor-principal);opacity:.3;display:block;margin-bottom:12px;"></i><p>Chat em desenvolvimento.</p></div>'; }
-function renderFeedback(container) { container.innerHTML = '<div style="padding:40px;text-align:center;color:#888;"><i class="fas fa-star" style="font-size:3rem;color:var(--cor-principal);opacity:.3;display:block;margin-bottom:12px;"></i><p>Feedback em desenvolvimento.</p></div>'; }
 function renderConfiguracoes(container) { container.innerHTML = '<div style="padding:40px;text-align:center;color:#888;"><i class="fas fa-cog" style="font-size:3rem;color:var(--cor-principal);opacity:.3;display:block;margin-bottom:12px;"></i><p>Configurações em desenvolvimento.</p></div>'; }
-function renderLogs(container) { container.innerHTML = '<div style="padding:40px;text-align:center;color:#888;"><i class="fas fa-history" style="font-size:3rem;color:var(--cor-principal);opacity:.3;display:block;margin-bottom:12px;"></i><p>Logs em desenvolvimento.</p></div>'; }
 
 function toggleSidebarMobile() {
     document.getElementById('adminSidebarMobile').classList.toggle('open');
@@ -3307,6 +3809,7 @@ function terminarSessao() {
     closeModal('sairModal');
     STATE.adminLogado = false;
     auth.signOut().catch(() => {});
+    if (feedbackUnsubscribe) { feedbackUnsubscribe(); feedbackUnsubscribe = null; }
     document.getElementById('adminPage').classList.remove('active');
     document.getElementById('header').classList.remove('hidden');
     document.getElementById('header').style.display = '';
